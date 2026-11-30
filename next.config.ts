@@ -16,6 +16,8 @@ const nextConfig: NextConfig = {
       },
       // Capturas de la página /propuestas (revisión de diseño con MSA)
       { pathname: '/propuestas/**' },
+      // Fotos de ejemplo de las propuestas (src/lib/demo-photos.ts)
+      { pathname: '/demo/**' },
     ],
   },
   webpack: (webpackConfig) => {

@@ -12,9 +12,9 @@ import { href } from '@/i18n/config'
 import { bookingLink, resolveLink } from '@/lib/links'
 import { getServices, getTeam, getTestimonials } from '@/lib/payload'
 import { DinamicaTestimonialsCarousel } from './DinamicaTestimonials'
-import { NeedsExplorer } from './NeedsExplorer'
-import { needs } from './needs'
-import { findBlock, needsData, type OverrideProps } from './shared'
+import { NeedsExplorer } from '../NeedsExplorer'
+import { needs } from '../needs'
+import { findBlock, needsData, type OverrideProps } from '../shared'
 
 const ctx = (site: OverrideProps<'hero'>['site']) => ({
   settings: site.settings,

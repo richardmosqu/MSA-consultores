@@ -6,6 +6,7 @@ import { ServicesBar } from '@/components/ServicesNav'
 import { getServices } from '@/lib/payload'
 import { pageMetadata } from '@/lib/seo'
 import { getSite } from '@/lib/site'
+import { loadDesign } from '@/designs/registry'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/servicios'>): Promise<Metadata> {
   const site = await getSite((await params).locale)
@@ -21,11 +22,15 @@ export default async function ServicesPage({ params }: PageProps<'/[locale]/serv
   const site = await getSite((await params).locale)
   const services = await getServices(site.locale)
   const { dict } = site
+  const crumbs = [{ href: `/${site.locale}`, label: dict.common.home }, { label: dict.nav.services }]
+  const Custom = (await loadDesign(site.design)).pages?.services
+  if (Custom) return <Custom site={site} services={services} crumbs={crumbs} />
 
   return (
     <>
       <PageHeader
-        breadcrumbs={[{ href: `/${site.locale}`, label: dict.common.home }, { label: dict.nav.services }]}
+        breadcrumbs={crumbs}
+        photo="meeting-laptops"
         eyebrow={dict.services.eyebrow}
         title={dict.services.title}
         intro={dict.services.intro}

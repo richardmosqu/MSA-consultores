@@ -5,6 +5,8 @@ import { demoMode } from '@/lib/designs'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { WhatsAppFloat, WhatsAppProvider } from '@/components/WhatsApp'
+import { MotionObserver } from '@/components/motion/MotionObserver'
+import { loadDesign } from '@/designs/registry'
 import { href, localeTags } from '@/i18n'
 import { getSite } from '@/lib/site'
 import '../globals.css'
@@ -26,6 +28,8 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
     description: dict.meta.defaultDescription,
     openGraph: { siteName: dict.meta.siteName, locale: localeTags[locale as keyof typeof localeTags], type: 'website' },
     icons: { icon: '/favicon.svg' },
+    // Demo de propuestas (fotos de ejemplo): fuera de los buscadores.
+    ...(demoMode ? { robots: { index: false, follow: false } } : {}),
   }
 }
 
@@ -33,6 +37,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   const { locale: param } = await params
   const site = await getSite(param)
   const { locale, dict, settings, nav, booking } = site
+  const design = await loadDesign(site.design)
+  const DesignFooter = design.Footer
 
   return (
     <html lang={localeTags[locale]} data-design={site.design}>
@@ -61,7 +67,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
           <main id="contenido" className="overflow-x-clip">
             {children}
           </main>
-          <Footer locale={locale} dict={dict} settings={settings} nav={nav} services={site.serviceLinks} />
+          {DesignFooter ? (
+            <DesignFooter site={site} />
+          ) : (
+            <Footer locale={locale} dict={dict} settings={settings} nav={nav} services={site.serviceLinks} />
+          )}
           <WhatsAppFloat
             label={dict.common.writeWhatsApp}
             title={dict.common.whatsappTitle}
@@ -69,6 +79,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
           />
         </WhatsAppProvider>
         {(demoMode || site.designChosen) && <DesignSwitcher locale={locale} current={site.design} />}
+        <MotionObserver />
         <CookieBanner gaId={settings.gaId} privacyHref={href(locale, 'privacidad')} labels={dict.cookies} />
       </body>
     </html>

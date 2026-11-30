@@ -7,8 +7,9 @@ import { ImpactoDecor } from '../Decor'
 import { ButtonLink } from '../ButtonLink'
 import { Highlight } from '../Highlight'
 import { Icon } from '../Icon'
-import { MediaImage, hasMedia } from '../Media'
+import { Photo, hasPhoto } from '../Photo'
 import { Glow } from '../PageHeader'
+import type { DemoPhotoKey } from '@/lib/demo-photos'
 
 type HeroData = Extract<NonNullable<Page['layout']>[number], { blockType: 'hero' }>
 
@@ -21,17 +22,20 @@ export function HeroBlock({
   site,
   first,
   breadcrumbs,
+  demo,
 }: {
   block: HeroData
   site: Site
   first?: boolean
   breadcrumbs?: Crumb[]
+  /** Foto de ejemplo si la portada no tiene imagen propia */
+  demo?: DemoPhotoKey
 }) {
   const ctx = { settings: site.settings, locale: site.locale, whatsappMessage: site.whatsappMessage }
   const primary = resolveLink(block.primary, ctx)
   const secondary = resolveLink(block.secondary, ctx)
   const large = block.size !== 'compact'
-  const withImage = hasMedia(block.image)
+  const withImage = hasPhoto(block.image, demo)
   const shortcuts = large ? site.serviceLinks.slice(0, 3) : []
 
   return (
@@ -43,7 +47,7 @@ export function HeroBlock({
       >
         {withImage ? (
           <div className="hero-media absolute inset-0 -z-10">
-            <MediaImage media={block.image} size="wide" priority={first} />
+            <Photo media={block.image} demo={demo} size="wide" priority={first} className="ken-burns" />
             <div className="hero-overlay absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/45 to-ink/5" />
             <div className="hero-overlay absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink/70 to-transparent" />
           </div>

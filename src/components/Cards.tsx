@@ -4,16 +4,19 @@ import type { Dictionary } from '@/i18n'
 import type { Post, Service, Team } from '@/payload-types'
 import { CornerArrow } from './ButtonLink'
 import { Icon } from './Icon'
-import { MediaImage, hasMedia } from './Media'
+import { Photo, hasPhoto } from './Photo'
+import { photoForPerson, photoForPost, photoForService } from '@/lib/demo-photos'
 
 /** Servicio: con foto → foto con insignia de ícono; sin foto → tarjeta limpia con ícono. */
 export function ServiceCard({ service, locale, dict }: { service: Service; locale: Locale; dict: Dictionary }) {
   const link = href(locale, 'servicios', service.slug ?? '')
-  if (hasMedia(service.image)) {
+  const demo = photoForService(service.slug)
+  if (hasPhoto(service.image, demo)) {
     return (
       <Link href={link} className="group relative flex aspect-[4/5] flex-col overflow-hidden rounded-card bg-ink">
-        <MediaImage
+        <Photo
           media={service.image}
+          demo={demo}
           size="portrait"
           sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
           className="transition duration-500 group-hover:scale-[1.03]"
@@ -60,9 +63,10 @@ export function TeamCard({ person, dict }: { person: Team; dict: Dictionary }) {
   return (
     <article className="team-card group">
       <div className="team-photo relative aspect-[4/5] overflow-hidden rounded-card bg-surface">
-        {hasMedia(person.photo) ? (
-          <MediaImage
+        {hasPhoto(person.photo, photoForPerson(person.name)) ? (
+          <Photo
             media={person.photo}
+            demo={photoForPerson(person.name)}
             size="portrait"
             sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
             className="transition duration-500 group-hover:scale-[1.03]"
@@ -118,9 +122,10 @@ export function PostCard({ post, locale, dict }: { post: Post; locale: Locale; d
   return (
     <Link href={href(locale, 'blog', post.slug ?? '')} className="group flex h-full flex-col rounded-card bg-surface p-3">
       <div className="relative aspect-[16/11] overflow-hidden rounded-card-sm bg-accent-soft">
-        {hasMedia(post.cover) && (
-          <MediaImage
+        {hasPhoto(post.cover, photoForPost(post.slug)) && (
+          <Photo
             media={post.cover}
+            demo={photoForPost(post.slug)}
             size="card"
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="transition duration-500 group-hover:scale-[1.03]"

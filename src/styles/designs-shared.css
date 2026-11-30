@@ -1,0 +1,26 @@
+/* ════════════════════ Reglas compartidas entre propuestas ════════════════════ */
+
+/* A, C y D: marcos a sangre (sin margen ni esquinas) y header a todo el ancho */
+:is([data-design='impacto'], [data-design='confianza'], [data-design='dinamica']) .frame {
+  @apply mx-0 rounded-none;
+}
+:is([data-design='impacto'], [data-design='confianza'], [data-design='dinamica']) :is(section, footer):has(> .frame) {
+  padding-block: 0;
+}
+:is([data-design='impacto'], [data-design='confianza'], [data-design='dinamica']) .header-wrap {
+  @apply p-0;
+}
+:is([data-design='impacto'], [data-design='confianza'], [data-design='dinamica']) :is(.header-bar, .header-panel) {
+  @apply max-w-none rounded-none;
+}
+:is([data-design='impacto'], [data-design='confianza'], [data-design='dinamica']) .header-bar {
+  @apply px-5 sm:h-20 sm:px-10;
+}
+:is([data-design='impacto'], [data-design='confianza'], [data-design='dinamica']) .header-panel {
+  @apply mt-0 border-b border-line shadow-none ring-0;
+}
+
+/* Decoración de Impacto: oculta en las demás */
+.decor-impacto {
+  display: none;
+}

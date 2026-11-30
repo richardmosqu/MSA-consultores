@@ -1,6 +1,9 @@
 import { Breadcrumbs, type Crumb } from './Breadcrumbs'
 import { ImpactoDecor } from './Decor'
 import { Highlight } from './Highlight'
+import { Photo } from './Photo'
+import type { DemoPhotoKey } from '@/lib/demo-photos'
+import { demoPhoto } from '@/lib/demo-photos'
 
 /** Cabecera de páginas internas: marco azul noche redondeado, sobrio. */
 export function PageHeader({
@@ -8,18 +11,28 @@ export function PageHeader({
   title,
   intro,
   breadcrumbs,
+  photo,
   children,
 }: {
   eyebrow?: string | null
   title: string
   intro?: string | null
   breadcrumbs?: Crumb[]
+  /** Foto de fondo de ejemplo (src/lib/demo-photos.ts) */
+  photo?: DemoPhotoKey
   children?: React.ReactNode
 }) {
   return (
     <section className="pt-2 sm:pt-3">
       <div className="hero-frame frame on-dark relative isolate overflow-hidden bg-ink text-white">
-        <Glow />
+        {demoPhoto(photo) ? (
+          <div className="hero-media absolute inset-0 -z-10">
+            <Photo demo={photo} priority className="ken-burns opacity-60" />
+            <div className="hero-overlay absolute inset-0 bg-gradient-to-r from-ink via-ink/80 to-ink/30" />
+          </div>
+        ) : (
+          <Glow />
+        )}
         <ImpactoDecor />
         <div className="container-site relative pt-32 pb-14 sm:pt-40 sm:pb-20">
           <div className="max-w-3xl animate-rise">

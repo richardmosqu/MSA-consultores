@@ -287,6 +287,49 @@ export const CtaBlock: Block = {
   ],
 }
 
+export const ToolsBlock: Block = {
+  slug: 'tools',
+  labels: { singular: 'Herramientas (calendario y calculadoras)', plural: 'Herramientas' },
+  fields: [
+    eyebrow,
+    highlightTitle('title', false),
+    intro,
+    {
+      name: 'show',
+      label: 'Qué mostrar',
+      type: 'select',
+      hasMany: true,
+      defaultValue: ['calendar', 'itbms', 'xiii'],
+      options: [
+        { label: 'Próximos vencimientos fiscales', value: 'calendar' },
+        { label: 'Calculadora de ITBMS', value: 'itbms' },
+        { label: 'Calculadora de décimo tercer mes', value: 'xiii' },
+      ],
+    },
+    theme,
+  ],
+}
+
+export const GalleryBlock: Block = {
+  slug: 'gallery',
+  labels: { singular: 'Galería de fotos', plural: 'Galerías de fotos' },
+  fields: [
+    eyebrow,
+    highlightTitle('title', false),
+    intro,
+    {
+      name: 'images',
+      label: 'Fotos',
+      type: 'upload',
+      relationTo: 'media',
+      hasMany: true,
+      admin: { description: 'Si se deja vacío, durante la propuesta se muestran fotos de ejemplo.' },
+    },
+    linkField('link', 'Botón'),
+    theme,
+  ],
+}
+
 export const pageBlocks: Block[] = [
   HeroBlock,
   HighlightsBlock,
@@ -301,5 +344,7 @@ export const pageBlocks: Block[] = [
   LatestPostsBlock,
   TestimonialsBlock,
   FaqBlock,
+  ToolsBlock,
+  GalleryBlock,
   CtaBlock,
 ]

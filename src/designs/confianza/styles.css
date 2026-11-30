@@ -1,0 +1,74 @@
+/* ═══════════════════════════ C · Confianza ═══════════════════════════
+   Firma de asesoría financiera: azul noche, azul rey de MSA y grises fríos.
+   Titulares en serifa (Source Serif 4) para dar solidez; texto en Inter; retícula fina
+   tipo gráfico en las bandas oscuras; tarjetas con borde fino. */
+[data-design='confianza'] {
+  --color-ink: #0b1f3f;
+  --color-ink-2: #12305c;
+  --color-accent: #1f4fd1;
+  --color-accent-2: #1a3fae;
+  --color-accent-soft: #e8eefb;
+  --color-surface: #f4f6fa;
+  --color-line: #e2e7ef;
+  --color-muted: #56627a;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Source Serif 4 Variable', Georgia, serif;
+  --radius-card: 14px;
+  --radius-card-sm: 10px;
+  --radius-ui: 10px;
+  --radius-dot: 8px;
+}
+[data-design='confianza'] :is(.display, .display-xl, .display-lg, .display-md) {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+[data-design='confianza'] .hl-dim {
+  color: inherit;
+}
+[data-design='confianza'] .hl {
+  color: var(--color-accent);
+}
+[data-design='confianza'] .on-dark .hl {
+  color: #9db7ff;
+}
+/* Retícula fina tipo gráfico para las bandas azul noche */
+[data-design='confianza'] .grid-lines {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+[data-design='confianza'] :is(.pill-label, .pill-label-dark) {
+  @apply gap-2 border-0 bg-transparent p-0 text-[0.72rem] font-semibold tracking-[0.14em] backdrop-blur-none;
+}
+[data-design='confianza'] .pill-label {
+  @apply text-accent;
+}
+[data-design='confianza'] .pill-label-dark {
+  color: #9db7ff;
+}
+[data-design='confianza'] :is(.pill-label, .pill-label-dark)::before {
+  content: '';
+  @apply h-px w-6 bg-current;
+}
+[data-design='confianza'] .btn {
+  @apply font-semibold;
+}
+[data-design='confianza'] .hero-frame {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+[data-design='confianza'] .hero-frame .glow {
+  display: none;
+}
+[data-design='confianza'] .hero-frame :is(h1, .display-lg) {
+  @apply font-semibold;
+}
+[data-design='confianza'] .header-bar {
+  @apply border-b border-white/10;
+}
+[data-design='confianza'] .service-card {
+  @apply ring-line;
+}

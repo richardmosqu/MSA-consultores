@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/PageHeader'
 import { getPosts } from '@/lib/payload'
 import { pageMetadata } from '@/lib/seo'
 import { getSite } from '@/lib/site'
+import { loadDesign } from '@/designs/registry'
 import { Suspense } from 'react'
 import { BlogFilter, BlogFilterView } from './BlogFilter'
 
@@ -18,6 +19,9 @@ export default async function BlogPage({ params }: PageProps<'/[locale]/blog'>) 
   const site = await getSite((await params).locale)
   const posts = await getPosts(site.locale, { limit: 60 })
   const { dict } = site
+  const crumbs = [{ href: `/${site.locale}`, label: dict.common.home }, { label: dict.nav.blog }]
+  const Custom = (await loadDesign(site.design)).pages?.blog
+  if (Custom) return <Custom site={site} posts={posts} crumbs={crumbs} />
   const filterProps = {
     label: dict.blog.eyebrow,
     empty: dict.blog.empty,
@@ -32,7 +36,8 @@ export default async function BlogPage({ params }: PageProps<'/[locale]/blog'>) 
   return (
     <>
       <PageHeader
-        breadcrumbs={[{ href: `/${site.locale}`, label: dict.common.home }, { label: dict.nav.blog }]}
+        breadcrumbs={crumbs}
+        photo="laptop-pen"
         eyebrow={dict.blog.eyebrow}
         title={dict.blog.title}
         intro={dict.blog.intro}

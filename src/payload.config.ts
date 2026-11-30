@@ -21,7 +21,7 @@ import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
 import { defaultLocale, localeLabels, locales } from './i18n/config'
 import { migrations } from './migrations'
-import { seedContent } from './seed/seed'
+import { SEED_VERSION, seedContent } from './seed/seed'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -81,8 +81,11 @@ export default buildConfig({
   // al arrancar (después de las migraciones). Idempotente; en producción real no se usa.
   onInit: async (payload) => {
     if (process.env.SEED_ON_START !== '1') return
+    // Carga el contenido inicial si la base está vacía o si el contenido de ejemplo cambió de versión
+    // (fase de propuestas). Cuando MSA empiece a editar en el panel, quitar SEED_ON_START.
+    const settings = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
     const { totalDocs } = await payload.count({ collection: 'pages' })
-    if (totalDocs > 0) return
+    if (totalDocs > 0 && (settings.seedVersion ?? 0) >= SEED_VERSION) return
     await seedContent(payload, {
       adminEmail: process.env.SEED_ADMIN_EMAIL,
       adminPassword: process.env.SEED_ADMIN_PASSWORD,

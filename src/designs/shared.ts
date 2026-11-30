@@ -1,18 +1,9 @@
-import type { Page } from '@/payload-types'
 import type { Site } from '@/lib/site'
 import { bookingLink } from '@/lib/links'
 import type { NeedBooking, NeedService } from './NeedsExplorer'
+import type { Block, Of } from './types'
 
-export type Block = NonNullable<Page['layout']>[number]
-export type Of<T extends Block['blockType']> = Extract<Block, { blockType: T }>
-
-export type OverrideProps<T extends Block['blockType']> = {
-  block: Of<T>
-  site: Site
-  first?: boolean
-  blocks: Block[]
-  breadcrumbs?: { href?: string; label: string }[]
-}
+export type { Block, Of, OverrideProps, BlockOverrides, PageOverrides, DesignModule, Crumb, TeamGroupEntry } from './types'
 
 /** Datos para la herramienta de necesidades a partir del sitio (servicios y agenda por departamento). */
 export function needsData(site: Site) {

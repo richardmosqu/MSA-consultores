@@ -449,6 +449,53 @@ export interface Page {
             blockType: 'faq';
           }
         | {
+            eyebrow?: string | null;
+            /**
+             * Lo que escribas entre *asteriscos* se resalta en azul. Ej.: Tu empresa en *orden*
+             */
+            title?: string | null;
+            intro?: string | null;
+            show?: ('calendar' | 'itbms' | 'xiii')[] | null;
+            theme?: ('light' | 'mist' | 'dark') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'tools';
+          }
+        | {
+            eyebrow?: string | null;
+            /**
+             * Lo que escribas entre *asteriscos* se resalta en azul. Ej.: Tu empresa en *orden*
+             */
+            title?: string | null;
+            intro?: string | null;
+            /**
+             * Si se deja vacío, durante la propuesta se muestran fotos de ejemplo.
+             */
+            images?: (number | Media)[] | null;
+            link?: {
+              type?: ('booking' | 'whatsapp' | 'internal' | 'custom' | 'none') | null;
+              label?: string | null;
+              route?:
+                | (
+                    | 'inicio'
+                    | 'nosotros'
+                    | 'equipo'
+                    | 'servicios'
+                    | 'casos-de-exito'
+                    | 'cultura-msa'
+                    | 'blog'
+                    | 'contacto'
+                    | 'privacidad'
+                  )
+                | null;
+              url?: string | null;
+            };
+            theme?: ('light' | 'mist' | 'dark') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'gallery';
+          }
+        | {
             /**
              * Lo que escribas entre *asteriscos* se resalta en azul. Ej.: Tu empresa en *orden*
              */
@@ -1115,6 +1162,36 @@ export interface PagesSelect<T extends boolean = true> {
               id?: T;
               blockName?: T;
             };
+        tools?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              intro?: T;
+              show?: T;
+              theme?: T;
+              id?: T;
+              blockName?: T;
+            };
+        gallery?:
+          | T
+          | {
+              eyebrow?: T;
+              title?: T;
+              intro?: T;
+              images?: T;
+              link?:
+                | T
+                | {
+                    type?: T;
+                    label?: T;
+                    route?: T;
+                    url?: T;
+                  };
+              theme?: T;
+              id?: T;
+              blockName?: T;
+            };
         cta?:
           | T
           | {
@@ -1497,6 +1574,7 @@ export interface SiteSetting {
    * Solo se carga si la persona acepta las cookies de analítica.
    */
   gaId?: string | null;
+  seedVersion?: number | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1548,6 +1626,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   tiktok?: T;
   youtube?: T;
   gaId?: T;
+  seedVersion?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

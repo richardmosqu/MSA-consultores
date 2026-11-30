@@ -25,5 +25,5 @@ export default async function BuilderPage({ params }: PageProps<'/[locale]/[slug
   const page = await getPageBySlug(slug, site.locale)
   if (!page) notFound()
   const crumbs = [{ href: `/${site.locale}`, label: site.dict.common.home }, { label: page.title }]
-  return <RenderBlocks blocks={page.layout} site={site} breadcrumbs={crumbs} />
+  return <RenderBlocks blocks={page.layout} site={site} page={slug} breadcrumbs={crumbs} />
 }

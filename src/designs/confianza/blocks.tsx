@@ -12,9 +12,9 @@ import { PostCard } from '@/components/Cards'
 import { href } from '@/i18n/config'
 import { bookingLink, resolveLink } from '@/lib/links'
 import { getPosts, getServices, getTestimonials } from '@/lib/payload'
-import { NeedsExplorer } from './NeedsExplorer'
-import { needs } from './needs'
-import { findBlock, needsData, type OverrideProps } from './shared'
+import { NeedsExplorer } from '../NeedsExplorer'
+import { needs } from '../needs'
+import { findBlock, needsData, type OverrideProps } from '../shared'
 
 const ctx = (site: OverrideProps<'hero'>['site']) => ({
   settings: site.settings,

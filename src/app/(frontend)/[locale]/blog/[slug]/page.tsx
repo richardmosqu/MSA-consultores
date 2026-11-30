@@ -8,9 +8,12 @@ import { WhatsAppMessage } from '@/components/WhatsApp'
 import { fill, href } from '@/i18n'
 import type { Dictionary } from '@/i18n'
 import { bookingLink } from '@/lib/links'
-import { getPostBySlug } from '@/lib/payload'
+import { getPostBySlug, getPosts } from '@/lib/payload'
 import { pageMetadata } from '@/lib/seo'
 import { getSite } from '@/lib/site'
+import { loadDesign } from '@/designs/registry'
+import { photoForPost } from '@/lib/demo-photos'
+import { Photo, hasPhoto } from '@/components/Photo'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/blog/[slug]'>): Promise<Metadata> {
   const { locale, slug } = await params
@@ -41,16 +44,22 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
   const service = post.relatedService && typeof post.relatedService === 'object' ? post.relatedService : null
   const category = dict.blog.categories[post.category as keyof Dictionary['blog']['categories']]
   const gallery = (post.gallery ?? []).filter(hasMedia)
+  const crumbs = [
+    { href: `/${site.locale}`, label: dict.common.home },
+    { href: href(site.locale, 'blog'), label: dict.nav.blog },
+    { label: post.title },
+  ]
+  const Custom = (await loadDesign(site.design)).pages?.post
+  if (Custom) {
+    const related = (await getPosts(site.locale, { category: post.category, limit: 4 })).filter((p) => p.id !== post.id).slice(0, 3)
+    return <Custom site={site} post={post} related={related} crumbs={crumbs} />
+  }
 
   return (
     <article>
       <WhatsAppMessage message={fill(dict.whatsapp.post, { title: post.title })} />
       <PageHeader
-        breadcrumbs={[
-          { href: `/${site.locale}`, label: dict.common.home },
-          { href: href(site.locale, 'blog'), label: dict.nav.blog },
-          { label: post.title },
-        ]}
+        breadcrumbs={crumbs}
         eyebrow={category}
         title={post.title}
         intro={post.excerpt}
@@ -70,10 +79,10 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
         </p>
       </PageHeader>
 
-      {hasMedia(post.cover) && (
+      {hasPhoto(post.cover, photoForPost(post.slug)) && (
         <div className="container-site -mt-6 sm:-mt-10">
           <div className="relative aspect-[16/8] overflow-hidden rounded-ui shadow-2xl">
-            <MediaImage media={post.cover} size="wide" priority sizes="(min-width: 1280px) 1200px, 100vw" />
+            <Photo media={post.cover} demo={photoForPost(post.slug)} size="wide" priority sizes="(min-width: 1280px) 1200px, 100vw" />
           </div>
         </div>
       )}

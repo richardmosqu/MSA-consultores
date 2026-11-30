@@ -1,0 +1,73 @@
+/* ═══════════════════════════ D · Dinámica ═══════════════════════════
+   Azul noche → azul en degradado, acento azul hielo, titulares condensados en mayúsculas
+   (Barlow Condensed) y retícula "bento". */
+[data-design='dinamica'] {
+  --color-ink: #0a0f2c;
+  --color-ink-2: #141b46;
+  --color-accent: #2c4fbf;
+  --color-accent-2: #243f9c;
+  --color-accent-soft: #eef1ff;
+  --color-surface: #f3f4f7;
+  --color-line: #e4e6ec;
+  --color-muted: #5b6275;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Inter Variable', sans-serif;
+  --radius-card: 22px;
+  --radius-card-sm: 16px;
+  --radius-ui: 14px;
+  --radius-dot: 9999px;
+}
+[data-design='dinamica'] :is(.display, .display-xl, .display-lg, .display-md) {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+}
+[data-design='dinamica'] .display-lg {
+  @apply text-5xl sm:text-6xl;
+}
+[data-design='dinamica'] .hl-dim {
+  color: inherit;
+}
+[data-design='dinamica'] .hl {
+  color: var(--color-ink);
+  background: var(--color-pop);
+  padding: 0 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+[data-design='dinamica'] .on-dark .hl {
+  color: var(--color-pop);
+  background: none;
+  padding: 0;
+}
+/* Botón principal en azul hielo */
+[data-design='dinamica'] .btn-accent {
+  @apply bg-pop text-ink hover:bg-pop hover:brightness-95;
+}
+[data-design='dinamica'] .arrow-circle.bg-accent {
+  @apply bg-pop text-ink;
+}
+[data-design='dinamica'] :is(.pill-label, .pill-label-dark) {
+  @apply rounded-md border-0 px-2.5 py-1 tracking-[0.12em];
+}
+[data-design='dinamica'] .pill-label {
+  @apply bg-pop text-ink;
+}
+[data-design='dinamica'] .pill-label-dark {
+  @apply bg-pop text-ink;
+}
+/* Cabecera de páginas internas: mismo degradado que la portada */
+[data-design='dinamica'] .hero-frame {
+  background-image: linear-gradient(to bottom, #060d2e, #0c1f66 60%, #24439f);
+}
+[data-design='dinamica'] .hero-frame .glow {
+  display: none;
+}
+[data-design='dinamica'] .service-card {
+  @apply ring-0;
+  background: var(--color-surface);
+}
+[data-design='dinamica'] :is(h1, h2):has(.hl) {
+  line-height: 1.04;
+}

@@ -10,8 +10,14 @@ import { PostCard, ServiceCard, TeamCard } from '../Cards'
 import { Highlight } from '../Highlight'
 import { Icon } from '../Icon'
 import { MediaImage, hasMedia } from '../Media'
+import { Photo } from '../Photo'
 import { RichText } from '../RichText'
 import { Section, SectionHeading } from '../Section'
+import { Calculators } from '../live/Calculators'
+import { TaxCalendar } from '../live/TaxCalendar'
+import { CountUp } from '../motion/CountUp'
+import { reveal } from '../motion/reveal'
+import { photoSets, type DemoPhotoKey } from '@/lib/demo-photos'
 
 type Block = NonNullable<Page['layout']>[number]
 type Of<T extends Block['blockType']> = Extract<Block, { blockType: T }>
@@ -74,9 +80,11 @@ export function StatsBlock({ block }: { block: Of<'stats'> }) {
       <div className="container-site">
         <dl className="grid grid-cols-2 gap-x-6 gap-y-8 lg:grid-cols-4">
           {block.items.map((item, i) => (
-            <div key={item.id ?? i} className="flex flex-col border-t border-line pt-5">
+            <div key={item.id ?? i} {...reveal('up', i)} className="flex flex-col border-t border-line pt-5">
               <dt className="order-2 mt-1 text-sm text-muted">{item.label}</dt>
-              <dd className="font-display text-4xl text-ink sm:text-5xl">{item.value}</dd>
+              <dd className="font-display text-4xl text-ink sm:text-5xl">
+                <CountUp value={item.value} />
+              </dd>
             </div>
           ))}
         </dl>
@@ -203,7 +211,7 @@ export function ContentBlock({ block }: { block: Of<'content'> }) {
   )
 }
 
-export function ImageTextBlock({ block, site }: { block: Of<'imageText'>; site: Site }) {
+export function ImageTextBlock({ block, site, demo }: { block: Of<'imageText'>; site: Site; demo?: DemoPhotoKey }) {
   const dark = block.theme === 'dark'
   const link = resolveLink(block.link, {
     settings: site.settings,
@@ -214,8 +222,8 @@ export function ImageTextBlock({ block, site }: { block: Of<'imageText'>; site: 
     <ButtonLink link={link} label={link.label || site.dict.common.learnMore} variant={dark ? 'light' : 'accent'} />
   )
 
-  // Sin imagen: título a la izquierda y texto a la derecha.
-  if (!hasMedia(block.image)) {
+  // Sin imagen (ni de ejemplo): título a la izquierda y texto a la derecha.
+  if (!hasMedia(block.image) && !demo) {
     return (
       <Section theme={block.theme}>
         <div className="container-site grid gap-8 lg:grid-cols-12 lg:gap-16">
@@ -241,8 +249,8 @@ export function ImageTextBlock({ block, site }: { block: Of<'imageText'>; site: 
           <RichText data={block.body} />
           {button && <div className="mt-8">{button}</div>}
         </div>
-        <div className={`relative aspect-[4/3] overflow-hidden rounded-card ${imageLeft ? 'lg:order-1' : ''}`}>
-          <MediaImage media={block.image} size="card" sizes="(min-width: 1024px) 50vw, 100vw" />
+        <div {...reveal('mask')} className={`relative aspect-[4/3] overflow-hidden rounded-card ${imageLeft ? 'lg:order-1' : ''}`}>
+          <Photo media={block.image} demo={demo} size="card" sizes="(min-width: 1024px) 50vw, 100vw" className="parallax" />
         </div>
       </div>
     </Section>
@@ -261,6 +269,7 @@ export function FeaturesBlock({ block }: { block: Of<'features'> }) {
           {block.items.map((item, i) => (
             <div
               key={item.id ?? i}
+              {...reveal('up', i, 70)}
               className={`rounded-card p-6 sm:p-8 ${dark ? 'bg-white/[0.06]' : block.theme === 'mist' ? 'bg-white' : 'bg-surface'}`}
             >
               <span className={`grid size-11 place-items-center rounded-dot ${dark ? 'bg-white/10 text-white' : 'bg-accent-soft text-accent'}`}>
@@ -287,7 +296,7 @@ export function TimelineBlock({ block }: { block: Of<'timeline'> }) {
         <SectionHeading eyebrow={block.eyebrow} title={block.title} dark={dark} />
         <ol className="mx-auto max-w-3xl space-y-8">
           {block.items.map((item, i) => (
-            <li key={item.id ?? i} className={`grid gap-2 border-t pt-6 sm:grid-cols-[8rem_1fr] ${dark ? 'border-white/15' : 'border-line'}`}>
+            <li key={item.id ?? i} {...reveal('up', i)} className={`grid gap-2 border-t pt-6 sm:grid-cols-[8rem_1fr] ${dark ? 'border-white/15' : 'border-line'}`}>
               <p className="font-display text-2xl text-accent">{item.year}</p>
               <div>
                 <h3 className={`font-display text-lg ${dark ? 'text-white' : 'text-ink'}`}>{item.title}</h3>
@@ -461,5 +470,60 @@ export function CtaBlock({ block, site }: { block: Of<'cta'>; site: Site }) {
         </div>
       </div>
     </section>
+  )
+}
+
+/** Herramientas: próximos vencimientos + calculadoras (ITBMS y décimo tercer mes). */
+export function ToolsBlock({ block, site }: { block: Of<'tools'>; site: Site }) {
+  const show = block.show?.length ? block.show : ['calendar', 'itbms', 'xiii']
+  const dark = block.theme === 'dark'
+  const calcs = show.filter((s): s is 'itbms' | 'xiii' => s === 'itbms' || s === 'xiii')
+  return (
+    <Section theme={block.theme} id="herramientas">
+      <div className="container-site">
+        <SectionHeading eyebrow={block.eyebrow} title={block.title} intro={block.intro} dark={dark} />
+        <div className="grid gap-4 lg:grid-cols-2">
+          {show.includes('calendar') && <TaxCalendar site={site} dark={dark} />}
+          {calcs.length > 0 && (
+            <div {...reveal('up', 1)}>
+              <Calculators t={site.dict.tools} locale={site.locale} dark={dark} only={calcs.length === 1 ? calcs[0] : undefined} />
+            </div>
+          )}
+        </div>
+      </div>
+    </Section>
+  )
+}
+
+/** Galería: fotos del panel o, durante la propuesta, fotos de ejemplo del equipo. */
+export function GalleryBlock({ block, site }: { block: Of<'gallery'>; site: Site }) {
+  const dark = block.theme === 'dark'
+  const images = (block.images ?? []).filter(hasMedia)
+  const tiles: { media?: (typeof images)[number]; demo?: DemoPhotoKey }[] = images.length
+    ? images.map((m) => ({ media: m }))
+    : photoSets.culture.slice(0, 6).map((demo) => ({ demo }))
+  const link = resolveLink(block.link, { settings: site.settings, locale: site.locale, whatsappMessage: site.whatsappMessage })
+  return (
+    <Section theme={block.theme}>
+      <div className="container-site">
+        <SectionHeading eyebrow={block.eyebrow} title={block.title} intro={block.intro} dark={dark} />
+        <div className="grid auto-rows-[160px] grid-cols-2 gap-3 sm:auto-rows-[220px] md:grid-cols-4">
+          {tiles.map((t, i) => (
+            <div
+              key={i}
+              {...reveal('zoom', i, 60)}
+              className={`relative overflow-hidden rounded-card ${i === 0 ? 'col-span-2 row-span-2' : ''} ${i === 3 || i === 4 ? 'md:col-span-2' : ''} ${i === 5 ? 'col-span-2' : ''}`}
+            >
+              <Photo media={t.media} demo={t.demo} sizes="(min-width: 768px) 50vw, 100vw" className="transition duration-700 hover:scale-105" />
+            </div>
+          ))}
+        </div>
+        {link && (
+          <div className="mt-10 flex justify-center">
+            <ButtonLink link={link} label={link.label || site.dict.common.learnMore} variant={dark ? 'light' : 'accent'} />
+          </div>
+        )}
+      </div>
+    </Section>
   )
 }

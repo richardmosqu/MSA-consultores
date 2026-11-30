@@ -3,9 +3,13 @@
 import type { Payload } from 'payload'
 import type { Page } from '../payload-types'
 import * as c from './content'
+import * as x from './content-extra'
 import { doc, h, p, paragraphs, ul } from './lexical'
 
-type CollectionSlug = 'services' | 'team' | 'team-groups' | 'testimonials' | 'pages'
+/** Súbela cuando cambie el contenido de ejemplo: el arranque con SEED_ON_START=1 lo vuelve a cargar. */
+export const SEED_VERSION = 2
+
+type CollectionSlug = 'services' | 'team' | 'team-groups' | 'testimonials' | 'pages' | 'posts'
 const ctx = { disableRevalidate: true }
 
 async function upsert(
@@ -82,12 +86,28 @@ const pages: { slug: string; title: string; layout: Blocks }[] = [
         ],
       },
       {
+        blockType: 'timeline',
+        eyebrow: 'Cómo trabajamos',
+        title: 'Un método claro, *de principio a fin*',
+        items: x.process,
+        theme: 'light',
+      },
+      {
         blockType: 'departments',
         eyebrow: 'Agenda una consultoría',
         title: 'Elige el área *según tu necesidad*',
         intro: 'Agenda directamente con el equipo especializado.',
         action: 'booking',
         theme: 'light',
+      },
+      {
+        blockType: 'tools',
+        eyebrow: 'Herramientas',
+        title: 'Tu calendario fiscal, *siempre al día*',
+        intro:
+          'Consulta los próximos vencimientos y haz cálculos rápidos. Si necesitas ayuda, agenda con el área fiscal o de recursos humanos.',
+        show: ['calendar', 'itbms', 'xiii'],
+        theme: 'mist',
       },
       {
         blockType: 'teamGrid',
@@ -103,12 +123,34 @@ const pages: { slug: string; title: string; layout: Blocks }[] = [
         theme: 'mist',
       },
       {
+        blockType: 'features',
+        eyebrow: 'Sectores',
+        title: 'Acompañamos empresas *de distintas industrias*',
+        items: x.industries.map((i) => ({ ...i })),
+        theme: 'light',
+      },
+      {
+        blockType: 'gallery',
+        eyebrow: 'Cultura MSA',
+        title: 'Un equipo que *aprende y crece*',
+        intro: c.about.cultura,
+        link: { type: 'internal', route: 'cultura-msa', label: 'Conoce nuestra cultura' },
+        theme: 'light',
+      },
+      {
         blockType: 'latestPosts',
         eyebrow: 'Blog',
         title: 'Alertas y *novedades*',
         category: 'all',
         limit: 3,
         theme: 'light',
+      },
+      {
+        blockType: 'faq',
+        eyebrow: 'Preguntas frecuentes',
+        title: 'Lo que más *nos preguntan*',
+        items: x.homeFaq,
+        theme: 'mist',
       },
       {
         blockType: 'cta',
@@ -153,6 +195,22 @@ const pages: { slug: string; title: string; layout: Blocks }[] = [
         theme: 'mist',
       },
       {
+        blockType: 'stats',
+        items: [
+          { value: '18+', label: 'Años de experiencia' },
+          { value: '7', label: 'Áreas especializadas' },
+          { value: '2', label: 'Sedes en Panamá' },
+          { value: 'BR · EU', label: 'Consultoría internacional' },
+        ],
+      },
+      {
+        blockType: 'timeline',
+        eyebrow: 'Trayectoria',
+        title: 'Una firma que *no deja de crecer*',
+        items: x.journey,
+        theme: 'light',
+      },
+      {
         blockType: 'imageText',
         eyebrow: 'Presencia regional',
         title: 'Panamá, Azuero y *el mundo*',
@@ -174,6 +232,13 @@ const pages: { slug: string; title: string; layout: Blocks }[] = [
         title: 'Relaciones a *largo plazo*',
         body: doc(p(c.about.filosofia)),
         theme: 'light',
+      },
+      {
+        blockType: 'gallery',
+        eyebrow: 'Nuestro día a día',
+        title: 'Así se vive *MSA*',
+        link: { type: 'internal', route: 'cultura-msa', label: 'Cultura MSA' },
+        theme: 'mist',
       },
       {
         blockType: 'cta',
@@ -198,6 +263,22 @@ const pages: { slug: string; title: string; layout: Blocks }[] = [
         size: 'compact',
       },
       { blockType: 'testimonials', title: 'Testimonios', theme: 'light' },
+      {
+        blockType: 'stats',
+        items: [
+          { value: '18+', label: 'Años acompañando empresas' },
+          { value: '7', label: 'Áreas especializadas' },
+          { value: '2', label: 'Sedes en Panamá' },
+          { value: 'BR · EU', label: 'Proyectos internacionales' },
+        ],
+      },
+      {
+        blockType: 'features',
+        eyebrow: 'Sectores',
+        title: 'Experiencia en *distintas industrias*',
+        items: x.industries.map((i) => ({ ...i })),
+        theme: 'mist',
+      },
       {
         blockType: 'cta',
         title: '¿Quieres ser el *próximo caso*?',
@@ -227,6 +308,12 @@ const pages: { slug: string; title: string; layout: Blocks }[] = [
         body: paragraphs(c.culture.kickoffs),
         imagePosition: 'right',
         link: { type: 'none' },
+        theme: 'light',
+      },
+      {
+        blockType: 'gallery',
+        eyebrow: 'Galería',
+        title: 'Momentos *del equipo*',
         theme: 'light',
       },
       {
@@ -308,6 +395,9 @@ export async function seedContent(payload: Payload, opts: { adminEmail?: string;
       email: c.contact.email,
       officeName: c.contact.officeName,
       address: c.contact.address,
+      // Por confirmar con MSA.
+      hours: 'Lunes a viernes, 8:00 a. m. – 5:00 p. m.',
+      mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Oceania+Business+Plaza+Torre+2000+Panam%C3%A1',
       offices: c.contact.offices.map((o) => ({ ...o, status: o.status as 'active' | 'soon' | 'international' })),
       departments: c.contact.departments.map((d) => ({ ...d, icon: d.icon as IconValue })),
       whatsappNumber: c.contact.whatsapp,
@@ -316,15 +406,19 @@ export async function seedContent(payload: Payload, opts: { adminEmail?: string;
     },
   })
 
+  const serviceIds: Record<string, number> = {}
   for (const [i, s] of c.services.entries()) {
-    await upsert(payload, 'services', { slug: { equals: s.slug } }, {
+    const extra = x.serviceExtras[s.slug]
+    const saved = (await upsert(payload, 'services', { slug: { equals: s.slug } }, {
       ...s,
-      // El detalle (listado de servicios por área) lo envía MSA; mientras tanto la página
-      // muestra el resumen, la navegación entre áreas y el bloque para agendar.
-      body: null,
+      // Detalle de EJEMPLO (content-extra.ts) hasta que MSA envíe el listado real por área.
+      body: extra?.body ?? null,
+      features: extra?.features.map((text) => ({ text })) ?? [],
+      faq: extra?.faq ?? [],
       order: (i + 1) * 10,
       featured: true,
-    })
+    })) as { id: number }
+    serviceIds[s.slug] = saved.id
   }
 
   const groupIds: Record<string, number> = {}
@@ -351,9 +445,24 @@ export async function seedContent(payload: Payload, opts: { adminEmail?: string;
     await upsert(payload, 'testimonials', { author: { equals: t.author } }, t)
   }
 
+  for (const post of x.posts) {
+    await upsert(payload, 'posts', { slug: { equals: post.slug } }, {
+      title: post.title,
+      slug: post.slug,
+      excerpt: post.excerpt,
+      category: post.category,
+      publishedAt: post.publishedAt,
+      content: post.content,
+      relatedService: post.service ? serviceIds[post.service] : null,
+      _status: 'published',
+    })
+  }
+
   for (const page of pages) {
     await upsert(payload, 'pages', { slug: { equals: page.slug } }, { ...page, _status: 'published' })
   }
+
+  await payload.updateGlobal({ slug: 'site-settings', data: { seedVersion: SEED_VERSION }, context: ctx })
 
   payload.logger.info('Seed: listo')
 }

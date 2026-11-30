@@ -4,6 +4,7 @@ import { PageHeader } from '@/components/PageHeader'
 import { getPayloadClient, getTeam } from '@/lib/payload'
 import { pageMetadata } from '@/lib/seo'
 import { getSite } from '@/lib/site'
+import { loadDesign } from '@/designs/registry'
 import type { Team, TeamGroup } from '@/payload-types'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/equipo'>): Promise<Metadata> {
@@ -30,11 +31,15 @@ export default async function TeamPage({ params }: PageProps<'/[locale]/equipo'>
     ...groupsRes.docs.map((g) => ({ group: g, people: byGroup.get(g.id) ?? [] })),
     { group: null, people: byGroup.get('none') ?? [] },
   ].filter((g) => g.people.length > 0 || (g.group && g.group.description))
+  const crumbs = [{ href: `/${site.locale}`, label: dict.common.home }, { label: dict.nav.team }]
+  const Custom = (await loadDesign(site.design)).pages?.team
+  if (Custom) return <Custom site={site} groups={groups} crumbs={crumbs} />
 
   return (
     <>
       <PageHeader
-        breadcrumbs={[{ href: `/${site.locale}`, label: dict.common.home }, { label: dict.nav.team }]}
+        breadcrumbs={crumbs}
+        photo="kickoff-room"
         eyebrow={dict.team.badge}
         title={dict.team.title}
         intro={dict.team.intro}

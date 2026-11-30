@@ -12,6 +12,8 @@ import { bookingLink, whatsappHref } from '@/lib/links'
 import { getServiceBySlug } from '@/lib/payload'
 import { pageMetadata } from '@/lib/seo'
 import { getSite } from '@/lib/site'
+import { loadDesign } from '@/designs/registry'
+import { photoForService } from '@/lib/demo-photos'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/servicios/[slug]'>): Promise<Metadata> {
   const { locale, slug } = await params
@@ -47,11 +49,13 @@ export default async function ServicePage({ params }: PageProps<'/[locale]/servi
     { href: href(site.locale, 'servicios'), label: dict.nav.services },
     { label: service.title },
   ]
+  const Custom = (await loadDesign(site.design)).pages?.service
+  if (Custom) return <Custom site={site} service={service} crumbs={crumbs} />
 
   return (
     <>
       <WhatsAppMessage message={waMessage} />
-      <PageHeader breadcrumbs={crumbs} eyebrow={dict.common.serviceAreas} title={service.title} intro={service.summary}>
+      <PageHeader breadcrumbs={crumbs} photo={photoForService(service.slug)} eyebrow={dict.common.serviceAreas} title={service.title} intro={service.summary}>
         <div className="mt-9 flex flex-wrap items-center gap-3">
           <ButtonLink link={booking} label={dict.common.bookThisService} />
           {wa && (

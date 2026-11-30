@@ -175,6 +175,12 @@ export const SiteSettings: GlobalConfig = {
               type: 'text',
               admin: { description: 'Solo se carga si la persona acepta las cookies de analítica.' },
             },
+            {
+              // Versión del contenido inicial cargado (src/seed/seed.ts → SEED_VERSION). Uso interno.
+              name: 'seedVersion',
+              type: 'number',
+              admin: { hidden: true },
+            },
           ],
         },
       ],

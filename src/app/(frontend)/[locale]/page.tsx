@@ -38,5 +38,5 @@ export default async function HomePage({ params }: PageProps<'/[locale]'>) {
     )
   }
 
-  return <RenderBlocks blocks={page.layout} site={site} />
+  return <RenderBlocks blocks={page.layout} site={site} page="inicio" />
 }
