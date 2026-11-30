@@ -29,6 +29,20 @@ Actualizado: 24 nov 2026 (arranque del desarrollo, después de recibir el Excel 
 
 - [ ] **Blog / alertas.** El Excel no menciona blog, pero en Instagram publican mucho contenido de alertas fiscales. Lo dejamos en el menú como "Blog" (alertas, artículos y actividades del equipo; las actividades también salen en "Cultura MSA"). ¿Lo mantienen en el menú o solo en el footer?
 
+## Para MSA — contenido de ejemplo de las propuestas
+
+Para que las propuestas se vean como sitios completos, el demo trae contenido que **no viene del Excel**
+(redactado de forma general en `src/seed/content-extra.ts`, editable en el panel). Hay que validarlo o reemplazarlo:
+
+- [ ] **Detalle de cada servicio**: descripción, lista "Qué hacemos" y preguntas frecuentes de las 7 áreas.
+- [ ] **Blog**: 9 publicaciones de ejemplo (alertas, artículos y actividades) basadas en temas de su Instagram.
+- [ ] **Sectores** que atienden (hoy: comercio, construcción, logística, turismo, agroindustria, servicios profesionales).
+- [ ] **Proceso de trabajo** (Diagnóstico → Plan → Ejecución → Seguimiento) y **trayectoria** en Nosotros.
+- [ ] **Horario de oficina** (asumido: lunes a viernes, 8:00 a. m. – 5:00 p. m.; lo usa el indicador "Abierto ahora").
+- [ ] **Calendario fiscal** de la portada: ITBMS (día 15), décimo tercer mes (15 abr/ago/dic), impuesto estimado
+      (30 jun, 30 sep, 31 dic), renta personas naturales (15 mar) y jurídicas (31 mar). ¿Agregan o quitan fechas?
+- [ ] **Fotos**: todas son de ejemplo (Unsplash), incluidos los retratos del equipo. Necesitamos las fotos reales.
+
 ## Tilín (agenda por departamento)
 
 - [ ] MSA pide agendar **por departamento**: Presidencia Estratégica, Fiscal y Tributario, Recursos Humanos, Legal Corporativo, Finanzas y Auditoría (y Compliance en contacto). ¿Se modela cada uno como un servicio de Tilín o como un profesional (`staff_id`)?

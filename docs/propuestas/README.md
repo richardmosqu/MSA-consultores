@@ -37,7 +37,8 @@ Igual que el sitio (ver README principal), con dos variables más en el servicio
 | --- | --- |
 | `NEXT_PUBLIC_DEMO` | `1` → el selector A · B · C · D está siempre visible |
 | `NEXT_PUBLIC_DESIGN` | propuesta que ve quien entra sin elegir (vacío = `cercana`) |
-| `SEED_ON_START` | `1` → si la base está vacía, carga el contenido inicial al arrancar (después de las migraciones) |
+| `SEED_ON_START` | `1` → carga el contenido inicial al arrancar si la base está vacía o si subió `SEED_VERSION` (src/seed/seed.ts). **Quitarlo cuando MSA empiece a editar en el panel**, o el contenido de ejemplo pisará sus cambios en el siguiente cambio de versión |
+| `NEXT_PUBLIC_DEMO_PHOTOS` | `0` → oculta las fotos de ejemplo (por defecto se muestran donde no hay foto propia) |
 
 Sin `NEXT_PUBLIC_DEMO` también funciona: el selector aparece en cuanto se entra por `/propuestas` o con `?diseno=`.
 
