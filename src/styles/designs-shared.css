@@ -24,3 +24,16 @@
 .decor-impacto {
   display: none;
 }
+
+/* Móvil: ritmo vertical más compacto entre secciones. En pantallas angostas las columnas se apilan y
+   el aire de dos secciones seguidas se suma; con el relleno de escritorio quedaban franjas vacías. */
+@media (max-width: 639px) {
+  main > section:is(.py-20, .py-24, .py-28) {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  main > section.py-16 {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+}

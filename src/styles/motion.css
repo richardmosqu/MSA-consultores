@@ -23,6 +23,16 @@
   opacity: 0;
   transform: translate3d(0, 28px, 0);
 }
+/* En móvil: más rápido y sin esperas largas por el escalonado (las columnas se apilan). */
+@media (max-width: 767px) {
+  .js-motion [data-reveal] {
+    transition-duration: 0.55s;
+    transition-delay: min(var(--reveal-delay, 0ms), 120ms);
+  }
+  .js-motion [data-reveal]:not([data-shown]) {
+    transform: translate3d(0, 16px, 0);
+  }
+}
 .js-motion [data-reveal='down']:not([data-shown]) {
   transform: translate3d(0, -24px, 0);
 }
