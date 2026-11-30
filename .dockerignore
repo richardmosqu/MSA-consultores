@@ -1,0 +1,12 @@
+# Lo que no entra en la imagen de Docker (Railway)
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+docs
+tests
+public/media
+*.log
+.vscode

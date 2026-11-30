@@ -21,6 +21,7 @@ import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
 import { defaultLocale, localeLabels, locales } from './i18n/config'
 import { migrations } from './migrations'
+import { seedContent } from './seed/seed'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
@@ -76,6 +77,17 @@ export default buildConfig({
     prodMigrations: migrations,
   }),
   sharp,
+  // Entorno de prueba: con SEED_ON_START=1, si la base está vacía se carga el contenido inicial
+  // al arrancar (después de las migraciones). Idempotente; en producción real no se usa.
+  onInit: async (payload) => {
+    if (process.env.SEED_ON_START !== '1') return
+    const { totalDocs } = await payload.count({ collection: 'pages' })
+    if (totalDocs > 0) return
+    await seedContent(payload, {
+      adminEmail: process.env.SEED_ADMIN_EMAIL,
+      adminPassword: process.env.SEED_ADMIN_PASSWORD,
+    })
+  },
   plugins: [
     seoPlugin({
       collections: ['pages', 'posts', 'services'],

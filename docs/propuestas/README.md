@@ -37,6 +37,7 @@ Igual que el sitio (ver README principal), con dos variables más en el servicio
 | --- | --- |
 | `NEXT_PUBLIC_DEMO` | `1` → el selector A · B · C · D está siempre visible |
 | `NEXT_PUBLIC_DESIGN` | propuesta que ve quien entra sin elegir (vacío = `cercana`) |
+| `SEED_ON_START` | `1` → si la base está vacía, carga el contenido inicial al arrancar (después de las migraciones) |
 
 Sin `NEXT_PUBLIC_DEMO` también funciona: el selector aparece en cuanto se entra por `/propuestas` o con `?diseno=`.
 
