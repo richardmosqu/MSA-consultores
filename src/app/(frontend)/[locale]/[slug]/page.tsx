@@ -7,8 +7,6 @@ import { pageMetadata } from '@/lib/seo'
 import { getSite } from '@/lib/site'
 
 // Páginas del builder: Nosotros, Casos de éxito, Cultura MSA, Privacidad y las que MSA cree.
-export const generateStaticParams = async () => []
-
 const routeFor = (slug: string): { route: RouteKey | ''; rest: string[] } =>
   slug in routeSegments ? { route: slug as RouteKey, rest: [] } : { route: '', rest: [slug] }
 

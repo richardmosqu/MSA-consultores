@@ -12,8 +12,6 @@ import { getPostBySlug } from '@/lib/payload'
 import { pageMetadata } from '@/lib/seo'
 import { getSite } from '@/lib/site'
 
-export const generateStaticParams = async () => []
-
 export async function generateMetadata({ params }: PageProps<'/[locale]/blog/[slug]'>): Promise<Metadata> {
   const { locale, slug } = await params
   const site = await getSite(locale)

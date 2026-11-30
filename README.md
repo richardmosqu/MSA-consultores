@@ -102,7 +102,7 @@ desde `/admin` y queda como administrador. Después de desplegar en una base vac
 - [x] Plan, cotización y aprobación
 - [x] Insumos recibidos: identidad visual (Instagram) y Excel de secciones y textos
 - [x] Base técnica: Next.js + Payload, 4 idiomas, panel, builder, SEO, cookies (Ley 81), formulario, WhatsApp
-- [x] Cuatro propuestas de diseño en vivo (A · Impacto, B · Cercana, C · Editorial, D · Institucional), página `/propuestas` y selector ([docs/propuestas](docs/propuestas/))
+- [x] Cuatro propuestas de diseño en vivo (A · Impacto, B · Cercana, C · Confianza, D · Dinámica), página `/propuestas` y selector ([docs/propuestas](docs/propuestas/))
 - [ ] MSA elige propuesta
 - [x] Contenido inicial del Excel cargado (español)
 - [ ] Entorno de prueba en Railway para que MSA revise

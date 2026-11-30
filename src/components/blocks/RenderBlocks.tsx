@@ -16,6 +16,8 @@ import {
   TimelineBlock,
 } from './Blocks'
 import { HeroBlock } from './Hero'
+import { designBlocks } from '@/designs'
+import type { OverrideProps } from '@/designs/shared'
 import type { Crumb } from '../Breadcrumbs'
 
 export function RenderBlocks({
@@ -32,6 +34,22 @@ export function RenderBlocks({
     <>
       {blocks.map((block, i) => {
         const key = block.id ?? `${block.blockType}-${i}`
+        // Bloque propio de la propuesta de diseño activa (C y D), si lo tiene.
+        const Override = designBlocks[site.design]?.[block.blockType] as
+          | ((props: OverrideProps<typeof block.blockType>) => React.ReactNode)
+          | undefined
+        if (Override) {
+          return (
+            <Override
+              key={key}
+              block={block as never}
+              site={site}
+              first={i === 0}
+              blocks={blocks}
+              breadcrumbs={i === 0 ? breadcrumbs : undefined}
+            />
+          )
+        }
         switch (block.blockType) {
           case 'hero':
             return (

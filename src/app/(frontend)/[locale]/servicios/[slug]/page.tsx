@@ -13,8 +13,6 @@ import { getServiceBySlug } from '@/lib/payload'
 import { pageMetadata } from '@/lib/seo'
 import { getSite } from '@/lib/site'
 
-export const generateStaticParams = async () => []
-
 export async function generateMetadata({ params }: PageProps<'/[locale]/servicios/[slug]'>): Promise<Metadata> {
   const { locale, slug } = await params
   const site = await getSite(locale)

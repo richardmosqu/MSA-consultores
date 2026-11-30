@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { CookieBanner } from '@/components/CookieBanner'
-import { DesignSwitcher, designScript } from '@/components/DesignSwitcher'
-import { defaultDesign } from '@/lib/designs'
+import { DesignSwitcher } from '@/components/DesignSwitcher'
+import { demoMode } from '@/lib/designs'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { WhatsAppFloat, WhatsAppProvider } from '@/components/WhatsApp'
@@ -9,10 +9,10 @@ import { href, localeTags } from '@/i18n'
 import { getSite } from '@/lib/site'
 import '../globals.css'
 
-// Páginas en caché (ISR): se generan en la primera visita y se invalidan
-// cuando el equipo publica cambios en el panel.
-export const revalidate = 3600
-export const generateStaticParams = async () => []
+// Fase de propuestas: cada visita se arma con la propuesta de diseño elegida (cookie), así que el
+// sitio se renderiza por petición. Cuando MSA elija, se vuelve a caché (ISR): revalidate = 3600 y
+// generateStaticParams = [] en este layout y en las páginas con [slug]. Ver docs/propuestas.
+export const dynamic = 'force-dynamic'
 
 export const viewport: Viewport = { themeColor: '#030823', width: 'device-width', initialScale: 1 }
 
@@ -35,15 +35,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   const { locale, dict, settings, nav, booking } = site
 
   return (
-    <html
-      lang={localeTags[locale]}
-      // Propuesta de diseño por defecto (variable NEXT_PUBLIC_DESIGN); en revisión se cambia con ?diseno=
-      data-design={defaultDesign}
-      suppressHydrationWarning
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: designScript }} />
-      </head>
+    <html lang={localeTags[locale]} data-design={site.design}>
       <body>
         <a
           href="#contenido"
@@ -72,7 +64,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
           <Footer locale={locale} dict={dict} settings={settings} nav={nav} services={site.serviceLinks} />
           <WhatsAppFloat label={dict.common.writeWhatsApp} />
         </WhatsAppProvider>
-        <DesignSwitcher locale={locale} />
+        {(demoMode || site.designChosen) && <DesignSwitcher locale={locale} current={site.design} />}
         <CookieBanner gaId={settings.gaId} privacyHref={href(locale, 'privacidad')} labels={dict.cookies} />
       </body>
     </html>

@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { defaultLocale, internalSegment, isLocale, locales, type Locale } from './i18n/config'
+import { DESIGN_COOKIE, resolveDesignParam } from './lib/designs'
 
 // 1. Sin idioma en la URL → redirige al idioma del navegador (o español).
 // 2. Con idioma y segmento traducido (/en/services) → reescribe a la carpeta interna (/en/servicios).
@@ -21,6 +22,17 @@ function preferredLocale(request: NextRequest): Locale {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
+
+  // Revisión de propuestas: ?diseno=a|b|c|d (o el nombre) deja la cookie y limpia la URL.
+  const designParam = resolveDesignParam(request.nextUrl.searchParams.get('diseno'))
+  if (designParam) {
+    const url = request.nextUrl.clone()
+    url.searchParams.delete('diseno')
+    const res = NextResponse.redirect(url)
+    if (designParam === 'reset') res.cookies.delete(DESIGN_COOKIE)
+    else res.cookies.set(DESIGN_COOKIE, designParam, { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' })
+    return res
+  }
   const [, first, second, ...rest] = pathname.split('/')
 
   if (!isLocale(first)) {

@@ -46,8 +46,13 @@ PDF en [docs/propuestas](propuestas/)):
 - **A · Impacto** — fiel a su Instagram: azul noche y eléctrico, mayúsculas gruesas, diagonales y trama de puntos.
 - **B · Cercana** — siguiendo la referencia que compartió Richard: fondos claros, paneles y tarjetas redondeadas,
   etiquetas tipo píldora, botones con flecha, titulares de peso regular.
-- **C · Editorial** — serif con cursivas (eco del logotipo), esquinas rectas, líneas finas, fondo papel, secciones numeradas.
-- **D · Institucional** — corporativa: IBM Plex Sans, portada dividida, retícula, títulos a la izquierda, filetes azules.
+- **C · Confianza** — (ref. Bankrate) portada azul noche con serifa y trazos a mano, tarjetas flotantes, banda crema con
+  cifras y panel interactivo según la etapa de la empresa.
+- **D · Dinámica** — (ref. theClose, MoneyHub, Malloy) degradado azul, condensadas en mayúsculas, acento celeste, buscador
+  "¿Qué necesita tu empresa?", retícula bento con cifras, equipo alrededor de una estrella.
+
+Las primeras C (Editorial) y D (Institucional) se descartaron el 30 nov por genéricas: eran el mismo esquema con otros
+colores y fuentes. Las nuevas tienen bloques propios.
 
 Las cuatro dependen de **fotos reales** (portada, ambiente y retratos); sin ellas se ven ordenadas pero con espacios reservados.
 

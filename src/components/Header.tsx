@@ -102,10 +102,11 @@ export function Header({
   const megaItem = items.find((i) => i.href === mega && i.children?.length)
   const design = useSyncExternalStore(subscribeDesign, getDesign, () => null)
   // Sobre el hero el header es transparente; al bajar (o con un menú abierto) se vuelve una barra blanca.
-  // Editorial e Institucional tienen portada clara: el header es claro desde el inicio.
-  // Impacto mantiene la barra oscura también al bajar.
-  const solid = scrolled || open || !!megaItem || design === 'editorial' || design === 'institucional'
-  const light = solid && design !== 'impacto'
+  // B (Cercana): transparente sobre la portada y blanco al bajar.
+  // A (Impacto) y D (Dinámica): transparente y luego barra oscura. C (Confianza): barra oscura siempre.
+  const darkBar = design === 'impacto' || design === 'confianza' || design === 'dinamica'
+  const solid = scrolled || open || !!megaItem || design === 'confianza'
+  const light = solid && !darkBar
   const linkBase = light ? 'text-ink/80 hover:text-ink' : 'text-white/85 hover:text-white'
   const linkActive = light ? 'text-accent' : solid ? 'text-[#7fa6ff]' : 'text-white'
 

@@ -4,15 +4,18 @@
 @import '@fontsource-variable/playfair-display';
 @import '@fontsource-variable/playfair-display/wght-italic.css';
 @import '@fontsource-variable/montserrat';
-@import '@fontsource-variable/ibm-plex-sans';
+@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/inter';
+@import '@fontsource/barlow-condensed/600.css';
+@import '@fontsource/barlow-condensed/700.css';
 
 /*
   Cuatro propuestas de diseño para MSA (ver docs/propuestas y src/lib/designs.ts).
-  Se eligen con <html data-design="…">:
-    A · impacto       → fiel a Instagram: mayúsculas gruesas, azul intenso, cortes diagonales
-    B · cercana       → por defecto: marcos y tarjetas redondeadas, Outfit, azul de MSA como acento
-    C · editorial     → serif, esquinas rectas, líneas finas, papel cálido, secciones numeradas
-    D · institucional → corporativa: IBM Plex Sans, portada dividida, retícula y bordes rectos
+  El servidor pone <html data-design="…"> según la cookie del selector:
+    A · impacto   → fiel a Instagram: mayúsculas gruesas, azul intenso, cortes diagonales (solo CSS)
+    B · cercana   → por defecto: marcos y tarjetas redondeadas, Outfit, azul de MSA como acento (solo CSS)
+    C · confianza → serifa con trazos a mano, tarjetas flotantes, panel por etapa (CSS + src/designs/confianza.tsx)
+    D · dinamica  → fintech: degradado azul, condensadas, celeste, bento (CSS + src/designs/dinamica.tsx)
   Los componentes usan tokens (rounded-card, rounded-dot, bg-surface, font-display…) y cada propuesta
   cambia sus valores; las reglas de cada una van fuera de @layer para poder pisar las utilidades.
 */
@@ -26,6 +29,7 @@
   --color-line: #e1e6ef;
   --color-muted: #5b6580;
   --color-paper: #ffffff;
+  --color-pop: #3cc4ff;
   --color-whatsapp: #25d366;
 
   --radius-card: 24px;
@@ -196,68 +200,28 @@
 /* ════════════════════ Reglas compartidas entre propuestas ════════════════════ */
 
 /* A, C y D: marcos a sangre (sin margen ni esquinas) y header a todo el ancho */
-:is([data-design='impacto'], [data-design='editorial'], [data-design='institucional']) .frame {
+:is([data-design='impacto'], [data-design='confianza'], [data-design='dinamica']) .frame {
   @apply mx-0 rounded-none;
 }
-:is([data-design='impacto'], [data-design='editorial'], [data-design='institucional']) .header-wrap {
+:is([data-design='impacto'], [data-design='confianza'], [data-design='dinamica']) :is(section, footer):has(> .frame) {
+  padding-block: 0;
+}
+:is([data-design='impacto'], [data-design='confianza'], [data-design='dinamica']) .header-wrap {
   @apply p-0;
 }
-:is([data-design='impacto'], [data-design='editorial'], [data-design='institucional']) :is(.header-bar, .header-panel) {
+:is([data-design='impacto'], [data-design='confianza'], [data-design='dinamica']) :is(.header-bar, .header-panel) {
   @apply max-w-none rounded-none;
 }
-:is([data-design='impacto'], [data-design='editorial'], [data-design='institucional']) .header-bar {
+:is([data-design='impacto'], [data-design='confianza'], [data-design='dinamica']) .header-bar {
   @apply px-5 sm:h-20 sm:px-10;
 }
-:is([data-design='editorial'], [data-design='institucional']) .header-bar.is-solid {
-  @apply border-b border-line shadow-none;
-}
-:is([data-design='impacto'], [data-design='editorial'], [data-design='institucional']) .header-panel {
+:is([data-design='impacto'], [data-design='confianza'], [data-design='dinamica']) .header-panel {
   @apply mt-0 border-b border-line shadow-none ring-0;
 }
 
 /* Decoración de Impacto: oculta en las demás */
 .decor-impacto {
   display: none;
-}
-
-/* C y D: portada clara (texto azul noche). Pisan los colores "sobre oscuro" del hero. */
-:is([data-design='editorial'], [data-design='institucional']) .hero-frame {
-  @apply border-b border-line bg-paper text-ink;
-}
-:is([data-design='editorial'], [data-design='institucional']) .hero-frame :is(.glow, .hero-overlay) {
-  display: none;
-}
-:is([data-design='editorial'], [data-design='institucional']) .hero-frame .hl {
-  @apply text-accent;
-}
-:is([data-design='editorial'], [data-design='institucional']) .hero-frame .hl-dim {
-  color: inherit;
-}
-:is([data-design='editorial'], [data-design='institucional'])
-  .hero-frame
-  :is(.text-white\/75, .text-white\/70, .text-white\/60) {
-  @apply text-muted;
-}
-:is([data-design='editorial'], [data-design='institucional']) .hero-frame :is(.text-white, .text-white\/90) {
-  @apply text-ink;
-}
-:is([data-design='editorial'], [data-design='institucional']) .hero-frame .pill-label-dark {
-  @apply text-accent;
-}
-:is([data-design='editorial'], [data-design='institucional']) .hero-frame .btn-glass {
-  @apply border-line bg-transparent text-ink backdrop-blur-none hover:border-ink hover:bg-transparent;
-}
-:is([data-design='editorial'], [data-design='institucional']) .hero-frame .arrow-circle.bg-white\/10 {
-  @apply border-line bg-transparent text-ink;
-}
-:is([data-design='editorial'], [data-design='institucional']) .hero-shortcuts a {
-  @apply bg-transparent text-ink ring-1 ring-line backdrop-blur-none hover:bg-surface;
-}
-:is([data-design='editorial'], [data-design='institucional']) .hero-shortcuts li:first-child a {
-  @apply bg-ink text-white ring-ink;
-}
-:is([data-design='editorial'], [data-design='institucional']) .hero-content {
-  @apply pt-36 sm:pt-44;
 }
 
 /* ═══════════════════════════ A · Impacto ═══════════════════════════
@@ -340,163 +304,148 @@
   @apply font-black uppercase;
 }
 
-/* ═══════════════════════════ C · Editorial ═══════════════════════════
-   Serif en titulares (eco del logotipo), esquinas rectas, líneas finas,
-   fondo papel, portada clara tipo revista y secciones numeradas. */
-[data-design='editorial'] {
-  --color-ink: #0b1640;
-  --color-accent: #1f4fd8;
-  --color-accent-2: #173db0;
-  --color-accent-soft: #e7ebf6;
-  --color-surface: #f2efe8;
-  --color-line: #d9d4c8;
-  --color-muted: #5a5e6e;
-  --color-paper: #fbfaf7;
-  --font-display: 'Playfair Display Variable', 'Times New Roman', serif;
-  --radius-card: 0px;
-  --radius-card-sm: 0px;
-  --radius-ui: 0px;
-  --radius-dot: 0px;
-}
-[data-design='editorial'] :is(.display, .display-xl, .display-lg, .display-md) {
-  letter-spacing: -0.01em;
-}
-[data-design='editorial'] .display-xl {
-  @apply text-[2.7rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem];
-}
-[data-design='editorial'] .hl {
-  font-style: italic;
-}
-[data-design='editorial'] .hl-dim {
-  color: inherit;
-}
-[data-design='editorial'] :is(.pill-label, .pill-label-dark) {
-  @apply gap-3 border-0 bg-transparent p-0 tracking-[0.18em] backdrop-blur-none;
-}
-[data-design='editorial'] .pill-label {
-  @apply text-accent;
-}
-[data-design='editorial'] :is(.pill-label, .pill-label-dark)::before {
-  content: '';
-  @apply h-px w-6 bg-current;
-}
-[data-design='editorial'] main {
-  counter-reset: seccion;
-}
-[data-design='editorial'] .section-label::before {
-  counter-increment: seccion;
-  content: counter(seccion, decimal-leading-zero);
-  @apply h-auto w-auto bg-transparent font-display text-base tracking-normal italic;
-}
-[data-design='editorial'] .btn {
-  @apply h-12 px-7 text-[0.78rem] tracking-[0.12em] uppercase;
-}
-[data-design='editorial'] .arrow-circle {
-  @apply size-12;
-}
-[data-design='editorial'] .bg-surface {
-  box-shadow: inset 0 0 0 1px var(--color-line);
-}
-/* La foto, si la hay, pasa a ser una banda ancha bajo el título */
-[data-design='editorial'] .hero-frame .hero-media {
-  @apply relative inset-auto z-0 order-3 mx-5 mb-8 aspect-[21/9] overflow-hidden sm:mx-10;
-}
-
-/* ═══════════════════════════ D · Institucional ═══════════════════════════
-   Corporativa, al estilo de las grandes firmas: IBM Plex Sans, portada dividida
-   (texto sobre blanco, panel azul noche a la derecha), retícula, bordes casi rectos,
-   filete azul en el header y en las tarjetas. */
-[data-design='institucional'] {
-  --color-ink: #0a1f44;
-  --color-ink-2: #12306a;
-  --color-accent: #1d4ed8;
-  --color-accent-2: #1e40af;
-  --color-accent-soft: #e6eefc;
-  --color-surface: #f4f6f9;
-  --color-line: #dce2ea;
-  --color-muted: #536078;
-  --color-paper: #ffffff;
-  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
-  --radius-card: 6px;
-  --radius-card-sm: 4px;
-  --radius-ui: 4px;
-  --radius-dot: 4px;
-}
-[data-design='institucional'] :is(.display, .display-xl, .display-lg, .display-md) {
-  font-weight: 600;
-  letter-spacing: -0.02em;
-}
-[data-design='institucional'] .display-xl {
-  @apply text-[2.5rem] leading-[1.05] sm:text-6xl lg:text-[3.9rem];
-}
-[data-design='institucional'] .hl-dim {
-  color: inherit;
-}
-[data-design='institucional'] .header-bar {
-  border-top: 3px solid var(--color-accent);
-}
-[data-design='institucional'] :is(.pill-label, .pill-label-dark) {
-  @apply gap-2.5 border-0 bg-transparent p-0 tracking-[0.14em] backdrop-blur-none;
-}
-[data-design='institucional'] .pill-label {
-  @apply text-accent;
-}
-[data-design='institucional'] :is(.pill-label, .pill-label-dark)::before {
-  content: '';
-  @apply size-2 bg-current;
-}
-[data-design='institucional'] .section-heading.is-center {
-  @apply mx-0 text-left;
-}
-[data-design='institucional'] .btn {
-  @apply font-semibold;
-}
-[data-design='institucional'] .service-card {
-  border-top: 3px solid var(--color-accent);
-}
-[data-design='institucional'] dd.font-display {
-  @apply font-semibold text-accent;
-}
-[data-design='institucional'] .hero-shortcuts a {
-  @apply bg-white;
-}
-/* Portada dividida en escritorio: texto a la izquierda, panel azul noche a la derecha
-   (con la foto encima cuando la haya). */
-@media (min-width: 1024px) {
-  [data-design='institucional'] .hero-frame {
-    background: linear-gradient(90deg, var(--color-paper) 0 58%, var(--color-ink) 58% 100%);
-  }
-  [data-design='institucional'] .hero-frame::after {
-    content: '';
-    position: absolute;
-    inset: 0 0 0 58%;
-    z-index: -1;
-    background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 26px);
-  }
-  [data-design='institucional'] .hero-frame .hero-media {
-    left: 58%;
-    z-index: 0;
-  }
-  [data-design='institucional'] .hero-content > div {
-    max-width: 48%;
-  }
-}
-
-/* Ajustes de contraste y header */
+/* Ajustes de contraste de Impacto */
 [data-design='impacto'] .bg-accent .hl {
   color: #030823;
 }
 [data-design='impacto'] .bg-accent .pill-label-dark {
   color: #fff;
 }
-[data-design='institucional'] .header-bar.is-solid {
-  background: #fff;
+
+/* ═══════════════════════════ C · Confianza ═══════════════════════════
+   Azul noche + azul de MSA + crema. Titulares en serifa (Source Serif 4) con subrayado
+   a mano bajo las palabras destacadas y círculo a mano en los títulos de sección. */
+[data-design='confianza'] {
+  --color-ink: #0d1b33;
+  --color-ink-2: #16284d;
+  --color-accent: #1f5bff;
+  --color-accent-2: #1747d1;
+  --color-accent-soft: #e4ecff;
+  --color-surface: #f5f2ea;
+  --color-line: #e4dfd3;
+  --color-muted: #5a6478;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Source Serif 4 Variable', Georgia, serif;
+  --radius-card: 20px;
+  --radius-card-sm: 14px;
+  --radius-ui: 12px;
+  --radius-dot: 8px;
+}
+[data-design='confianza'] :is(.display, .display-xl, .display-lg, .display-md) {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+[data-design='confianza'] .hl-dim {
+  color: inherit;
+}
+/* Subrayado a mano (se repite en cada línea si la frase se parte) */
+[data-design='confianza'] .hl {
+  color: inherit;
+  padding-bottom: 0.12em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13C50 5 120 3 197 8' stroke='%231f5bff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M24 18C80 12 140 11 188 14' stroke='%231f5bff' stroke-width='2.5' fill='none' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E")
+    no-repeat left bottom / 100% 0.3em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+/* Círculo a mano en los títulos de sección */
+[data-design='confianza'] .section-heading .hl {
+  padding: 0.08em 0.32em;
+  margin: -0.08em -0.32em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 60' preserveAspectRatio='none'%3E%3Cpath d='M30 10C80 0 170 2 206 16c16 8 8 30-40 37-60 8-140 4-158-14C-4 26 20 12 70 8' stroke='%231f5bff' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
+    no-repeat center / 100% 100%;
+}
+[data-design='confianza'] :is(.pill-label, .pill-label-dark) {
+  @apply border-0 bg-transparent p-0 text-[0.8rem] font-semibold tracking-normal normal-case backdrop-blur-none;
+}
+[data-design='confianza'] .pill-label {
+  @apply text-accent;
+}
+[data-design='confianza'] .pill-label-dark {
+  color: #8fb0ff;
+}
+[data-design='confianza'] .btn {
+  @apply font-semibold;
+}
+[data-design='confianza'] .hero-frame .glow {
+  display: none;
+}
+[data-design='confianza'] .hero-frame :is(h1, .display-lg) {
+  @apply font-semibold;
+}
+[data-design='confianza'] .header-bar {
+  @apply border-b border-white/10;
 }
 
-/* A, C y D: los marcos van a sangre, así que el aire que los separa en B (padding del contenedor)
-   desaparece para que las bandas queden pegadas. */
-:is([data-design='impacto'], [data-design='editorial'], [data-design='institucional'])
-  :is(section, footer):has(> .frame) {
-  padding-block: 0;
+/* ═══════════════════════════ D · Dinámica ═══════════════════════════
+   Azul noche → azul en degradado, acento celeste, titulares condensados en mayúsculas
+   (Barlow Condensed) y retícula "bento". */
+[data-design='dinamica'] {
+  --color-ink: #0a0f2c;
+  --color-ink-2: #141b46;
+  --color-accent: #2145ff;
+  --color-accent-2: #1835d9;
+  --color-accent-soft: #eef1ff;
+  --color-surface: #f3f4f7;
+  --color-line: #e4e6ec;
+  --color-muted: #5b6275;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Inter Variable', sans-serif;
+  --radius-card: 22px;
+  --radius-card-sm: 16px;
+  --radius-ui: 14px;
+  --radius-dot: 9999px;
+}
+[data-design='dinamica'] :is(.display, .display-xl, .display-lg, .display-md) {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.005em;
+  line-height: 0.95;
+}
+[data-design='dinamica'] .display-lg {
+  @apply text-5xl sm:text-6xl;
+}
+[data-design='dinamica'] .hl-dim {
+  color: inherit;
+}
+[data-design='dinamica'] .hl {
+  color: var(--color-ink);
+  background: var(--color-pop);
+  padding: 0 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+[data-design='dinamica'] .on-dark .hl {
+  color: var(--color-pop);
+  background: none;
+  padding: 0;
+}
+/* Botón principal en celeste */
+[data-design='dinamica'] .btn-accent {
+  @apply bg-pop text-ink hover:bg-pop hover:brightness-95;
+}
+[data-design='dinamica'] .arrow-circle.bg-accent {
+  @apply bg-pop text-ink;
+}
+[data-design='dinamica'] :is(.pill-label, .pill-label-dark) {
+  @apply rounded-md border-0 px-2.5 py-1 tracking-[0.12em];
+}
+[data-design='dinamica'] .pill-label {
+  @apply bg-pop text-ink;
+}
+[data-design='dinamica'] .pill-label-dark {
+  @apply bg-pop text-ink;
+}
+/* Cabecera de páginas internas: mismo degradado que la portada */
+[data-design='dinamica'] .hero-frame {
+  background-image: linear-gradient(to bottom, #050a2b, #0b1d7a 60%, #2145ff);
+}
+[data-design='dinamica'] .hero-frame .glow {
+  display: none;
+}
+[data-design='dinamica'] .service-card {
+  @apply ring-0;
+  background: var(--color-surface);
+}
+[data-design='dinamica'] :is(h1, h2):has(.hl) {
+  line-height: 1.04;
 }
