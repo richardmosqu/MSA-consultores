@@ -1,7 +1,8 @@
 /* ═══════════════════════════ C · Confianza ═══════════════════════════
    Firma de asesoría financiera: azul noche, azul rey de MSA y grises fríos.
    Titulares en serifa (Source Serif 4) para dar solidez; texto en Inter; retícula fina
-   tipo gráfico en las bandas oscuras; tarjetas con borde fino. */
+   tipo gráfico en las bandas oscuras; tarjetas con borde fino y radios pequeños.
+   Movimiento sobrio: aparecer, dibujar el gráfico, contar cifras y rieles finos. */
 [data-design='confianza'] {
   --color-ink: #0b1f3f;
   --color-ink-2: #12305c;
@@ -15,8 +16,11 @@
   --font-display: 'Source Serif 4 Variable', Georgia, serif;
   --radius-card: 14px;
   --radius-card-sm: 10px;
-  --radius-ui: 10px;
+  --radius-ui: 8px;
   --radius-dot: 8px;
+}
+[data-design='confianza'] body {
+  font-feature-settings: 'cv11', 'ss01';
 }
 [data-design='confianza'] :is(.display, .display-xl, .display-lg, .display-md) {
   font-weight: 600;
@@ -31,15 +35,24 @@
 [data-design='confianza'] .on-dark .hl {
   color: #9db7ff;
 }
-/* Retícula fina tipo gráfico para las bandas azul noche */
+
+/* Retícula fina tipo gráfico para las bandas azul noche (y versión clara para superficies) */
 [data-design='confianza'] .grid-lines {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
 }
+[data-design='confianza'] .grid-lines-light {
+  background-image:
+    linear-gradient(rgba(11, 31, 63, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(11, 31, 63, 0.05) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Etiquetas: texto en versalitas con un filete corto delante */
 [data-design='confianza'] :is(.pill-label, .pill-label-dark) {
-  @apply gap-2 border-0 bg-transparent p-0 text-[0.72rem] font-semibold tracking-[0.14em] backdrop-blur-none;
+  @apply gap-2.5 border-0 bg-transparent p-0 text-[0.7rem] font-semibold tracking-[0.14em] backdrop-blur-none;
 }
 [data-design='confianza'] .pill-label {
   @apply text-accent;
@@ -49,11 +62,21 @@
 }
 [data-design='confianza'] :is(.pill-label, .pill-label-dark)::before {
   content: '';
-  @apply h-px w-6 bg-current;
+  @apply h-px w-6 shrink-0 bg-current;
 }
+
+/* Botones: rectángulos de radio pequeño, seminegrita */
 [data-design='confianza'] .btn {
   @apply font-semibold;
 }
+[data-design='confianza'] .btn-glass {
+  @apply border-white/20 bg-white/[0.06] backdrop-blur-none hover:bg-white/[0.12];
+}
+[data-design='confianza'] .btn-outline {
+  @apply border-line hover:border-ink;
+}
+
+/* Portada general (por si alguna página la usa) */
 [data-design='confianza'] .hero-frame {
   background-image:
     linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
@@ -66,9 +89,153 @@
 [data-design='confianza'] .hero-frame :is(h1, .display-lg) {
   @apply font-semibold;
 }
+
+/* Header: barra azul noche con filete inferior */
 [data-design='confianza'] .header-bar {
   @apply border-b border-white/10;
 }
+[data-design='confianza'] .header-bar.is-solid {
+  background-color: rgb(11 31 63 / 0.97);
+  box-shadow: none;
+}
+[data-design='confianza'] .header-panel {
+  @apply rounded-none;
+}
 [data-design='confianza'] .service-card {
   @apply ring-line;
+}
+
+/* ── Texto editorial ── */
+[data-design='confianza'] .prose-msa :where(h2) {
+  @apply font-semibold tracking-[-0.015em];
+}
+[data-design='confianza'] .prose-msa :where(h3) {
+  @apply font-semibold;
+}
+/* Primer párrafo como entradilla en serifa */
+[data-design='confianza'] .cz-editorial .prose-msa > p:first-child {
+  @apply mt-0 font-display text-[1.2rem] leading-relaxed text-ink sm:text-[1.35rem];
+}
+[data-design='confianza'] .on-dark .cz-editorial .prose-msa > p:first-child {
+  @apply text-white;
+}
+/* Imagen y texto: primer párrafo en tinta */
+[data-design='confianza'] .cz-copy .prose-msa > p:first-child {
+  @apply mt-0 text-[1.08rem] text-ink;
+}
+[data-design='confianza'] .on-dark .cz-copy .prose-msa > p:first-child {
+  @apply text-white;
+}
+/* Artículo: cuerpo más amplio, subtítulos con filete */
+[data-design='confianza'] .cz-article .prose-msa {
+  @apply text-[1.06rem] leading-[1.8] text-[#3c475d];
+}
+[data-design='confianza'] .cz-article .prose-msa > p:first-child {
+  @apply mt-0 font-display text-[1.3rem] leading-relaxed text-ink;
+}
+[data-design='confianza'] .cz-article .prose-msa :where(h2) {
+  @apply mt-12 border-t border-line pt-8 text-[1.6rem];
+}
+[data-design='confianza'] .cz-article .prose-msa :where(ul) {
+  @apply list-none pl-0;
+}
+[data-design='confianza'] .cz-article .prose-msa :where(ul > li) {
+  @apply relative my-2.5 border-b border-line pb-2.5 pl-7;
+}
+[data-design='confianza'] .cz-article .prose-msa :where(ul > li)::before {
+  content: '';
+  @apply absolute top-[0.7em] left-1 size-2 rounded-full border-2 border-accent;
+}
+/* Documento legal */
+[data-design='confianza'] .cz-doc .prose-msa :where(h3) {
+  @apply mt-10 border-t border-line pt-6 text-xl;
+}
+[data-design='confianza'] .cz-doc .prose-msa > :first-child {
+  @apply mt-0 font-display text-[1.15rem] text-ink;
+}
+
+/* ── Preguntas frecuentes: apertura suave ── */
+[data-design='confianza'] .cz-faq[open] .cz-faq-body {
+  animation: confianza-fade-down 0.45s var(--ease-out) both;
+}
+
+/* ── Movimiento propio ── */
+@keyframes confianza-rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes confianza-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes confianza-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes confianza-pop {
+  from {
+    opacity: 0;
+    scale: 0.2;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes confianza-fade-down {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -6px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+[data-design='confianza'] .cz-rise {
+  animation: confianza-rise 1s var(--ease-out) 0.2s both;
+}
+[data-design='confianza'] .cz-rise-2 {
+  animation-delay: 0.55s;
+}
+[data-design='confianza'] .cz-rise-3 {
+  animation-delay: 0.8s;
+}
+/* Gráfico del panel: la línea se dibuja al cargar, luego el área y el punto actual */
+[data-design='confianza'] .cz-draw {
+  stroke-dasharray: 1;
+  animation: confianza-draw 1.9s var(--ease-in-out) 0.6s both;
+}
+[data-design='confianza'] .cz-area {
+  animation: confianza-fade 1s ease 1.8s both;
+}
+[data-design='confianza'] .cz-dot {
+  animation: confianza-pop 0.5s var(--ease-out) 2.3s both;
+}
+[data-design='confianza'] .cz-fade-in {
+  animation: confianza-fade 0.5s ease both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-design='confianza']
+    :is(.cz-rise, .cz-draw, .cz-area, .cz-dot, .cz-fade-in, .cz-faq[open] .cz-faq-body) {
+    animation: none !important;
+  }
+  [data-design='confianza'] .cz-draw {
+    stroke-dasharray: none;
+  }
 }
