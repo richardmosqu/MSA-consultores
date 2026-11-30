@@ -1,6 +1,7 @@
 /* ═══════════════════════════ D · Dinámica ═══════════════════════════
-   Azul noche → azul en degradado, acento azul hielo, titulares condensados en mayúsculas
-   (Barlow Condensed) y retícula "bento". */
+   "Fintech sobrio": azul noche → azul rey en degradado, un solo acento azul hielo (--color-pop),
+   titulares condensados en mayúsculas (Barlow Condensed 700), texto en Inter y retícula "bento"
+   de mosaicos redondeados (22px). Todo va bajo [data-design='dinamica']; keyframes con prefijo dinamica-. */
 [data-design='dinamica'] {
   --color-ink: #0a0f2c;
   --color-ink-2: #141b46;
@@ -10,12 +11,17 @@
   --color-surface: #f3f4f7;
   --color-line: #e4e6ec;
   --color-muted: #5b6275;
+  --color-pop: #b9cff5;
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Barlow Condensed', 'Inter Variable', sans-serif;
   --radius-card: 22px;
   --radius-card-sm: 16px;
   --radius-ui: 14px;
   --radius-dot: 9999px;
+  --dn-night: #060d2e;
+  --dn-deep: #0c1f66;
+  --dn-royal: #2c4fbf;
+  --dn-shadow: 0 30px 60px -36px rgba(10, 15, 44, 0.55);
 }
 [data-design='dinamica'] :is(.display, .display-xl, .display-lg, .display-md) {
   font-weight: 700;
@@ -41,9 +47,30 @@
   background: none;
   padding: 0;
 }
-/* Botón principal en azul hielo */
+[data-design='dinamica'] :is(h1, h2):has(.hl) {
+  line-height: 1.04;
+}
+[data-design='dinamica'] ::selection {
+  background: var(--color-pop);
+  color: var(--color-ink);
+}
+[data-design='dinamica'] :focus-visible {
+  outline-color: var(--dn-royal);
+}
+[data-design='dinamica'] .on-dark :focus-visible,
+[data-design='dinamica'] .dn-dark :focus-visible {
+  outline-color: var(--color-pop);
+}
+
+/* ── Botones ── */
+[data-design='dinamica'] :is(.btn-accent, .btn-light, .btn-outline, .btn-glass, .btn-whatsapp) {
+  border-radius: 14px;
+}
 [data-design='dinamica'] .btn-accent {
   @apply bg-pop text-ink hover:bg-pop hover:brightness-95;
+}
+[data-design='dinamica'] .arrow-circle {
+  @apply rounded-[14px];
 }
 [data-design='dinamica'] .arrow-circle.bg-accent {
   @apply bg-pop text-ink;
@@ -51,13 +78,17 @@
 [data-design='dinamica'] :is(.pill-label, .pill-label-dark) {
   @apply rounded-md border-0 px-2.5 py-1 tracking-[0.12em];
 }
-[data-design='dinamica'] .pill-label {
-  @apply bg-pop text-ink;
-}
+[data-design='dinamica'] .pill-label,
 [data-design='dinamica'] .pill-label-dark {
   @apply bg-pop text-ink;
 }
-/* Cabecera de páginas internas: mismo degradado que la portada */
+
+/* ── Header: barra azul noche al bajar ── */
+[data-design='dinamica'] .header-bar.is-solid {
+  background-color: rgb(6 13 46 / 0.94);
+}
+
+/* Cabecera general (por si algo cae a los componentes generales): mismo degradado */
 [data-design='dinamica'] .hero-frame {
   background-image: linear-gradient(to bottom, #060d2e, #0c1f66 60%, #24439f);
 }
@@ -68,6 +99,280 @@
   @apply ring-0;
   background: var(--color-surface);
 }
-[data-design='dinamica'] :is(h1, h2):has(.hl) {
-  line-height: 1.04;
+
+/* ═══════════ Piezas propias ═══════════ */
+
+/* Degradado de marca (portadas, CTA, paneles) */
+[data-design='dinamica'] .dn-grad {
+  background-color: var(--dn-night);
+  background-image:
+    radial-gradient(60% 55% at 85% 8%, rgb(44 79 191 / 0.45), transparent 70%),
+    linear-gradient(172deg, #060d2e 0%, #0b1a5a 48%, #2443a8 100%);
+}
+[data-design='dinamica'] .dn-grad-soft {
+  background-color: var(--dn-night);
+  background-image:
+    radial-gradient(70% 80% at 100% 0%, rgb(44 79 191 / 0.55), transparent 70%),
+    linear-gradient(150deg, #060d2e 0%, #0c1f66 100%);
+}
+/* Órbitas: dos anillos finos detrás de la portada (eco del anillo de 7 áreas) */
+[data-design='dinamica'] .dn-orbits {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+[data-design='dinamica'] .dn-orbits::before,
+[data-design='dinamica'] .dn-orbits::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  border: 1px solid rgb(185 207 245 / 0.1);
+}
+[data-design='dinamica'] .dn-orbits::before {
+  width: 78vmax;
+  height: 78vmax;
+  right: -30vmax;
+  top: -42vmax;
+}
+[data-design='dinamica'] .dn-orbits::after {
+  width: 52vmax;
+  height: 52vmax;
+  right: -17vmax;
+  top: -29vmax;
+  border-color: rgb(185 207 245 / 0.14);
+}
+
+/* Mosaico */
+[data-design='dinamica'] .dn-tile {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+}
+[data-design='dinamica'] .dn-lift {
+  transition:
+    transform 0.45s var(--ease-out),
+    box-shadow 0.45s var(--ease-out),
+    background-color 0.3s ease;
+}
+[data-design='dinamica'] .dn-lift:hover {
+  transform: translate3d(0, -5px, 0);
+  box-shadow: var(--dn-shadow);
+}
+[data-design='dinamica'] .dn-zoom > img,
+[data-design='dinamica'] .dn-zoom img {
+  transition: transform 0.9s var(--ease-out);
+}
+[data-design='dinamica'] .group:hover .dn-zoom img {
+  transform: scale(1.06);
+}
+[data-design='dinamica'] .dn-glass {
+  background: rgb(255 255 255 / 0.06);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.1);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+[data-design='dinamica'] .dn-shade {
+  background-image: linear-gradient(to top, rgb(6 13 46 / 0.92) 0%, rgb(6 13 46 / 0.45) 45%, rgb(6 13 46 / 0.05) 100%);
+}
+[data-design='dinamica'] .dn-dots {
+  background-image: radial-gradient(currentColor 1.2px, transparent 1.4px);
+  background-size: 12px 12px;
+}
+
+/* Etiquetas */
+[data-design='dinamica'] .dn-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+[data-design='dinamica'] .dn-eyebrow::before {
+  content: '';
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 2px;
+  background: var(--dn-royal);
+}
+[data-design='dinamica'] .on-dark .dn-eyebrow::before,
+[data-design='dinamica'] .dn-eyebrow.is-pop::before {
+  background: var(--color-pop);
+}
+[data-design='dinamica'] .dn-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 9999px;
+  padding: 0.32rem 0.8rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.2;
+  background: var(--color-pop);
+  color: var(--color-ink);
+}
+[data-design='dinamica'] .dn-chip.is-glass {
+  background: rgb(255 255 255 / 0.09);
+  color: rgb(255 255 255 / 0.9);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.14);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+[data-design='dinamica'] .dn-chip.is-line {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--color-line);
+  color: var(--color-muted);
+}
+
+/* Titular palabra por palabra: margen para tildes en mayúsculas */
+[data-design='dinamica'] .words-in .word {
+  padding-top: 0.12em;
+  margin-top: -0.12em;
+}
+
+/* Cinta de áreas */
+[data-design='dinamica'] .dn-ticker-sep {
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: var(--color-pop);
+  transform: rotate(45deg);
+}
+
+/* Barra de progreso del paso a paso y de los vencimientos */
+[data-design='dinamica'] .dn-track {
+  position: relative;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--color-line);
+  overflow: hidden;
+}
+[data-design='dinamica'] .dn-track > span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--dn-royal), var(--color-pop));
+}
+
+/* Anillo que gira al entrar y barra de progreso lenta */
+[data-design='dinamica'] .dn-spin-in {
+  transition:
+    transform 1.3s var(--ease-out) 0.2s,
+    opacity 0.8s ease 0.2s;
+}
+.js-motion[data-design='dinamica'] [data-reveal]:not([data-shown]) .dn-spin-in {
+  transform: rotate(-110deg) scale(0.85);
+  opacity: 0;
+}
+[data-design='dinamica'] .dn-slow.grow-x {
+  transition-duration: 2.4s;
+  transition-delay: 0.3s;
+}
+
+/* Preguntas frecuentes */
+[data-design='dinamica'] .dn-faq summary::-webkit-details-marker {
+  display: none;
+}
+[data-design='dinamica'] .dn-faq[open] {
+  background: #fff;
+  box-shadow:
+    inset 0 0 0 1px var(--color-line),
+    var(--dn-shadow);
+}
+[data-design='dinamica'] .dn-faq[open] .dn-faq-icon {
+  transform: rotate(45deg);
+  background: var(--color-ink);
+  color: var(--color-pop);
+}
+[data-design='dinamica'] .dn-faq[open] .dn-faq-a {
+  animation: dinamica-fade-up 0.45s var(--ease-out) both;
+}
+
+/* Cambio de contenido (pestañas, carrusel) */
+[data-design='dinamica'] .dn-swap {
+  animation: dinamica-fade-up 0.5s var(--ease-out) both;
+}
+[data-design='dinamica'] .dn-swap-2 {
+  animation: dinamica-fade-up 0.5s var(--ease-out) 0.08s both;
+}
+@keyframes dinamica-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Avance automático del carrusel: la barra se llena y, al terminar, pasa al siguiente */
+[data-design='dinamica'] .dn-autoplay {
+  transform-origin: left;
+  animation: dinamica-fill var(--dn-dur, 8s) linear both;
+}
+[data-design='dinamica'] .dn-carousel:is(:hover, :focus-within, .is-paused) .dn-autoplay {
+  animation-play-state: paused;
+}
+@keyframes dinamica-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Campos de las calculadoras */
+[data-design='dinamica'] .dn-field {
+  @apply flex items-center gap-2 rounded-[14px] px-4 transition focus-within:ring-2;
+}
+[data-design='dinamica'] .dn-field input,
+[data-design='dinamica'] .dn-field select {
+  @apply w-full bg-transparent outline-none;
+}
+[data-design='dinamica'] .dn-calc :focus-visible {
+  outline: none;
+}
+
+/* Texto largo dentro de mosaicos */
+[data-design='dinamica'] .dn-prose {
+  @apply text-[1.02rem] leading-relaxed text-muted;
+}
+[data-design='dinamica'] .dn-prose :where(h2) {
+  @apply mt-10 mb-3 font-display text-3xl leading-none font-bold text-ink uppercase;
+}
+[data-design='dinamica'] .dn-prose :where(h3) {
+  @apply mt-8 mb-2 font-display text-2xl leading-tight font-bold text-ink uppercase;
+}
+[data-design='dinamica'] .dn-prose :where(h2, h3):first-child {
+  @apply mt-0;
+}
+[data-design='dinamica'] .dn-prose :where(li) {
+  @apply marker:text-accent;
+}
+[data-design='dinamica'] .dn-prose :where(blockquote) {
+  @apply rounded-r-[14px] border-l-4 border-pop bg-surface py-3 pr-4;
+}
+
+/* Pie: "¿HABLAMOS?" */
+[data-design='dinamica'] .dn-mega {
+  font-size: clamp(4.2rem, 15vw, 13.5rem);
+  line-height: 0.82;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-design='dinamica'] :is(.dn-swap, .dn-swap-2, .dn-faq-a, .dn-autoplay) {
+    animation: none !important;
+  }
+  [data-design='dinamica'] .dn-lift:hover {
+    transform: none;
+  }
+  [data-design='dinamica'] .group:hover .dn-zoom img {
+    transform: none;
+  }
 }
