@@ -3,14 +3,18 @@
 @import '@fontsource-variable/outfit';
 @import '@fontsource-variable/playfair-display';
 @import '@fontsource-variable/playfair-display/wght-italic.css';
+@import '@fontsource-variable/montserrat';
+@import '@fontsource-variable/ibm-plex-sans';
 
 /*
-  Tres propuestas de diseño para MSA (ver docs/propuestas):
-    A · Impacto    → commit 94884be (no vive en este código)
-    B · Cercana    → por defecto: marcos y tarjetas redondeadas, Outfit, azul de MSA como acento
-    C · Editorial  → <html data-design="editorial">: serif, esquinas rectas, líneas finas, papel cálido
-  Los componentes usan tokens (rounded-card, rounded-dot, bg-surface, font-display…);
-  cada propuesta solo cambia los valores.
+  Cuatro propuestas de diseño para MSA (ver docs/propuestas y src/lib/designs.ts).
+  Se eligen con <html data-design="…">:
+    A · impacto       → fiel a Instagram: mayúsculas gruesas, azul intenso, cortes diagonales
+    B · cercana       → por defecto: marcos y tarjetas redondeadas, Outfit, azul de MSA como acento
+    C · editorial     → serif, esquinas rectas, líneas finas, papel cálido, secciones numeradas
+    D · institucional → corporativa: IBM Plex Sans, portada dividida, retícula y bordes rectos
+  Los componentes usan tokens (rounded-card, rounded-dot, bg-surface, font-display…) y cada propuesta
+  cambia sus valores; las reglas de cada una van fuera de @layer para poder pisar las utilidades.
 */
 @theme {
   --color-ink: #0c1a47;
@@ -189,10 +193,156 @@
   }
 }
 
-/* ───────────────────────── Propuesta C · Editorial ─────────────────────────
+/* ════════════════════ Reglas compartidas entre propuestas ════════════════════ */
+
+/* A, C y D: marcos a sangre (sin margen ni esquinas) y header a todo el ancho */
+:is([data-design='impacto'], [data-design='editorial'], [data-design='institucional']) .frame {
+  @apply mx-0 rounded-none;
+}
+:is([data-design='impacto'], [data-design='editorial'], [data-design='institucional']) .header-wrap {
+  @apply p-0;
+}
+:is([data-design='impacto'], [data-design='editorial'], [data-design='institucional']) :is(.header-bar, .header-panel) {
+  @apply max-w-none rounded-none;
+}
+:is([data-design='impacto'], [data-design='editorial'], [data-design='institucional']) .header-bar {
+  @apply px-5 sm:h-20 sm:px-10;
+}
+:is([data-design='editorial'], [data-design='institucional']) .header-bar.is-solid {
+  @apply border-b border-line shadow-none;
+}
+:is([data-design='impacto'], [data-design='editorial'], [data-design='institucional']) .header-panel {
+  @apply mt-0 border-b border-line shadow-none ring-0;
+}
+
+/* Decoración de Impacto: oculta en las demás */
+.decor-impacto {
+  display: none;
+}
+
+/* C y D: portada clara (texto azul noche). Pisan los colores "sobre oscuro" del hero. */
+:is([data-design='editorial'], [data-design='institucional']) .hero-frame {
+  @apply border-b border-line bg-paper text-ink;
+}
+:is([data-design='editorial'], [data-design='institucional']) .hero-frame :is(.glow, .hero-overlay) {
+  display: none;
+}
+:is([data-design='editorial'], [data-design='institucional']) .hero-frame .hl {
+  @apply text-accent;
+}
+:is([data-design='editorial'], [data-design='institucional']) .hero-frame .hl-dim {
+  color: inherit;
+}
+:is([data-design='editorial'], [data-design='institucional'])
+  .hero-frame
+  :is(.text-white\/75, .text-white\/70, .text-white\/60) {
+  @apply text-muted;
+}
+:is([data-design='editorial'], [data-design='institucional']) .hero-frame :is(.text-white, .text-white\/90) {
+  @apply text-ink;
+}
+:is([data-design='editorial'], [data-design='institucional']) .hero-frame .pill-label-dark {
+  @apply text-accent;
+}
+:is([data-design='editorial'], [data-design='institucional']) .hero-frame .btn-glass {
+  @apply border-line bg-transparent text-ink backdrop-blur-none hover:border-ink hover:bg-transparent;
+}
+:is([data-design='editorial'], [data-design='institucional']) .hero-frame .arrow-circle.bg-white\/10 {
+  @apply border-line bg-transparent text-ink;
+}
+:is([data-design='editorial'], [data-design='institucional']) .hero-shortcuts a {
+  @apply bg-transparent text-ink ring-1 ring-line backdrop-blur-none hover:bg-surface;
+}
+:is([data-design='editorial'], [data-design='institucional']) .hero-shortcuts li:first-child a {
+  @apply bg-ink text-white ring-ink;
+}
+:is([data-design='editorial'], [data-design='institucional']) .hero-content {
+  @apply pt-36 sm:pt-44;
+}
+
+/* ═══════════════════════════ A · Impacto ═══════════════════════════
+   La identidad de sus redes: azul noche y eléctrico, mayúsculas gruesas,
+   cortes diagonales y trama de puntos. */
+[data-design='impacto'] {
+  --color-ink: #030823;
+  --color-accent: #1f5bff;
+  --color-accent-2: #3d74ff;
+  --color-accent-soft: #e5ecff;
+  --color-surface: #f1f4fb;
+  --color-line: #dde3f2;
+  --color-muted: #4a5578;
+  --font-display: 'Montserrat Variable', ui-sans-serif, sans-serif;
+  --radius-card: 16px;
+  --radius-card-sm: 12px;
+  --radius-ui: 12px;
+  --radius-dot: 9999px;
+}
+[data-design='impacto'] .decor-impacto {
+  display: block;
+}
+[data-design='impacto'] .glow {
+  display: none;
+}
+[data-design='impacto'] :is(.display, .display-xl, .display-lg, .display-md) {
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+  line-height: 0.95;
+}
+[data-design='impacto'] .display-xl {
+  @apply text-[2.5rem] sm:text-6xl lg:text-7xl;
+}
+[data-design='impacto'] .display-lg {
+  @apply text-3xl sm:text-5xl;
+}
+[data-design='impacto'] .hl {
+  color: var(--color-accent);
+}
+[data-design='impacto'] .on-dark .hl {
+  color: #4f86ff;
+}
+[data-design='impacto'] .hl-dim {
+  color: inherit;
+}
+[data-design='impacto'] .hero-frame {
+  background-color: #0a1a6e;
+  background-image:
+    radial-gradient(120% 80% at 100% 0%, rgba(31, 91, 255, 0.35), transparent 60%),
+    radial-gradient(90% 70% at 0% 100%, rgba(3, 8, 35, 0.8), transparent 70%);
+}
+[data-design='impacto'] :is(.pill-label, .pill-label-dark) {
+  @apply gap-3 border-0 bg-transparent p-0 text-[0.68rem] tracking-[0.28em] backdrop-blur-none;
+}
+[data-design='impacto'] .pill-label {
+  @apply text-accent;
+}
+[data-design='impacto'] .pill-label-dark {
+  color: #1aa3ff;
+}
+[data-design='impacto'] :is(.pill-label, .pill-label-dark)::before,
+[data-design='impacto'] .section-heading.is-center :is(.pill-label, .pill-label-dark)::after {
+  content: '';
+  @apply h-px w-8 bg-current opacity-70;
+}
+[data-design='impacto'] .btn {
+  @apply font-bold tracking-[0.08em] uppercase;
+}
+[data-design='impacto'] dd.font-display {
+  @apply font-black text-accent;
+}
+[data-design='impacto'] .team-photo {
+  background-image: linear-gradient(135deg, #11248f, #0a1a6e 55%, #030823);
+}
+[data-design='impacto'] .team-photo .team-initials {
+  @apply bg-white/10 text-white;
+}
+[data-design='impacto'] .team-card h3 {
+  @apply font-black uppercase;
+}
+
+/* ═══════════════════════════ C · Editorial ═══════════════════════════
    Serif en titulares (eco del logotipo), esquinas rectas, líneas finas,
-   fondo papel y secciones numeradas. Mismo contenido y misma navegación.
-   Estas reglas van fuera de las capas (@layer) para poder pisar las utilidades de Tailwind. */
+   fondo papel, portada clara tipo revista y secciones numeradas. */
 [data-design='editorial'] {
   --color-ink: #0b1640;
   --color-accent: #1f4fd8;
@@ -208,62 +358,28 @@
   --radius-ui: 0px;
   --radius-dot: 0px;
 }
-
-[data-design='editorial'] .display,
-[data-design='editorial'] .display-xl,
-[data-design='editorial'] .display-lg,
-[data-design='editorial'] .display-md {
+[data-design='editorial'] :is(.display, .display-xl, .display-lg, .display-md) {
   letter-spacing: -0.01em;
 }
 [data-design='editorial'] .display-xl {
   @apply text-[2.7rem] leading-[1.02] sm:text-6xl lg:text-[4.6rem];
 }
-/* Palabras destacadas en cursiva, sin atenuar el resto */
 [data-design='editorial'] .hl {
   font-style: italic;
 }
 [data-design='editorial'] .hl-dim {
   color: inherit;
 }
-
-/* Marcos a sangre, sin margen ni esquinas */
-[data-design='editorial'] .frame {
-  @apply mx-0;
-}
-
-/* Header a todo el ancho, con línea fina al bajar */
-[data-design='editorial'] .header-wrap {
-  @apply p-0;
-}
-[data-design='editorial'] .header-bar,
-[data-design='editorial'] .header-panel {
-  @apply max-w-none;
-}
-[data-design='editorial'] .header-bar {
-  @apply px-5 sm:h-20 sm:px-10;
-}
-[data-design='editorial'] .header-bar.is-solid {
-  @apply border-b border-line shadow-none;
-}
-[data-design='editorial'] .header-panel {
-  @apply mt-0 border-b border-line shadow-none ring-0;
-}
-
-/* Etiquetas: texto en mayúsculas con raya, sin píldora */
-[data-design='editorial'] .pill-label,
-[data-design='editorial'] .pill-label-dark {
+[data-design='editorial'] :is(.pill-label, .pill-label-dark) {
   @apply gap-3 border-0 bg-transparent p-0 tracking-[0.18em] backdrop-blur-none;
 }
 [data-design='editorial'] .pill-label {
   @apply text-accent;
 }
-[data-design='editorial'] .pill-label::before,
-[data-design='editorial'] .pill-label-dark::before {
+[data-design='editorial'] :is(.pill-label, .pill-label-dark)::before {
   content: '';
   @apply h-px w-6 bg-current;
 }
-
-/* Secciones numeradas: 01, 02, 03… */
 [data-design='editorial'] main {
   counter-reset: seccion;
 }
@@ -272,59 +388,115 @@
   content: counter(seccion, decimal-leading-zero);
   @apply h-auto w-auto bg-transparent font-display text-base tracking-normal italic;
 }
-
-/* Botones rectos, en mayúsculas finas */
 [data-design='editorial'] .btn {
   @apply h-12 px-7 text-[0.78rem] tracking-[0.12em] uppercase;
 }
 [data-design='editorial'] .arrow-circle {
   @apply size-12;
 }
-
-/* Tarjetas: línea fina en lugar de sombra */
 [data-design='editorial'] .bg-surface {
   box-shadow: inset 0 0 0 1px var(--color-line);
 }
-
-/* C · Editorial: portada clara tipo revista (papel, texto azul noche). La foto, si la hay,
-   pasa a ser una banda ancha bajo el título en lugar del fondo. */
-[data-design='editorial'] .hero-frame {
-  @apply border-b border-line bg-paper text-ink;
-}
-[data-design='editorial'] .hero-frame .glow,
-[data-design='editorial'] .hero-frame .hero-overlay {
-  display: none;
-}
+/* La foto, si la hay, pasa a ser una banda ancha bajo el título */
 [data-design='editorial'] .hero-frame .hero-media {
   @apply relative inset-auto z-0 order-3 mx-5 mb-8 aspect-[21/9] overflow-hidden sm:mx-10;
 }
-[data-design='editorial'] .hero-frame .hl {
+
+/* ═══════════════════════════ D · Institucional ═══════════════════════════
+   Corporativa, al estilo de las grandes firmas: IBM Plex Sans, portada dividida
+   (texto sobre blanco, panel azul noche a la derecha), retícula, bordes casi rectos,
+   filete azul en el header y en las tarjetas. */
+[data-design='institucional'] {
+  --color-ink: #0a1f44;
+  --color-ink-2: #12306a;
+  --color-accent: #1d4ed8;
+  --color-accent-2: #1e40af;
+  --color-accent-soft: #e6eefc;
+  --color-surface: #f4f6f9;
+  --color-line: #dce2ea;
+  --color-muted: #536078;
+  --color-paper: #ffffff;
+  --font-sans: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'IBM Plex Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --radius-card: 6px;
+  --radius-card-sm: 4px;
+  --radius-ui: 4px;
+  --radius-dot: 4px;
+}
+[data-design='institucional'] :is(.display, .display-xl, .display-lg, .display-md) {
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+[data-design='institucional'] .display-xl {
+  @apply text-[2.5rem] leading-[1.05] sm:text-6xl lg:text-[3.9rem];
+}
+[data-design='institucional'] .hl-dim {
+  color: inherit;
+}
+[data-design='institucional'] .header-bar {
+  border-top: 3px solid var(--color-accent);
+}
+[data-design='institucional'] :is(.pill-label, .pill-label-dark) {
+  @apply gap-2.5 border-0 bg-transparent p-0 tracking-[0.14em] backdrop-blur-none;
+}
+[data-design='institucional'] .pill-label {
   @apply text-accent;
 }
-[data-design='editorial'] .hero-frame .text-white\/75,
-[data-design='editorial'] .hero-frame .text-white\/70,
-[data-design='editorial'] .hero-frame .text-white\/60 {
-  @apply text-muted;
+[data-design='institucional'] :is(.pill-label, .pill-label-dark)::before {
+  content: '';
+  @apply size-2 bg-current;
 }
-[data-design='editorial'] .hero-frame .text-white,
-[data-design='editorial'] .hero-frame .text-white\/90 {
-  @apply text-ink;
+[data-design='institucional'] .section-heading.is-center {
+  @apply mx-0 text-left;
 }
-[data-design='editorial'] .hero-frame .pill-label-dark {
-  @apply text-accent;
+[data-design='institucional'] .btn {
+  @apply font-semibold;
 }
-[data-design='editorial'] .hero-frame .btn-glass {
-  @apply border-line bg-transparent text-ink backdrop-blur-none hover:border-ink hover:bg-transparent;
+[data-design='institucional'] .service-card {
+  border-top: 3px solid var(--color-accent);
 }
-[data-design='editorial'] .hero-frame .arrow-circle.bg-white\/10 {
-  @apply border-line bg-transparent text-ink;
+[data-design='institucional'] dd.font-display {
+  @apply font-semibold text-accent;
 }
-[data-design='editorial'] .hero-shortcuts a {
-  @apply bg-transparent text-ink ring-1 ring-line backdrop-blur-none hover:bg-surface;
+[data-design='institucional'] .hero-shortcuts a {
+  @apply bg-white;
 }
-[data-design='editorial'] .hero-shortcuts li:first-child a {
-  @apply bg-ink text-white ring-ink;
+/* Portada dividida en escritorio: texto a la izquierda, panel azul noche a la derecha
+   (con la foto encima cuando la haya). */
+@media (min-width: 1024px) {
+  [data-design='institucional'] .hero-frame {
+    background: linear-gradient(90deg, var(--color-paper) 0 58%, var(--color-ink) 58% 100%);
+  }
+  [data-design='institucional'] .hero-frame::after {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 58%;
+    z-index: -1;
+    background: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 26px);
+  }
+  [data-design='institucional'] .hero-frame .hero-media {
+    left: 58%;
+    z-index: 0;
+  }
+  [data-design='institucional'] .hero-content > div {
+    max-width: 48%;
+  }
 }
-[data-design='editorial'] .hero-content {
-  @apply pt-36 sm:pt-44;
+
+/* Ajustes de contraste y header */
+[data-design='impacto'] .bg-accent .hl {
+  color: #030823;
+}
+[data-design='impacto'] .bg-accent .pill-label-dark {
+  color: #fff;
+}
+[data-design='institucional'] .header-bar.is-solid {
+  background: #fff;
+}
+
+/* A, C y D: los marcos van a sangre, así que el aire que los separa en B (padding del contenedor)
+   desaparece para que las bandas queden pegadas. */
+:is([data-design='impacto'], [data-design='editorial'], [data-design='institucional'])
+  :is(section, footer):has(> .frame) {
+  padding-block: 0;
 }

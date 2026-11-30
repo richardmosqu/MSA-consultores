@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 import { CookieBanner } from '@/components/CookieBanner'
 import { DesignSwitcher, designScript } from '@/components/DesignSwitcher'
+import { defaultDesign } from '@/lib/designs'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { WhatsAppFloat, WhatsAppProvider } from '@/components/WhatsApp'
@@ -37,7 +38,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
     <html
       lang={localeTags[locale]}
       // Propuesta de diseño por defecto (variable NEXT_PUBLIC_DESIGN); en revisión se cambia con ?diseno=
-      data-design={process.env.NEXT_PUBLIC_DESIGN === 'editorial' ? 'editorial' : 'cercana'}
+      data-design={defaultDesign}
       suppressHydrationWarning
     >
       <head>
@@ -71,7 +72,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
           <Footer locale={locale} dict={dict} settings={settings} nav={nav} services={site.serviceLinks} />
           <WhatsAppFloat label={dict.common.writeWhatsApp} />
         </WhatsAppProvider>
-        <DesignSwitcher />
+        <DesignSwitcher locale={locale} />
         <CookieBanner gaId={settings.gaId} privacyHref={href(locale, 'privacidad')} labels={dict.cookies} />
       </body>
     </html>

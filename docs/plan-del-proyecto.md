@@ -38,18 +38,18 @@ de cookies (Ley 81 de 2019).
 con las 7 áreas en el header (acordeón en móvil), migas de pan, lista lateral de áreas en cada servicio (barra deslizable en
 móvil), "área anterior / siguiente", columna de servicios en el footer y botón de agendar siempre visible.
 
-## 2b. Dirección visual: tres propuestas (25 nov)
+## 2b. Dirección visual: cuatro propuestas (30 nov)
 
-MSA recibe tres direcciones para elegir ([docs/propuestas](propuestas/), con PDF de presentación):
+MSA ve cuatro direcciones en vivo sobre el mismo sitio (página `/propuestas` y selector A · B · C · D; detalles y respaldo en
+PDF en [docs/propuestas](propuestas/)):
 
-- **A · Impacto** — fiel a su Instagram: azul noche y eléctrico, mayúsculas gruesas, diagonales y stickers.
+- **A · Impacto** — fiel a su Instagram: azul noche y eléctrico, mayúsculas gruesas, diagonales y trama de puntos.
 - **B · Cercana** — siguiendo la referencia que compartió Richard: fondos claros, paneles y tarjetas redondeadas,
-  etiquetas tipo píldora, botones con flecha, titulares de peso regular; el azul de MSA como único acento.
-- **C · Editorial** — serif en titulares (eco del logotipo) con cursivas, esquinas rectas, líneas finas, fondo papel,
-  portada clara tipo revista y secciones numeradas.
+  etiquetas tipo píldora, botones con flecha, titulares de peso regular.
+- **C · Editorial** — serif con cursivas (eco del logotipo), esquinas rectas, líneas finas, fondo papel, secciones numeradas.
+- **D · Institucional** — corporativa: IBM Plex Sans, portada dividida, retícula, títulos a la izquierda, filetes azules.
 
-Las tres usan el mismo contenido, navegación, panel y funciones. Todas dependen de **fotos reales** (portada, ambiente y
-retratos); sin ellas se ven ordenadas pero con espacios reservados.
+Las cuatro dependen de **fotos reales** (portada, ambiente y retratos); sin ellas se ven ordenadas pero con espacios reservados.
 
 ## 3. Stack propuesto
 

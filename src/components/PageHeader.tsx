@@ -1,4 +1,5 @@
 import { Breadcrumbs, type Crumb } from './Breadcrumbs'
+import { ImpactoDecor } from './Decor'
 import { Highlight } from './Highlight'
 
 /** Cabecera de páginas internas: marco azul noche redondeado, sobrio. */
@@ -19,6 +20,7 @@ export function PageHeader({
     <section className="pt-2 sm:pt-3">
       <div className="hero-frame frame on-dark relative isolate overflow-hidden bg-ink text-white">
         <Glow />
+        <ImpactoDecor />
         <div className="container-site relative pt-32 pb-14 sm:pt-40 sm:pb-20">
           <div className="max-w-3xl animate-rise">
             {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}

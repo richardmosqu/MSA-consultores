@@ -102,15 +102,18 @@ export function Header({
   const megaItem = items.find((i) => i.href === mega && i.children?.length)
   const design = useSyncExternalStore(subscribeDesign, getDesign, () => null)
   // Sobre el hero el header es transparente; al bajar (o con un menú abierto) se vuelve una barra blanca.
-  const solid = scrolled || open || !!megaItem || design === 'editorial'
-  const linkBase = solid ? 'text-ink/80 hover:text-ink' : 'text-white/85 hover:text-white'
-  const linkActive = solid ? 'text-accent' : 'text-white'
+  // Editorial e Institucional tienen portada clara: el header es claro desde el inicio.
+  // Impacto mantiene la barra oscura también al bajar.
+  const solid = scrolled || open || !!megaItem || design === 'editorial' || design === 'institucional'
+  const light = solid && design !== 'impacto'
+  const linkBase = light ? 'text-ink/80 hover:text-ink' : 'text-white/85 hover:text-white'
+  const linkActive = light ? 'text-accent' : solid ? 'text-[#7fa6ff]' : 'text-white'
 
   return (
     <header ref={headerRef} className="header-wrap fixed inset-x-0 top-0 z-50">
       <div
         className={`header-bar mx-auto flex h-16 items-center justify-between gap-4 pr-2 pl-5 transition duration-300 sm:h-[4.5rem] sm:pl-7 ${
-          solid ? 'is-solid bg-white/95 text-ink backdrop-blur' : 'text-white'
+          solid ? `is-solid backdrop-blur ${light ? 'bg-white/95 text-ink' : 'bg-ink/95 text-white'}` : 'text-white'
         }`}
       >
         <Link href={`/${locale}`} aria-label={labels.home} className="shrink-0 text-[14px] sm:text-[15px]">
@@ -153,7 +156,7 @@ export function Header({
           <details className="group relative hidden sm:block">
             <summary
               className={`flex h-10 cursor-pointer list-none items-center gap-1.5 rounded-dot px-3.5 text-xs font-semibold uppercase [&::-webkit-details-marker]:hidden ${
-                solid ? 'bg-surface text-ink' : 'bg-white/15 text-white backdrop-blur'
+                light ? 'bg-surface text-ink' : 'bg-white/15 text-white backdrop-blur'
               }`}
               aria-label={labels.language}
             >
@@ -189,7 +192,7 @@ export function Header({
             type="button"
             onClick={() => setOpen((v) => !v)}
             className={`grid size-11 place-items-center rounded-dot xl:hidden ${
-              solid ? 'bg-surface text-ink' : 'bg-white/15 text-white backdrop-blur'
+              light ? 'bg-surface text-ink' : 'bg-white/15 text-white backdrop-blur'
             }`}
             aria-expanded={open}
             aria-controls="mobile-menu"

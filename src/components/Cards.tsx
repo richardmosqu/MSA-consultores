@@ -32,7 +32,7 @@ export function ServiceCard({ service, locale, dict }: { service: Service; local
   return (
     <Link
       href={link}
-      className="group flex h-full flex-col rounded-card bg-white p-6 ring-1 ring-line transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-30px_rgba(12,26,71,0.35)] sm:p-7"
+      className="service-card group flex h-full flex-col rounded-card bg-white p-6 ring-1 ring-line transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_50px_-30px_rgba(12,26,71,0.35)] sm:p-7"
     >
       <div className="flex items-start justify-between">
         <span className="icon-badge">
@@ -58,8 +58,8 @@ const initials = (name: string) =>
 
 export function TeamCard({ person, dict }: { person: Team; dict: Dictionary }) {
   return (
-    <article className="group">
-      <div className="relative aspect-[4/5] overflow-hidden rounded-card bg-surface">
+    <article className="team-card group">
+      <div className="team-photo relative aspect-[4/5] overflow-hidden rounded-card bg-surface">
         {hasMedia(person.photo) ? (
           <MediaImage
             media={person.photo}
@@ -69,7 +69,7 @@ export function TeamCard({ person, dict }: { person: Team; dict: Dictionary }) {
           />
         ) : (
           <div className="absolute inset-0 grid place-items-center">
-            <span className="grid size-24 place-items-center rounded-dot bg-white font-display text-3xl text-accent">
+            <span className="team-initials grid size-24 place-items-center rounded-dot bg-white font-display text-3xl text-accent">
               {initials(person.name)}
             </span>
           </div>

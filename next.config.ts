@@ -14,6 +14,8 @@ const nextConfig: NextConfig = {
       {
         pathname: '/api/media/file/**',
       },
+      // Capturas de la página /propuestas (revisión de diseño con MSA)
+      { pathname: '/propuestas/**' },
     ],
   },
   webpack: (webpackConfig) => {
