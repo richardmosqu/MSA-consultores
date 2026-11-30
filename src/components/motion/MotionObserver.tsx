@@ -14,20 +14,38 @@ export function MotionObserver() {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     if (reduce || !('IntersectionObserver' in window)) return
 
+    // Qué elementos se muestran cuando un objetivo entra en pantalla. Las cortinas ("mask…") nacen
+    // recortadas por completo y el navegador las considera sin área visible: se observa su contenedor.
+    const pending = new Map<Element, HTMLElement[]>()
+    const watched = new WeakSet<HTMLElement>()
+
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
           if (!e.isIntersecting) continue
-          const el = e.target as HTMLElement
-          el.setAttribute('data-shown', '')
-          io.unobserve(el)
+          for (const el of pending.get(e.target) ?? []) el.setAttribute('data-shown', '')
+          pending.delete(e.target)
+          io.unobserve(e.target)
         }
       },
       { rootMargin: '0px 0px -8% 0px', threshold: 0.12 },
     )
 
+    const watch = (el: HTMLElement) => {
+      if (watched.has(el) || el.hasAttribute('data-shown')) return
+      watched.add(el)
+      const masked = el.getAttribute('data-reveal')?.startsWith('mask')
+      const target = masked && el.parentElement ? el.parentElement : el
+      const list = pending.get(target)
+      if (list) list.push(el)
+      else {
+        pending.set(target, [el])
+        io.observe(target)
+      }
+    }
+
     const scan = (scope: ParentNode) => {
-      scope.querySelectorAll<HTMLElement>('[data-reveal]:not([data-shown])').forEach((el) => io.observe(el))
+      scope.querySelectorAll<HTMLElement>('[data-reveal]:not([data-shown])').forEach(watch)
     }
 
     root.classList.add('js-motion')
@@ -37,7 +55,7 @@ export function MotionObserver() {
       for (const r of records) {
         r.addedNodes.forEach((n) => {
           if (!(n instanceof HTMLElement)) return
-          if (n.matches('[data-reveal]:not([data-shown])')) io.observe(n)
+          if (n.matches('[data-reveal]:not([data-shown])')) watch(n)
           scan(n)
         })
       }
@@ -47,6 +65,7 @@ export function MotionObserver() {
     return () => {
       io.disconnect()
       mo.disconnect()
+      pending.clear()
     }
   }, [])
 
