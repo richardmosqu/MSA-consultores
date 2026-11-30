@@ -50,6 +50,8 @@ const pt: Dictionary = {
     whatWeDo: 'O que fazemos',
     otherServices: 'Outros serviços',
     linkedin: 'LinkedIn',
+    whatsappTitle: 'Fale conosco',
+    whatsappSubtitle: 'Respondemos pelo WhatsApp',
     serviceAreas: 'Áreas de atuação',
     prevArea: 'Área anterior',
     nextArea: 'Próxima área',

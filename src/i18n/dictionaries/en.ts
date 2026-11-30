@@ -50,6 +50,8 @@ const en: Dictionary = {
     whatWeDo: 'What we do',
     otherServices: 'Other services',
     linkedin: 'LinkedIn',
+    whatsappTitle: 'Message us',
+    whatsappSubtitle: 'We reply on WhatsApp',
     serviceAreas: 'Service areas',
     prevArea: 'Previous area',
     nextArea: 'Next area',

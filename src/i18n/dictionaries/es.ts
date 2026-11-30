@@ -51,6 +51,8 @@ const es = {
     whatWeDo: 'Qué hacemos',
     otherServices: 'Otros servicios',
     linkedin: 'LinkedIn',
+    whatsappTitle: 'Escríbenos',
+    whatsappSubtitle: 'Respondemos por WhatsApp',
     serviceAreas: 'Áreas de servicio',
     prevArea: 'Área anterior',
     nextArea: 'Área siguiente',

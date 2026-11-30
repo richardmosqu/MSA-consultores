@@ -62,7 +62,11 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             {children}
           </main>
           <Footer locale={locale} dict={dict} settings={settings} nav={nav} services={site.serviceLinks} />
-          <WhatsAppFloat label={dict.common.writeWhatsApp} />
+          <WhatsAppFloat
+            label={dict.common.writeWhatsApp}
+            title={dict.common.whatsappTitle}
+            subtitle={dict.common.whatsappSubtitle}
+          />
         </WhatsAppProvider>
         {(demoMode || site.designChosen) && <DesignSwitcher locale={locale} current={site.design} />}
         <CookieBanner gaId={settings.gaId} privacyHref={href(locale, 'privacidad')} labels={dict.cookies} />
