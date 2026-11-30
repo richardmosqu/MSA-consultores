@@ -1,3 +1,245 @@
 /* ═══════════════════════════ B · Cercana ═══════════════════════════
-   Propuesta base: los tokens de @theme (globals.css) ya son los suyos. Aquí van solo sus
-   reglas propias, siempre bajo [data-design='cercana']. */
+   Propuesta base: los tokens de @theme (globals.css) ya son los suyos (blanco y gris frío #f3f5f9,
+   azul noche #0c1a47 como tinta, azul MSA #2454f5 como único acento, radios de 24 px, Outfit regular
+   para titulares y Manrope para texto). Aquí van solo sus reglas propias, siempre bajo
+   [data-design='cercana']. Movimiento: suave y lento; todo se desactiva con "reducir movimiento". */
+
+[data-design='cercana'] {
+  interpolate-size: allow-keywords;
+}
+
+/* Titulares de peso regular, un poco más abiertos en tamaños grandes */
+[data-design='cercana'] :is(.display-xl, .display-lg) {
+  font-weight: 400;
+  letter-spacing: -0.025em;
+}
+[data-design='cercana'] .display-xl {
+  line-height: 1.02;
+}
+
+/* ── Tarjetas flotantes del hero: aparecen después del titular ── */
+@keyframes cercana-float-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+[data-design='cercana'] .c-float-in {
+  animation: cercana-float-in 1.1s var(--ease-out) both;
+}
+
+/* Accesos del hero: dejan libre la esquina del botón flotante de WhatsApp (≈ 18,5rem desde el borde) */
+@media (min-width: 1024px) {
+  [data-design='cercana'] .c-hero-shortcuts {
+    padding-right: max(3rem, calc(18.5rem - max(0px, (100vw - 80rem) / 2)));
+  }
+}
+
+/* ── Servicios en bento: el resumen de las tarjetas pequeñas aparece al pasar el mouse ── */
+@media (hover: hover) and (min-width: 640px) {
+  [data-design='cercana'] .c-tile .c-tile-summary {
+    max-height: 0;
+    opacity: 0;
+    margin-top: 0;
+    transition:
+      max-height 0.5s var(--ease-out),
+      opacity 0.4s ease,
+      margin-top 0.4s ease;
+  }
+  [data-design='cercana'] .c-tile:is(:hover, :focus-visible) .c-tile-summary {
+    max-height: 4.5em;
+    opacity: 1;
+    margin-top: 0.5rem;
+  }
+}
+
+/* ── Equipo: el panel con acciones sube al pasar el mouse (en táctiles queda visible, compacto) ── */
+[data-design='cercana'] .c-person-overlay {
+  transition:
+    opacity 0.45s var(--ease-out),
+    transform 0.45s var(--ease-out);
+}
+[data-design='cercana'] .c-person-shade {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+@media (hover: hover) {
+  [data-design='cercana'] .c-person-overlay {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  [data-design='cercana'] .c-person:is(:hover, :focus-within) .c-person-overlay {
+    opacity: 1;
+    transform: none;
+  }
+  [data-design='cercana'] .c-person:is(:hover, :focus-within) .c-person-shade {
+    opacity: 1;
+  }
+}
+[data-design='cercana'] .c-person-touch {
+  display: none;
+}
+@media (hover: none) {
+  [data-design='cercana'] .c-person-overlay {
+    display: none;
+  }
+  [data-design='cercana'] .c-person-touch {
+    display: flex;
+  }
+}
+
+/* ── Preguntas frecuentes: el contenido se despliega con suavidad (navegadores compatibles) ── */
+[data-design='cercana'] .c-faq::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.45s var(--ease-out),
+    content-visibility 0.45s allow-discrete;
+}
+[data-design='cercana'] .c-faq[open]::details-content {
+  block-size: auto;
+}
+[data-design='cercana'] .c-faq summary:focus-visible {
+  outline-offset: -2px;
+}
+
+/* ── Texto: primer párrafo como entrada, en la tipografía de titulares ── */
+[data-design='cercana'] .c-lead > p:first-child {
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem);
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+[data-design='cercana'] .on-dark .c-lead > p:first-child {
+  color: #fff;
+}
+
+/* Documentos largos (privacidad) y artículos */
+[data-design='cercana'] .c-prose > :first-child {
+  margin-top: 0;
+}
+[data-design='cercana'] .c-prose :where(h3) {
+  margin-top: 2.25rem;
+  font-weight: 400;
+  font-size: 1.3rem;
+}
+[data-design='cercana'] .c-article {
+  font-size: 1.08rem;
+  line-height: 1.8;
+}
+[data-design='cercana'] .c-article > p:first-child {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.5;
+  color: var(--color-ink);
+}
+[data-design='cercana'] .c-article :where(h2) {
+  margin-top: 3rem;
+  font-size: 1.75rem;
+}
+[data-design='cercana'] .c-article :where(ul, ol) {
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  padding: 1.25rem 1.5rem 1.25rem 2.5rem;
+}
+[data-design='cercana'] .c-article :where(li) {
+  margin-block: 0.6rem;
+}
+
+/* ── Blog: la primera publicación visible se presenta destacada y horizontal ── */
+[data-design='cercana'] .c-blog [role='tablist'] {
+  margin-bottom: 2.5rem;
+}
+[data-design='cercana'] .c-blog [role='tab'] {
+  letter-spacing: 0.08em;
+}
+@media (min-width: 640px) {
+  [data-design='cercana'] .c-blog .grid > div:first-child {
+    grid-column: 1 / -1;
+  }
+  [data-design='cercana'] .c-blog .grid > div:first-child .c-post {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+  [data-design='cercana'] .c-blog .grid > div:first-child .c-post-media {
+    aspect-ratio: auto;
+    min-height: 340px;
+    width: 58%;
+    flex-shrink: 0;
+  }
+  [data-design='cercana'] .c-blog .grid > div:first-child .c-post-body {
+    justify-content: center;
+    padding: 2rem 2.25rem;
+  }
+  [data-design='cercana'] .c-blog .grid > div:first-child .c-post-title {
+    font-size: clamp(1.5rem, 1.2rem + 0.8vw, 2rem);
+    line-height: 1.25;
+  }
+  [data-design='cercana'] .c-blog .grid > div:first-child .c-post-excerpt {
+    font-size: 1rem;
+  }
+}
+
+/* En móvil: categorías deslizables y publicaciones en filas compactas (la primera queda destacada) */
+@media (max-width: 639px) {
+  [data-design='cercana'] .c-blog [role='tablist'] {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scrollbar-width: none;
+  }
+  [data-design='cercana'] .c-blog [role='tablist']::-webkit-scrollbar {
+    display: none;
+  }
+  [data-design='cercana'] .c-blog [role='tab'] {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  [data-design='cercana'] .c-blog .grid {
+    gap: 0.75rem;
+  }
+  [data-design='cercana'] .c-blog .grid > div:not(:first-child) .c-post {
+    flex-direction: row;
+  }
+  [data-design='cercana'] .c-blog .grid > div:not(:first-child) .c-post-media {
+    aspect-ratio: auto;
+    width: 36%;
+    min-height: 118px;
+    flex-shrink: 0;
+  }
+  [data-design='cercana'] .c-blog .grid > div:not(:first-child) .c-post-body {
+    padding: 0.25rem 0.25rem 0.25rem 1rem;
+  }
+  [data-design='cercana'] .c-blog .grid > div:not(:first-child) .c-post-title {
+    margin-top: 0.75rem;
+    font-size: 1rem;
+  }
+  [data-design='cercana'] .c-blog .grid > div:not(:first-child) :is(.c-post-excerpt, .c-post-body > div:last-child) {
+    display: none;
+  }
+}
+
+/* ── Formularios (contacto): campos un poco más amplios y suaves ── */
+[data-design='cercana'] #mensaje form :is(input:not([type='checkbox']), select, textarea) {
+  border-radius: 16px;
+}
+
+/* ── Movimiento reducido ── */
+@media (prefers-reduced-motion: reduce) {
+  [data-design='cercana'] .c-float-in {
+    animation: none !important;
+  }
+  [data-design='cercana'] :is(.c-person-overlay, .c-tile .c-tile-summary) {
+    transition: none;
+  }
+  [data-design='cercana'] .c-faq::details-content {
+    transition: none;
+  }
+}

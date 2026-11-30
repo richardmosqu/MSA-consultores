@@ -7,7 +7,7 @@ import * as x from './content-extra'
 import { doc, h, p, paragraphs, ul } from './lexical'
 
 /** Súbela cuando cambie el contenido de ejemplo: el arranque con SEED_ON_START=1 lo vuelve a cargar. */
-export const SEED_VERSION = 2
+export const SEED_VERSION = 3
 
 type CollectionSlug = 'services' | 'team' | 'team-groups' | 'testimonials' | 'pages' | 'posts'
 const ctx = { disableRevalidate: true }
@@ -314,6 +314,7 @@ const pages: { slug: string; title: string; layout: Blocks }[] = [
         blockType: 'gallery',
         eyebrow: 'Galería',
         title: 'Momentos *del equipo*',
+        link: { type: 'none' },
         theme: 'light',
       },
       {

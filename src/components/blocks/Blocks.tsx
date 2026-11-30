@@ -502,7 +502,10 @@ export function GalleryBlock({ block, site }: { block: Of<'gallery'>; site: Site
   const tiles: { media?: (typeof images)[number]; demo?: DemoPhotoKey }[] = images.length
     ? images.map((m) => ({ media: m }))
     : photoSets.culture.slice(0, 6).map((demo) => ({ demo }))
-  const link = resolveLink(block.link, { settings: site.settings, locale: site.locale, whatsappMessage: site.whatsappMessage })
+  // Solo con texto: el campo trae "agenda" por defecto y una galería sin botón no debe mostrar uno.
+  const link = block.link?.label
+    ? resolveLink(block.link, { settings: site.settings, locale: site.locale, whatsappMessage: site.whatsappMessage })
+    : null
   return (
     <Section theme={block.theme}>
       <div className="container-site">
