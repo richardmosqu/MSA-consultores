@@ -741,7 +741,7 @@ export function CercanaTimeline({ block, site }: OverrideProps<'timeline'>) {
   const items = block.items ?? []
   if (!items.length) return null
   const dark = block.theme === 'dark'
-  const steps = items.every((it) => /^\d{1,2}$/.test(it.year.trim()))
+  const steps = items.every((it) => /^\d{1,2}$/.test((it.year ?? '').trim()))
   const c = copyFor(site.locale)
 
   if (steps) {

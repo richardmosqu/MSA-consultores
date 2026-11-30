@@ -12,7 +12,7 @@ export const Testimonials: CollectionConfig = {
     { name: 'quote', label: 'Testimonio', type: 'textarea', localized: true, required: true },
     { name: 'author', label: 'Nombre', type: 'text', required: true },
     { name: 'position', label: 'Cargo', type: 'text', localized: true },
-    { name: 'company', label: 'Empresa', type: 'text' },
+    { name: 'company', label: 'Empresa', type: 'text', localized: true },
     { name: 'logo', label: 'Logo de la empresa', type: 'upload', relationTo: 'media' },
   ],
 }

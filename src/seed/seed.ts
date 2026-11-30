@@ -5,9 +5,16 @@ import type { Page } from '../payload-types'
 import * as c from './content'
 import * as x from './content-extra'
 import { doc, h, p, paragraphs, ul } from './lexical'
+import { localizeContent } from './localize'
+import en from './translations/en.json'
+import it from './translations/it.json'
+import pt from './translations/pt.json'
+
+/** Traducciones del contenido inicial: "texto en español" → texto en cada idioma. */
+const translations: Record<string, Record<string, string>> = { en, pt, it }
 
 /** Súbela cuando cambie el contenido de ejemplo: el arranque con SEED_ON_START=1 lo vuelve a cargar. */
-export const SEED_VERSION = 3
+export const SEED_VERSION = 4
 
 type CollectionSlug = 'services' | 'team' | 'team-groups' | 'testimonials' | 'pages' | 'posts'
 const ctx = { disableRevalidate: true }
@@ -461,6 +468,12 @@ export async function seedContent(payload: Payload, opts: { adminEmail?: string;
 
   for (const page of pages) {
     await upsert(payload, 'pages', { slug: { equals: page.slug } }, { ...page, _status: 'published' })
+  }
+
+  // Versiones en inglés, portugués e italiano del mismo contenido (src/seed/translations/*.json).
+  for (const [locale, dict] of Object.entries(translations)) {
+    await localizeContent(payload, locale, (text) => dict[text])
+    payload.logger.info(`Seed: contenido traducido (${locale})`)
   }
 
   await payload.updateGlobal({ slug: 'site-settings', data: { seedVersion: SEED_VERSION }, context: ctx })

@@ -303,7 +303,7 @@ export function ImpactoStats({ block, site }: OverrideProps<'stats'>) {
 export function ImpactoTimeline({ block }: OverrideProps<'timeline'>) {
   const items = block.items ?? []
   if (!items.length) return null
-  const steps = items.every((it) => /^\d{1,2}$/.test(it.year.trim()))
+  const steps = items.every((it) => /^\d{1,2}$/.test((it.year ?? '').trim()))
   const tone = toneFrom(block.theme, 'white')
   const dark = isDark(tone)
 

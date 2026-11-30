@@ -381,7 +381,10 @@ export interface Page {
             title?: string | null;
             items?:
               | {
-                  year: string;
+                  /**
+                   * Un año (2008), un número de paso (01) o una etiqueta corta (Origen).
+                   */
+                  year?: string | null;
                   title: string;
                   text?: string | null;
                   id?: string | null;

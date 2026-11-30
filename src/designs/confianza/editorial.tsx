@@ -550,7 +550,7 @@ export function ConfianzaTimeline(props: OverrideProps<'timeline'>) {
   const items = block.items ?? []
   if (!items.length) return null
   const b = band(props)
-  const process = items.every((i) => /^\d+$/.test(i.year.trim()))
+  const process = items.every((i) => /^\d+$/.test((i.year ?? '').trim()))
   if (!process) {
     return (
       <section className={`${b.className} py-16 sm:py-24`}>

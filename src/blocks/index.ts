@@ -201,7 +201,13 @@ export const TimelineBlock: Block = {
       label: 'Hitos',
       type: 'array',
       fields: [
-        { name: 'year', label: 'Año', type: 'text', required: true },
+        {
+          name: 'year',
+          label: 'Año o etiqueta',
+          type: 'text',
+          localized: true,
+          admin: { description: 'Un año (2008), un número de paso (01) o una etiqueta corta (Origen).' },
+        },
         { name: 'title', label: 'Título', type: 'text', localized: true, required: true },
         { name: 'text', label: 'Texto', type: 'textarea', localized: true },
       ],

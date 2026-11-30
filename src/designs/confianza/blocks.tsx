@@ -18,7 +18,7 @@ import { getPosts, getServices, getTeam, getTestimonials } from '@/lib/payload'
 import { photoForPerson, photoForPost } from '@/lib/demo-photos'
 import type { Site } from '@/lib/site'
 import type { Post, Team } from '@/payload-types'
-import { needs } from '../needs'
+import { getNeeds } from '../needs'
 import { needsData, type OverrideProps } from '../shared'
 import { CalcPanel, StageExplorer } from './client'
 import { copy } from './copy'
@@ -49,7 +49,7 @@ export function ConfianzaHighlights(props: OverrideProps<'highlights'>) {
         <SectionHead eyebrow={t.stagesLabel} title={t.stagesTitle} intro={t.stagesIntro} />
         <div {...reveal('up')}>
           <StageExplorer
-            needs={needs}
+            needs={getNeeds(site.locale, site.settings.departments)}
             services={services}
             booking={booking}
             labels={{ stage: t.stage, recommended: t.recommended, bookWith: t.bookWith }}

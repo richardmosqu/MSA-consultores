@@ -311,7 +311,7 @@ export async function ServicePage({ site, service, crumbs }: Props<'service'>) {
     (b): b is Extract<NonNullable<typeof home.layout>[number], { blockType: 'timeline' }> =>
       b.blockType === 'timeline' &&
       !!b.items?.length &&
-      b.items.every((i) => /^\d+$/.test(i.year.trim())),
+      b.items.every((i) => /^\d+$/.test((i.year ?? '').trim())),
   )
   const sections = [
     hasRich(service.body) && { id: 'resumen', label: t.overview },

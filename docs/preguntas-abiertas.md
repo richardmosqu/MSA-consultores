@@ -22,7 +22,10 @@ Actualizado: 24 nov 2026 (arranque del desarrollo, después de recibir el Excel 
 - [ ] **Logos de Thrifty y Concretex** (y autorización para usarlos) para los testimonios.
 - [ ] **Redes**: LinkedIn, Facebook, TikTok, YouTube (hoy solo Instagram).
 - [ ] **Política de privacidad**: hay un borrador; debe revisarlo el equipo legal de MSA.
-- [ ] ¿Quién valida las traducciones al portugués y al italiano?
+- [ ] ¿Quién valida las traducciones al inglés, portugués e italiano? El contenido ya está traducido (`src/seed/translations/*.json`)
+      con términos a confirmar: "Presidencia" → *Executive Office* / *Presidência* / *Presidenza*; "Fiscal y Tributario" →
+      *Tax Advisory* / *Fiscal e Tributário* / *Fisco e tributi*; "Legal Corporativo" → *Corporate Law* / *Jurídico
+      Corporativo* / *Legale societario*; "Activos Productivos" → *Productive Assets* / *Ativos Produtivos* / *Asset produttivi*.
 - [ ] ¿Quién administra el dominio msaconsultores.com? ¿Tienen correo en ese dominio? (no romper los registros MX al migrar)
 
 ## Para MSA — navegación
