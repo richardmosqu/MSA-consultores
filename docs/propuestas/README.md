@@ -7,12 +7,13 @@ visual. Respaldo para enviar: [MSA-propuestas-de-diseno.pdf](MSA-propuestas-de-d
 | --- | --- | --- | --- | --- |
 | A | **Impacto** | Fiel a su Instagram: azul intenso, mayúsculas gruesas (Montserrat 900), cortes diagonales y trama de puntos | `impacto` | CSS sobre los bloques generales |
 | B | **Cercana** | Paneles y tarjetas redondeadas, mucho aire, Outfit, azul de MSA como único acento | `cercana` (por defecto) | Bloques generales |
-| C | **Confianza** | Ref. Bankrate: portada azul noche, serifa (Source Serif) con subrayado y círculos a mano, formas azules con tarjetas flotantes, banda crema con cifras, panel celeste por etapa de la empresa, destellos | `confianza` | Bloques propios en `src/designs/confianza.tsx` + CSS |
+| C | **Confianza** | Firma de asesoría financiera: portada azul noche con retícula y panel de cumplimiento (resumen, vencimientos, asesor), banda de cifras y clientes, soluciones por etapa, servicios en retícula con borde fino, actualidad fiscal; serifa (Source Serif) + Inter, grises fríos | `confianza` | Bloques propios en `src/designs/confianza.tsx` + CSS |
 | D | **Dinámica** | Ref. theClose / MoneyHub / Malloy: degradado azul, condensadas (Barlow Condensed), acento azul hielo, panel "¿Qué necesita tu empresa?", bento con cifras y gráficos, equipo en círculos con estrella, banda azul hielo de cierre | `dinamica` | Bloques propios en `src/designs/dinamica.tsx` + CSS |
 
 Piezas: `src/lib/designs.ts` (lista y textos), `src/lib/design-server.ts` (lee la cookie), `src/designs/index.ts`
 (qué bloques reemplaza cada propuesta), `src/designs/NeedsExplorer.tsx` + `needs.ts` (herramienta por etapa de C y D; textos
-de propuesta a validar con MSA), `src/components/DesignSwitcher.tsx` y el final de `src/app/(frontend)/globals.css`.
+de propuesta a validar con MSA). Los artículos de "Actualidad fiscal" de C son ejemplos con temas de su Instagram
+mientras no haya publicaciones en el blog, `src/components/DesignSwitcher.tsx` y el final de `src/app/(frontend)/globals.css`.
 
 La propuesta activa viaja en la cookie `msa-design`; el servidor arma la página con los bloques de esa propuesta. Por eso,
 **durante la fase de propuestas el sitio se renderiza en cada visita** (`dynamic = 'force-dynamic'` en el layout).

@@ -1,16 +1,18 @@
-// Propuesta C · Confianza — inspirada en la referencia de Bankrate: portada azul noche con titular
-// en serifa y trazo a mano, formas azules con tarjetas de información flotantes, banda crema con
-// cifras, panel celeste con pestañas según la etapa de la empresa y destellos como acento.
+// Propuesta C · Confianza — firma de asesoría financiera: portada azul noche con retícula fina y un
+// "panel de cumplimiento" (resumen, vencimientos, asesor asignado), banda de confianza con cifras y
+// clientes, soluciones por etapa de la empresa, servicios en tarjetas con borde fino, actualidad
+// fiscal, testimonios y cierre. Titulares en serifa, grises fríos, azul rey de MSA como acento.
 import Link from 'next/link'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { ButtonLink } from '@/components/ButtonLink'
 import { Highlight } from '@/components/Highlight'
 import { Icon } from '@/components/Icon'
 import { MediaImage, hasMedia } from '@/components/Media'
+import { PostCard } from '@/components/Cards'
 import { href } from '@/i18n/config'
 import { bookingLink, resolveLink } from '@/lib/links'
-import { getServices, getTestimonials } from '@/lib/payload'
-import { NeedsExplorer, Sparkle } from './NeedsExplorer'
+import { getPosts, getServices, getTestimonials } from '@/lib/payload'
+import { NeedsExplorer } from './NeedsExplorer'
 import { needs } from './needs'
 import { findBlock, needsData, type OverrideProps } from './shared'
 
@@ -20,72 +22,130 @@ const ctx = (site: OverrideProps<'hero'>['site']) => ({
   whatsappMessage: site.whatsappMessage,
 })
 
-/** Formas azules con tarjetas flotantes (o la foto del hero dentro del arco, si la hay). */
-function HeroVisual({ block }: { block: OverrideProps<'hero'>['block'] }) {
-  return (
-    <div className="relative mx-auto aspect-[1/1] w-full max-w-[540px]">
-      {/* Arcos azules */}
-      <div className="absolute top-[6%] right-[4%] h-[78%] w-[52%] rounded-t-full rounded-b-[28px] bg-accent" />
-      <div className="absolute bottom-0 left-[8%] h-[48%] w-[44%] rounded-tl-[220px] rounded-tr-[24px] rounded-b-[24px] bg-accent" />
-      <div className="absolute top-[14%] left-[22%] h-[64%] w-[46%] overflow-hidden rounded-t-full rounded-b-[24px] bg-[#16284d] ring-1 ring-white/10">
-        {hasMedia(block.image) ? (
-          <MediaImage media={block.image} size="portrait" priority sizes="(min-width: 1024px) 25vw, 60vw" />
-        ) : (
-          <div className="absolute inset-0 grid place-items-center">
-            <span className="font-serif text-5xl tracking-wide text-white/90 sm:text-7xl">MSA</span>
-            <span className="absolute bottom-6 text-[0.62rem] font-semibold tracking-[0.25em] text-white/40 uppercase">
-              Foto del equipo
-            </span>
-          </div>
-        )}
-      </div>
-      <Sparkle className="absolute top-[4%] right-[-2%] size-16 text-white" />
+const serif = 'font-display font-semibold tracking-[-0.02em]'
 
-      {/* Tarjetas flotantes */}
-      <div className="absolute top-[8%] left-[-4%] w-44 rounded-2xl bg-white p-4 text-ink shadow-[0_20px_40px_-18px_rgba(0,0,0,0.6)] sm:left-[-8%]">
-        <p className="text-xs font-semibold">Declaración de renta</p>
-        <p className="mt-1 flex items-center gap-1 text-[0.7rem] text-emerald-600">
-          <Icon name="finance" className="size-3.5" /> presentada a tiempo
-        </p>
-        <p className="mt-3 font-display text-3xl leading-none">Al día</p>
-      </div>
-      <div className="absolute right-[-2%] bottom-[22%] w-60 rounded-2xl bg-white p-4 text-ink shadow-[0_20px_40px_-18px_rgba(0,0,0,0.6)] sm:right-[-6%]">
-        <div className="flex items-center gap-3">
-          <span className="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">
-            <Icon name="calendar" className="size-5" />
-          </span>
-          <div>
-            <p className="text-xs text-muted">Próxima reunión</p>
-            <p className="text-sm font-semibold">Fiscal y Tributario</p>
+/** Mini gráfico de área (decorativo) para el panel de la portada. */
+function AreaChart() {
+  const pts = [18, 26, 22, 34, 30, 42, 38, 50, 47, 58, 55, 66]
+  const w = 300
+  const h = 90
+  const step = w / (pts.length - 1)
+  const line = pts.map((v, i) => `${i ? 'L' : 'M'}${(i * step).toFixed(1)},${(h - v).toFixed(1)}`).join(' ')
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="h-24 w-full" aria-hidden preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="cz-fill" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#1f4fd1" stopOpacity="0.25" />
+          <stop offset="1" stopColor="#1f4fd1" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {[0.25, 0.5, 0.75].map((y) => (
+        <line key={y} x1="0" x2={w} y1={h * y} y2={h * y} stroke="#e2e7ef" strokeWidth="1" />
+      ))}
+      <path d={`${line} L${w},${h} L0,${h} Z`} fill="url(#cz-fill)" />
+      <path d={line} fill="none" stroke="#1f4fd1" strokeWidth="2.5" strokeLinejoin="round" />
+    </svg>
+  )
+}
+
+const status = {
+  ok: 'bg-emerald-50 text-emerald-700',
+  review: 'bg-accent-soft text-accent',
+  pending: 'bg-amber-50 text-amber-700',
+}
+
+/** "Panel de cumplimiento": lo que el cliente gana con MSA, en lenguaje de tablero financiero. */
+function Dashboard({ block }: { block: OverrideProps<'hero'>['block'] }) {
+  return (
+    <div className="relative mx-auto w-full max-w-[520px] pb-14 sm:pb-32 lg:ml-12">
+      {hasMedia(block.image) ? (
+        <div className="relative aspect-[4/3] overflow-hidden rounded-card shadow-2xl ring-1 ring-white/10">
+          <MediaImage media={block.image} size="card" priority sizes="(min-width: 1024px) 40vw, 90vw" />
+        </div>
+      ) : (
+        <div className="rounded-card bg-white p-6 text-ink shadow-[0_40px_80px_-30px_rgba(0,0,0,0.6)]">
+          <div className="flex items-center justify-between">
+            <div>
+              <p className="text-xs font-medium text-muted">Panel de cumplimiento</p>
+              <p className={`${serif} mt-1 text-2xl`}>Tu empresa, al día</p>
+            </div>
+            <span className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">● En orden</span>
+          </div>
+          <div className="mt-5">
+            <AreaChart />
+          </div>
+          <div className="mt-4 grid grid-cols-3 divide-x divide-line rounded-card-sm border border-line text-center">
+            {[
+              ['Obligaciones', 'Al día'],
+              ['Estados financieros', 'Entregados'],
+              ['Próxima revisión', 'Martes'],
+            ].map(([k, v]) => (
+              <div key={k} className="px-2 py-3">
+                <p className="text-[0.68rem] text-muted">{k}</p>
+                <p className="mt-0.5 text-sm font-semibold">{v}</p>
+              </div>
+            ))}
           </div>
         </div>
+      )}
+
+      <div className="relative mt-4 w-full rounded-card bg-white p-4 text-ink shadow-[0_30px_60px_-25px_rgba(0,0,0,0.6)] sm:absolute sm:bottom-0 sm:-left-20 sm:mt-0 sm:w-60">
+        <p className="flex items-center gap-2 text-xs font-semibold">
+          <Icon name="calendar" className="size-4 text-accent" /> Próximos vencimientos
+        </p>
+        <ul className="mt-3 space-y-2 text-[0.8rem]">
+          {(
+            [
+              ['ITBMS mensual', 'Presentado', 'ok'],
+              ['Planilla SIPE', 'En revisión', 'review'],
+              ['Declaración de renta', 'Pendiente', 'pending'],
+            ] as const
+          ).map(([k, v, t]) => (
+            <li key={k} className="flex items-center justify-between gap-3">
+              {k}
+              <span className={`rounded-full px-2 py-0.5 text-[0.68rem] font-semibold ${status[t]}`}>{v}</span>
+            </li>
+          ))}
+        </ul>
       </div>
-      <div className="absolute bottom-[4%] left-[38%] rounded-full bg-white px-4 py-2 text-xs font-semibold text-ink shadow-lg">
-        <span className="text-accent">●</span> Planilla SIPE · al día
+
+      <div className="absolute right-2 bottom-0 flex items-center gap-3 rounded-card bg-accent px-4 py-3 text-white shadow-xl sm:-right-6">
+        <span className="grid size-9 place-items-center rounded-full bg-white/15 text-sm font-semibold">MS</span>
+        <div>
+          <p className="text-[0.68rem] text-white/70">Tu asesor asignado</p>
+          <p className="text-sm font-semibold">Fiscal y Tributario</p>
+        </div>
       </div>
     </div>
   )
 }
 
-export function ConfianzaHero({ block, site, blocks, breadcrumbs }: OverrideProps<'hero'>) {
+export async function ConfianzaHero({ block, site, blocks, breadcrumbs }: OverrideProps<'hero'>) {
   const primary = resolveLink(block.primary, ctx(site))
   const secondary = resolveLink(block.secondary, ctx(site))
   const large = block.size !== 'compact'
   const stats = large ? findBlock(blocks, 'stats') : undefined
+  const clients = large
+    ? (await getTestimonials(site.locale)).map((t) => t.company).filter((c): c is string => !!c)
+    : []
 
   return (
     <>
-      <section className="on-dark relative overflow-hidden bg-ink text-white">
+      <section className="on-dark grid-lines relative overflow-hidden bg-ink text-white">
         <div
-          className={`container-site grid items-center gap-12 ${large ? 'pt-32 pb-16 lg:grid-cols-[1.05fr_1fr] lg:pt-36 lg:pb-20' : 'pt-32 pb-14 sm:pt-40'}`}
+          aria-hidden
+          className="pointer-events-none absolute -top-40 right-[-10%] size-[640px] rounded-full bg-[radial-gradient(closest-side,rgba(31,79,209,0.45),transparent)]"
+        />
+        <div
+          className={`container-site relative grid items-center gap-14 ${large ? 'pt-32 pb-20 lg:grid-cols-[1.05fr_1fr] lg:pt-40 lg:pb-24' : 'pt-32 pb-14 sm:pt-40'}`}
         >
           <div className="animate-rise">
             {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}
-            {block.eyebrow && <p className="mb-5 text-sm font-semibold text-[#8fb0ff]">{block.eyebrow}</p>}
-            <h1 className={`font-display font-semibold tracking-[-0.02em] ${large ? 'text-[2.7rem] leading-[1.05] sm:text-6xl lg:text-[4.1rem]' : 'text-4xl leading-tight sm:text-5xl'}`}>
+            {block.eyebrow && <p className="pill-label-dark mb-6">{block.eyebrow}</p>}
+            <h1 className={`${serif} ${large ? 'text-[2.7rem] leading-[1.06] sm:text-6xl lg:text-[4rem]' : 'text-4xl leading-tight sm:text-5xl'}`}>
               <Highlight text={block.title} dark />
             </h1>
-            {block.subtitle && <p className="mt-6 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">{block.subtitle}</p>}
+            {block.subtitle && <p className="mt-6 max-w-xl text-base leading-relaxed text-white/70 sm:text-lg">{block.subtitle}</p>}
             {(primary || secondary) && (
               <div className="mt-9 flex flex-wrap gap-3">
                 {primary && <ButtonLink link={primary} label={primary.label || site.dict.nav.book} arrow={false} />}
@@ -95,32 +155,31 @@ export function ConfianzaHero({ block, site, blocks, breadcrumbs }: OverrideProp
               </div>
             )}
           </div>
-          {large && <HeroVisual block={block} />}
+          {large && <Dashboard block={block} />}
         </div>
       </section>
 
       {stats?.items && stats.items.length > 0 && (
-        <section className="bg-surface">
-          <div className="container-site grid items-center gap-8 py-14 lg:grid-cols-[1fr_2fr]">
-            <p className="font-display text-3xl leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-[2.1rem]">
-              La prueba está en <Highlight text="*cada empresa*" /> que acompañamos.
-            </p>
-            <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-              {stats.items.slice(0, 3).map((s, i) => (
-                <div key={s.id ?? i} className="flex items-center gap-4 rounded-2xl bg-white p-3 pr-5 shadow-[0_10px_30px_-22px_rgba(13,27,51,0.5)]">
-                  <span className="grid h-16 min-w-20 place-items-center rounded-xl bg-accent-soft px-3 font-display text-3xl font-semibold text-accent">
-                    {s.value}
-                  </span>
-                  <span className="text-sm leading-snug font-semibold text-ink">{s.label}</span>
+        <section className="border-b border-line bg-white">
+          <div className="container-site">
+            <dl className="grid grid-cols-2 lg:grid-cols-4">
+              {stats.items.slice(0, 4).map((s, i) => (
+                <div key={s.id ?? i} className="flex flex-col border-line py-8 pr-6 lg:border-r lg:pl-8 lg:first:pl-0 lg:last:border-r-0">
+                  <dt className="order-2 mt-1 text-sm text-muted">{s.label}</dt>
+                  <dd className={`${serif} text-4xl text-ink`}>{s.value}</dd>
                 </div>
               ))}
-            </div>
-            <Link
-              href={href(site.locale, 'nosotros')}
-              className="inline-flex items-center gap-2 text-sm font-semibold text-ink underline underline-offset-4 lg:col-start-2"
-            >
-              Conoce nuestra historia <Icon name="arrow" className="size-4 text-accent" />
-            </Link>
+            </dl>
+            {clients.length > 0 && (
+              <div className="flex flex-wrap items-center gap-x-10 gap-y-3 border-t border-line py-6">
+                <p className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">Confían en nosotros</p>
+                {clients.map((c) => (
+                  <span key={c} className={`${serif} text-xl text-ink/55`}>
+                    {c}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
         </section>
       )}
@@ -128,27 +187,31 @@ export function ConfianzaHero({ block, site, blocks, breadcrumbs }: OverrideProp
   )
 }
 
-/** "Construye tu empresa sobre una base más sólida" + panel con pestañas por etapa. */
+/** Soluciones según la etapa de la empresa (pestañas → servicios recomendados y agenda). */
 export function ConfianzaHighlights({ site }: OverrideProps<'highlights'>) {
   const { services, booking } = needsData(site)
   return (
-    <section className="bg-surface pt-6 pb-16 sm:pb-24">
+    <section className="bg-surface py-16 sm:py-24">
       <div className="container-site">
-        <div className="section-heading is-center mx-auto mb-10 max-w-3xl text-center">
-          <h2 className="font-display text-[2.2rem] leading-[1.1] font-semibold tracking-[-0.02em] text-ink sm:text-5xl">
-            <Highlight text="Construye tu empresa sobre una base *más sólida*." />
-          </h2>
+        <div className="mb-10 grid gap-6 lg:grid-cols-2 lg:items-end">
+          <div>
+            <p className="pill-label mb-5">Soluciones por etapa</p>
+            <h2 className={`${serif} text-[2.2rem] leading-[1.1] text-ink sm:text-5xl`}>
+              ¿En qué etapa está <Highlight text="*tu empresa*" />?
+            </h2>
+          </div>
+          <p className="text-lg leading-relaxed text-muted">
+            Cuéntanos dónde estás y te mostramos qué áreas te conviene activar primero y con quién agendar.
+          </p>
         </div>
-        <div className="rounded-[32px] bg-[#dfe8ff] px-5 py-10 sm:px-12 sm:py-14">
-          <NeedsExplorer needs={needs} services={services} booking={booking} variant="confianza" />
-        </div>
+        <NeedsExplorer needs={needs} services={services} booking={booking} variant="confianza" />
       </div>
     </section>
   )
 }
 
 export function ConfianzaStats() {
-  // Las cifras ya aparecen en la banda bajo la portada.
+  // Las cifras ya aparecen en la banda de confianza bajo la portada.
   return null
 }
 
@@ -158,31 +221,46 @@ export async function ConfianzaServices({ block, site }: OverrideProps<'services
     <section className="py-16 sm:py-24">
       <div className="container-site">
         <div className="mb-12 grid gap-6 lg:grid-cols-2 lg:items-end">
-          <div className="section-heading">
-            {block.eyebrow && <p className="mb-4 text-sm font-semibold text-accent">{block.eyebrow}</p>}
-            <h2 className="font-display text-[2.1rem] leading-[1.1] font-semibold tracking-[-0.02em] text-ink sm:text-5xl">
+          <div>
+            {block.eyebrow && <p className="pill-label mb-5">{block.eyebrow}</p>}
+            <h2 className={`${serif} text-[2.1rem] leading-[1.1] text-ink sm:text-5xl`}>
               <Highlight text={block.title} />
             </h2>
           </div>
           {block.intro && <p className="text-lg leading-relaxed text-muted">{block.intro}</p>}
         </div>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s) => (
+        <div className="grid border-t border-l border-line sm:grid-cols-2 lg:grid-cols-4">
+          {services.map((s, i) => (
             <Link
               key={s.id}
               href={href(site.locale, 'servicios', s.slug ?? '')}
-              className="group flex flex-col rounded-[20px] border border-line bg-white p-7 transition hover:border-accent hover:shadow-[0_24px_50px_-30px_rgba(31,91,255,0.5)]"
+              className="group relative flex min-h-[260px] flex-col border-r border-b border-line bg-white p-7 transition hover:bg-ink hover:text-white"
             >
-              <span className="grid size-12 place-items-center rounded-xl bg-accent text-white">
-                <Icon name={s.icon ?? 'shield'} className="size-6" />
-              </span>
-              <h3 className="mt-6 font-display text-2xl font-semibold tracking-[-0.01em] text-ink">{s.title}</h3>
-              {s.summary && <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{s.summary}</p>}
-              <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-accent">
+              <span className="absolute top-0 left-0 h-[3px] w-0 bg-accent transition-all duration-300 group-hover:w-full" />
+              <div className="flex items-start justify-between">
+                <span className="grid size-11 place-items-center rounded-ui bg-accent-soft text-accent group-hover:bg-white/10 group-hover:text-white">
+                  <Icon name={s.icon ?? 'shield'} className="size-5" />
+                </span>
+                <span className="text-xs font-semibold text-muted tabular-nums group-hover:text-white/50">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+              </div>
+              <h3 className={`${serif} mt-8 text-[1.35rem] leading-snug text-ink group-hover:text-white`}>{s.title}</h3>
+              {s.summary && (
+                <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted group-hover:text-white/70">{s.summary}</p>
+              )}
+              <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-accent group-hover:text-[#9db7ff]">
                 Ver servicio <Icon name="arrow" className="size-4 transition group-hover:translate-x-1" />
               </span>
             </Link>
           ))}
+          <Link
+            href={href(site.locale, 'servicios')}
+            className="group flex min-h-[260px] flex-col justify-between border-r border-b border-line bg-accent p-7 text-white"
+          >
+            <span className={`${serif} text-2xl leading-snug`}>Todos los servicios</span>
+            <Icon name="arrow" className="size-6 transition group-hover:translate-x-1" />
+          </Link>
         </div>
       </div>
     </section>
@@ -193,35 +271,35 @@ export function ConfianzaDepartments({ block, site }: OverrideProps<'departments
   const departments = site.settings.departments ?? []
   if (!departments.length) return null
   return (
-    <section id="agendar" className="py-4">
-      <div className="container-site">
-        <div className="on-dark relative overflow-hidden rounded-[32px] bg-ink px-6 py-12 text-white sm:px-12 sm:py-16">
-          <Sparkle className="absolute top-8 right-8 size-14 text-accent" />
-          <div className="max-w-2xl">
-            <h2 className="font-display text-3xl leading-tight font-semibold tracking-[-0.02em] sm:text-[2.6rem]">
-              <Highlight text={block.title} dark />
-            </h2>
-            {block.intro && <p className="mt-4 text-lg text-white/70">{block.intro}</p>}
-          </div>
-          <div className="mt-10 flex flex-wrap gap-3">
-            {departments.map((d, i) => {
-              const l = bookingLink(site.settings, site.locale, d.bookingUrl)
-              return (
+    <section id="agendar" className="on-dark grid-lines bg-ink text-white">
+      <div className="container-site grid gap-10 py-16 sm:py-20 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+        <div>
+          {block.eyebrow && <p className="pill-label-dark mb-5">{block.eyebrow}</p>}
+          <h2 className={`${serif} text-3xl leading-tight sm:text-[2.6rem]`}>
+            <Highlight text={block.title} dark />
+          </h2>
+          {block.intro && <p className="mt-4 text-lg text-white/70">{block.intro}</p>}
+        </div>
+        <ul className="grid gap-px overflow-hidden rounded-card bg-white/10 sm:grid-cols-2">
+          {departments.map((d, i) => {
+            const l = bookingLink(site.settings, site.locale, d.bookingUrl)
+            return (
+              <li key={d.id ?? i}>
                 <a
-                  key={d.id ?? i}
                   href={l.href}
                   {...(l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                  className="group inline-flex items-center gap-3 rounded-full bg-white py-2 pr-5 pl-2 text-sm font-semibold text-ink transition hover:bg-accent hover:text-white"
+                  className="group flex h-full items-center gap-4 bg-ink px-5 py-5 transition hover:bg-[#12305c]"
                 >
-                  <span className="grid size-8 place-items-center rounded-full bg-accent-soft text-accent">
-                    <Icon name={d.icon ?? 'shield'} className="size-4" />
+                  <span className="grid size-10 place-items-center rounded-ui bg-white/10 text-[#9db7ff]">
+                    <Icon name={d.icon ?? 'shield'} className="size-5" />
                   </span>
-                  {d.name}
+                  <span className="flex-1 font-medium">{d.name}</span>
+                  <Icon name="arrow" className="size-4 text-white/50 transition group-hover:translate-x-1 group-hover:text-white" />
                 </a>
-              )
-            })}
-          </div>
-        </div>
+              </li>
+            )
+          })}
+        </ul>
       </div>
     </section>
   )
@@ -232,21 +310,22 @@ export async function ConfianzaTestimonials({ block, site }: OverrideProps<'test
   const items = chosen.length ? chosen : await getTestimonials(site.locale)
   if (!items.length) return null
   return (
-    <section className="py-16 sm:py-24">
+    <section className="bg-surface py-16 sm:py-24">
       <div className="container-site">
-        <div className="section-heading mx-auto mb-12 max-w-3xl text-center">
-          <h2 className="font-display text-[2.1rem] leading-[1.1] font-semibold tracking-[-0.02em] text-ink sm:text-5xl">
-            <Highlight text={block.title} />
-          </h2>
-        </div>
+        {block.eyebrow && <p className="pill-label mb-5">{block.eyebrow}</p>}
+        <h2 className={`${serif} mb-12 max-w-2xl text-[2.1rem] leading-[1.1] text-ink sm:text-5xl`}>
+          <Highlight text={block.title} />
+        </h2>
         <div className="grid gap-5 lg:grid-cols-2">
           {items.map((t) =>
             typeof t === 'object' ? (
-              <figure key={t.id} className="relative flex flex-col rounded-[24px] bg-[#dfe8ff] p-8 sm:p-10">
-                <Sparkle className="absolute -top-4 right-8 size-10 text-accent" />
-                <blockquote className="font-display text-xl leading-relaxed text-ink sm:text-[1.4rem]">“{t.quote}”</blockquote>
-                <figcaption className="mt-auto flex items-center gap-3 pt-8">
-                  <span className="grid size-11 place-items-center rounded-full bg-accent font-semibold text-white">
+              <figure key={t.id} className="flex flex-col rounded-card border border-line bg-white p-8 sm:p-10">
+                <span className={`${serif} text-6xl leading-none text-accent`}>“</span>
+                <blockquote className={`${serif} -mt-4 text-xl leading-relaxed font-normal text-ink sm:text-[1.35rem]`}>
+                  {t.quote}
+                </blockquote>
+                <figcaption className="mt-auto flex items-center gap-3 border-t border-line pt-6">
+                  <span className="grid size-11 place-items-center rounded-full bg-ink text-sm font-semibold text-white">
                     {t.author
                       .split(' ')
                       .map((p) => p[0])
@@ -267,18 +346,66 @@ export async function ConfianzaTestimonials({ block, site }: OverrideProps<'test
   )
 }
 
+// Ejemplos con los temas que MSA ya publica en Instagram, mientras no haya artículos en el blog.
+const insightExamples = [
+  { tag: 'Alerta fiscal', title: '¿Superas los B/. 36,000 anuales? Lo que cambia con la factura electrónica' },
+  { tag: 'Cumplimiento', title: 'Informe 03 de la DGI y planilla SIPE: cómo se relacionan y cuándo se presentan' },
+  { tag: 'Laboral', title: '¿Tu empresa trabaja en días feriados? Recargos y excepciones según la ley' },
+]
+
+export async function ConfianzaInsights({ block, site }: OverrideProps<'latestPosts'>) {
+  const posts = await getPosts(site.locale, { category: block.category ?? 'all', limit: 3 })
+  return (
+    <section className="py-16 sm:py-24">
+      <div className="container-site">
+        <div className="mb-12 flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+          <div>
+            <p className="pill-label mb-5">Actualidad fiscal</p>
+            <h2 className={`${serif} text-[2.1rem] leading-[1.1] text-ink sm:text-5xl`}>
+              Alertas y <Highlight text="*análisis*" />
+            </h2>
+          </div>
+          <Link href={href(site.locale, 'blog')} className="inline-flex items-center gap-2 text-sm font-semibold text-accent">
+            Ver todas las publicaciones <Icon name="arrow" className="size-4" />
+          </Link>
+        </div>
+        {posts.length ? (
+          <div className="grid gap-5 md:grid-cols-3">
+            {posts.map((p) => (
+              <PostCard key={p.id} post={p} locale={site.locale} dict={site.dict} />
+            ))}
+          </div>
+        ) : (
+          <div className="grid gap-px overflow-hidden rounded-card border border-line bg-line md:grid-cols-3">
+            {insightExamples.map((e) => (
+              <Link key={e.title} href={href(site.locale, 'blog')} className="group flex min-h-[220px] flex-col bg-white p-7">
+                <span className="text-xs font-semibold tracking-[0.14em] text-accent uppercase">{e.tag}</span>
+                <h3 className={`${serif} mt-4 text-xl leading-snug text-ink group-hover:text-accent`}>{e.title}</h3>
+                <span className="mt-auto inline-flex items-center gap-2 pt-6 text-sm font-semibold text-ink">
+                  Leer <Icon name="arrow" className="size-4 transition group-hover:translate-x-1" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  )
+}
+
 export function ConfianzaCta({ block, site }: OverrideProps<'cta'>) {
   const primary = resolveLink(block.primary, ctx(site))
   const secondary = resolveLink(block.secondary, ctx(site))
   return (
-    <section className="on-dark relative overflow-hidden bg-ink text-white">
-      <Sparkle className="absolute top-10 right-[12%] size-20 text-accent" />
-      <div className="container-site py-20 text-center sm:py-28">
-        <h2 className="mx-auto max-w-3xl font-display text-4xl leading-tight font-semibold tracking-[-0.02em] sm:text-6xl">
-          <Highlight text={block.title} dark />
-        </h2>
-        {block.text && <p className="mx-auto mt-6 max-w-2xl text-lg text-white/70">{block.text}</p>}
-        <div className="mt-10 flex flex-wrap justify-center gap-3">
+    <section className="on-dark grid-lines relative overflow-hidden bg-ink text-white">
+      <div className="container-site grid gap-10 py-20 sm:py-24 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+        <div>
+          <h2 className={`${serif} text-4xl leading-tight sm:text-[3.4rem]`}>
+            <Highlight text={block.title} dark />
+          </h2>
+          {block.text && <p className="mt-6 max-w-2xl text-lg text-white/70">{block.text}</p>}
+        </div>
+        <div className="flex flex-wrap gap-3 lg:justify-end">
           {primary && <ButtonLink link={primary} label={primary.label || site.dict.nav.book} arrow={false} />}
           {secondary && <ButtonLink link={secondary} label={secondary.label || 'WhatsApp'} variant="glass" arrow={false} />}
         </div>

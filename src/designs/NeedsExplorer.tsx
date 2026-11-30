@@ -38,8 +38,8 @@ export function NeedsExplorer({ needs, services, booking, variant }: Props) {
 
   if (variant === 'confianza') {
     return (
-      <div>
-        <div role="tablist" className="flex flex-wrap justify-center gap-2">
+      <div className="overflow-hidden rounded-card border border-line bg-white">
+        <div role="tablist" className="grid border-b border-line sm:grid-cols-2 lg:grid-cols-4">
           {needs.map((n) => (
             <button
               key={n.id}
@@ -47,23 +47,32 @@ export function NeedsExplorer({ needs, services, booking, variant }: Props) {
               type="button"
               aria-selected={n.id === need.id}
               onClick={() => setActive(n.id)}
-              className={`rounded-full px-4 py-2.5 text-sm font-medium transition ${
-                n.id === need.id ? 'bg-accent text-white shadow-[0_8px_20px_-10px_rgba(31,91,255,0.9)]' : 'bg-white/70 text-ink hover:bg-white'
+              className={`relative border-line px-5 py-4 text-left text-sm font-semibold transition sm:[&:not(:last-child)]:border-r ${
+                n.id === need.id ? 'bg-ink text-white' : 'text-ink hover:bg-surface'
               }`}
             >
               {n.label}
+              {n.id === need.id && <span className="absolute inset-x-0 bottom-0 h-[3px] bg-accent" />}
             </button>
           ))}
         </div>
-        <div className="mt-10 grid items-center gap-8 lg:grid-cols-2 lg:gap-14">
-          <div className="relative rounded-[20px] bg-white p-6 shadow-[0_30px_60px_-30px_rgba(13,27,51,0.35)] sm:p-8">
-            <Sparkle className="absolute -top-5 -right-4 size-12 text-accent" />
-            <p className="font-display text-xl text-ink">Servicios recomendados</p>
-            <ul className="mt-5 divide-y divide-line">
+        <div className="grid lg:grid-cols-[1.1fr_1fr]">
+          <div className="p-7 sm:p-10">
+            <h3 className="font-display text-3xl leading-tight font-semibold tracking-[-0.02em] text-ink sm:text-[2.3rem]">
+              {need.title}
+            </h3>
+            <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">{need.text}</p>
+            <BookingLink link={link} className="btn-accent mt-8">
+              Agendar con {need.department}
+            </BookingLink>
+          </div>
+          <div className="border-t border-line bg-surface p-7 sm:p-10 lg:border-t-0 lg:border-l">
+            <p className="text-xs font-semibold tracking-[0.14em] text-muted uppercase">Servicios recomendados</p>
+            <ul className="mt-4 divide-y divide-line">
               {recommended.map((s) => (
                 <li key={s.slug}>
-                  <Link href={s.href} className="group flex items-center gap-4 py-3.5">
-                    <span className="grid size-10 place-items-center rounded-xl bg-accent-soft text-accent">
+                  <Link href={s.href} className="group flex items-center gap-4 py-4">
+                    <span className="grid size-10 place-items-center rounded-ui bg-white text-accent ring-1 ring-line">
                       <Icon name={s.icon} className="size-5" />
                     </span>
                     <span className="flex-1 font-medium text-ink group-hover:text-accent">{s.title}</span>
@@ -72,16 +81,6 @@ export function NeedsExplorer({ needs, services, booking, variant }: Props) {
                 </li>
               ))}
             </ul>
-            <BookingLink link={link} className="btn-accent mt-6 w-full">
-              Agendar con {need.department}
-            </BookingLink>
-          </div>
-          <div>
-            <p className="flex items-center gap-2 text-sm font-semibold text-accent">
-              <Icon name="calendar" className="size-4" /> {need.label}
-            </p>
-            <h3 className="mt-4 font-display text-3xl leading-tight text-ink sm:text-[2.6rem]">{need.title}</h3>
-            <p className="mt-5 max-w-lg text-lg leading-relaxed text-muted">{need.text}</p>
           </div>
         </div>
       </div>
@@ -146,16 +145,5 @@ export function NeedsExplorer({ needs, services, booking, variant }: Props) {
         </div>
       </div>
     </div>
-  )
-}
-
-/** Destello de 4 puntas (recurso de la propuesta C). */
-export function Sparkle({ className = '' }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 48 48" className={className} aria-hidden fill="currentColor">
-      <path d="M17 4c1.2 7.6 3.4 9.8 11 11-7.6 1.2-9.8 3.4-11 11-1.2-7.6-3.4-9.8-11-11 7.6-1.2 9.8-3.4 11-11Z" />
-      <path d="M35 22c.8 4.8 2.2 6.2 7 7-4.8.8-6.2 2.2-7 7-.8-4.8-2.2-6.2-7-7 4.8-.8 6.2-2.2 7-7Z" opacity=".85" />
-      <path d="M14 30c.6 3.6 1.6 4.6 5 5-3.4.6-4.4 1.6-5 5-.6-3.4-1.6-4.4-5-5 3.4-.4 4.4-1.4 5-5Z" opacity=".7" />
-    </svg>
   )
 }

@@ -14,6 +14,7 @@ export const designBlocks: Partial<Record<DesignId, Overrides>> = {
     servicesGrid: C.ConfianzaServices,
     departments: C.ConfianzaDepartments,
     testimonials: C.ConfianzaTestimonials,
+    latestPosts: C.ConfianzaInsights,
     cta: C.ConfianzaCta,
   },
   dinamica: {

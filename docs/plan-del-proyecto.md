@@ -46,8 +46,8 @@ PDF en [docs/propuestas](propuestas/)):
 - **A · Impacto** — fiel a su Instagram: azul noche y eléctrico, mayúsculas gruesas, diagonales y trama de puntos.
 - **B · Cercana** — siguiendo la referencia que compartió Richard: fondos claros, paneles y tarjetas redondeadas,
   etiquetas tipo píldora, botones con flecha, titulares de peso regular.
-- **C · Confianza** — (ref. Bankrate) portada azul noche con serifa y trazos a mano, tarjetas flotantes, banda crema con
-  cifras y panel interactivo según la etapa de la empresa.
+- **C · Confianza** — firma de asesoría financiera: portada con panel de cumplimiento, banda de cifras y clientes,
+  soluciones por etapa de la empresa, actualidad fiscal; serifa, azul noche y grises fríos (sin crema ni trazos a mano).
 - **D · Dinámica** — (ref. theClose, MoneyHub, Malloy) degradado azul, condensadas en mayúsculas, acento azul hielo, buscador
   "¿Qué necesita tu empresa?", retícula bento con cifras, equipo alrededor de una estrella.
 

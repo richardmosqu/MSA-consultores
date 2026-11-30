@@ -313,22 +313,23 @@
 }
 
 /* ═══════════════════════════ C · Confianza ═══════════════════════════
-   Azul noche + azul de MSA + crema. Titulares en serifa (Source Serif 4) con subrayado
-   a mano bajo las palabras destacadas y círculo a mano en los títulos de sección. */
+   Firma de asesoría financiera: azul noche, azul rey de MSA y grises fríos.
+   Titulares en serifa (Source Serif 4) para dar solidez; texto en Inter; retícula fina
+   tipo gráfico en las bandas oscuras; tarjetas con borde fino. */
 [data-design='confianza'] {
-  --color-ink: #0d1b33;
-  --color-ink-2: #16284d;
-  --color-accent: #1f5bff;
-  --color-accent-2: #1747d1;
-  --color-accent-soft: #e4ecff;
-  --color-surface: #f5f2ea;
-  --color-line: #e4dfd3;
-  --color-muted: #5a6478;
+  --color-ink: #0b1f3f;
+  --color-ink-2: #12305c;
+  --color-accent: #1f4fd1;
+  --color-accent-2: #1a3fae;
+  --color-accent-soft: #e8eefb;
+  --color-surface: #f4f6fa;
+  --color-line: #e2e7ef;
+  --color-muted: #56627a;
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Source Serif 4 Variable', Georgia, serif;
-  --radius-card: 20px;
-  --radius-card-sm: 14px;
-  --radius-ui: 12px;
+  --radius-card: 14px;
+  --radius-card-sm: 10px;
+  --radius-ui: 10px;
   --radius-dot: 8px;
 }
 [data-design='confianza'] :is(.display, .display-xl, .display-lg, .display-md) {
@@ -338,33 +339,40 @@
 [data-design='confianza'] .hl-dim {
   color: inherit;
 }
-/* Subrayado a mano (se repite en cada línea si la frase se parte) */
 [data-design='confianza'] .hl {
-  color: inherit;
-  padding-bottom: 0.12em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 20' preserveAspectRatio='none'%3E%3Cpath d='M3 13C50 5 120 3 197 8' stroke='%231f5bff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3Cpath d='M24 18C80 12 140 11 188 14' stroke='%231f5bff' stroke-width='2.5' fill='none' stroke-linecap='round' opacity='.75'/%3E%3C/svg%3E")
-    no-repeat left bottom / 100% 0.3em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
+  color: var(--color-accent);
 }
-/* Círculo a mano en los títulos de sección */
-[data-design='confianza'] .section-heading .hl {
-  padding: 0.08em 0.32em;
-  margin: -0.08em -0.32em;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 60' preserveAspectRatio='none'%3E%3Cpath d='M30 10C80 0 170 2 206 16c16 8 8 30-40 37-60 8-140 4-158-14C-4 26 20 12 70 8' stroke='%231f5bff' stroke-width='3.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E")
-    no-repeat center / 100% 100%;
+[data-design='confianza'] .on-dark .hl {
+  color: #9db7ff;
+}
+/* Retícula fina tipo gráfico para las bandas azul noche */
+[data-design='confianza'] .grid-lines {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 [data-design='confianza'] :is(.pill-label, .pill-label-dark) {
-  @apply border-0 bg-transparent p-0 text-[0.8rem] font-semibold tracking-normal normal-case backdrop-blur-none;
+  @apply gap-2 border-0 bg-transparent p-0 text-[0.72rem] font-semibold tracking-[0.14em] backdrop-blur-none;
 }
 [data-design='confianza'] .pill-label {
   @apply text-accent;
 }
 [data-design='confianza'] .pill-label-dark {
-  color: #8fb0ff;
+  color: #9db7ff;
+}
+[data-design='confianza'] :is(.pill-label, .pill-label-dark)::before {
+  content: '';
+  @apply h-px w-6 bg-current;
 }
 [data-design='confianza'] .btn {
   @apply font-semibold;
+}
+[data-design='confianza'] .hero-frame {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
 }
 [data-design='confianza'] .hero-frame .glow {
   display: none;
@@ -374,6 +382,9 @@
 }
 [data-design='confianza'] .header-bar {
   @apply border-b border-white/10;
+}
+[data-design='confianza'] .service-card {
+  @apply ring-line;
 }
 
 /* ═══════════════════════════ D · Dinámica ═══════════════════════════

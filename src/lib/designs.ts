@@ -21,8 +21,8 @@ export const designs = [
     letter: 'C',
     name: 'Confianza',
     summary:
-      'Titulares con serifa y trazos a mano, tarjetas de información flotantes y un panel interactivo según la etapa de la empresa.',
-    ideal: 'quieren transmitir solidez y cercanía, con herramientas que guían al cliente.',
+      'Firma de asesoría financiera: portada con panel de cumplimiento, cifras y clientes, soluciones por etapa y actualidad fiscal.',
+    ideal: 'quieren transmitir solidez y control, con herramientas que guían al cliente.',
   },
   {
     id: 'dinamica',
