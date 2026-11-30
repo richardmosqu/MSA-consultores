@@ -1,20 +1,36 @@
 /* ═══════════════════════════ B · Cercana ═══════════════════════════
    Propuesta base: los tokens de @theme (globals.css) ya son los suyos (blanco y gris frío #f3f5f9,
-   azul noche #0c1a47 como tinta, azul MSA #2454f5 como único acento, radios de 24 px, Outfit regular
-   para titulares y Manrope para texto). Aquí van solo sus reglas propias, siempre bajo
+   azul noche #0c1a47 como tinta, azul MSA #2454f5 como único acento, radios de 24 px y Plus Jakarta
+   Sans para titulares y texto). Aquí van solo sus reglas propias, siempre bajo
    [data-design='cercana']. Movimiento: suave y lento; todo se desactiva con "reducir movimiento". */
 
 [data-design='cercana'] {
   interpolate-size: allow-keywords;
 }
 
-/* Titulares de peso regular, un poco más abiertos en tamaños grandes */
-[data-design='cercana'] :is(.display-xl, .display-lg) {
-  font-weight: 400;
+/* ── Tipografía: Plus Jakarta Sans (pedido de MSA: más corporativa, amigable y cercana) ──
+   Titulares en seminegrita con tracking cerrado; títulos de tarjetas en seminegrita y citas en peso
+   medio. En @layer base para que un peso explícito en el componente (font-medium…) siga mandando. */
+[data-design='cercana'] :is(.display, .display-xl, .display-lg, .display-md) {
+  font-weight: 600;
   letter-spacing: -0.025em;
 }
 [data-design='cercana'] .display-xl {
-  line-height: 1.02;
+  line-height: 1.04;
+}
+@layer base {
+  [data-design='cercana'] .font-display {
+    font-weight: 600;
+    letter-spacing: -0.015em;
+  }
+  [data-design='cercana'] blockquote.font-display {
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+}
+[data-design='cercana'] .prose-msa :where(h2, h3) {
+  font-weight: 600;
+  letter-spacing: -0.02em;
 }
 
 /* ── Tarjetas flotantes del hero: aparecen después del titular ── */
@@ -126,7 +142,7 @@
 }
 [data-design='cercana'] .c-prose :where(h3) {
   margin-top: 2.25rem;
-  font-weight: 400;
+  font-weight: 600;
   font-size: 1.3rem;
 }
 [data-design='cercana'] .c-article {

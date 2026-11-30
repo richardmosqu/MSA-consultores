@@ -1,6 +1,14 @@
 # Preguntas abiertas
 
-Actualizado: 24 nov 2026 (arranque del desarrollo, después de recibir el Excel de secciones y textos).
+Actualizado: 30 nov 2026 (notas del cliente sobre la propuesta B · Cercana).
+
+## Notas del cliente (30 nov) — propuesta B · Cercana
+
+- [x] **Tipografía más corporativa, amigable y cercana.** Hecho: Plus Jakarta Sans en titulares (seminegrita) y texto,
+      en lugar de Outfit + Manrope.
+- [ ] **Base y descripción de los servicios de cada área.** Pendiente de que MSA la envíe. Al recibirla, reemplaza la
+      descripción, "Qué hacemos" y preguntas frecuentes de ejemplo de las 7 áreas (`src/seed/content-extra.ts` o el panel).
+- [ ] **Fotos del personal.** Pendiente de que MSA las envíe. Hoy los retratos del equipo son de ejemplo (Unsplash).
 
 ## Para MSA — contenido que contradice o falta
 

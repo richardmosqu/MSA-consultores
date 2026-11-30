@@ -1,7 +1,7 @@
 // B · Cercana — luminosa y moderna: paneles redondeados, mucho aire y la foto como protagonista.
 // Inspirada en una plantilla fintech serena: secciones enmarcadas con margen al borde y radios de 24 px,
 // superficies blancas y gris frío, azul noche como tinta y el azul de MSA como único acento,
-// titulares en Outfit de peso regular, texto en Manrope, botones píldora con círculo de flecha.
+// Plus Jakarta Sans en titulares (seminegrita) y texto, botones píldora con círculo de flecha.
 // Estilos en ./styles.css.
 import type { DesignModule } from '../types'
 import * as A from './blocks'

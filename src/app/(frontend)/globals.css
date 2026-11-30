@@ -1,6 +1,6 @@
 @import 'tailwindcss';
-@import '@fontsource-variable/manrope';
-@import '@fontsource-variable/outfit';
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/plus-jakarta-sans/wght-italic.css';
 @import '@fontsource-variable/playfair-display';
 @import '@fontsource-variable/playfair-display/wght-italic.css';
 @import '@fontsource-variable/montserrat';
@@ -22,7 +22,7 @@
   Cuatro propuestas de diseño para MSA (ver docs/propuestas y src/lib/designs.ts).
   El servidor pone <html data-design="…"> según la cookie del selector:
     A · impacto   → fiel a Instagram: mayúsculas gruesas, azul intenso, cortes diagonales (solo CSS)
-    B · cercana   → por defecto: marcos y tarjetas redondeadas, Outfit, azul de MSA como acento (solo CSS)
+    B · cercana   → por defecto: marcos y tarjetas redondeadas, Plus Jakarta Sans, azul de MSA como acento (solo CSS)
     C · confianza → serifa con trazos a mano, tarjetas flotantes, panel por etapa (CSS + src/designs/confianza.tsx)
     D · dinamica  → fintech: degradado azul, condensadas, azul hielo, bento (CSS + src/designs/dinamica.tsx)
   Los componentes usan tokens (rounded-card, rounded-dot, bg-surface, font-display…) y cada propuesta
@@ -46,8 +46,8 @@
   --radius-ui: 16px;
   --radius-dot: 9999px;
 
-  --font-sans: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Outfit Variable', 'Manrope Variable', ui-sans-serif, sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Playfair Display Variable', 'Times New Roman', serif;
 
   --animate-rise: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -68,7 +68,7 @@
   @apply inline-flex h-12 items-center justify-center gap-2 rounded-dot px-6 text-sm font-semibold whitespace-nowrap transition duration-200;
 }
 
-/* Titulares: Outfit, peso regular, interlineado corto */
+/* Titulares: tipografía de titulares, interlineado corto (cada propuesta fija su peso) */
 @utility display {
   @apply font-display font-normal tracking-[-0.02em] text-balance;
 }

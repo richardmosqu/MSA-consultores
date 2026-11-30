@@ -17,7 +17,7 @@ La cotización y las notas de precios viven fuera de este repo: el código se en
 
 ## Stack
 
-- **Next.js 16** (App Router, TypeScript, Tailwind CSS 4, tipografías Outfit + Manrope) — front con páginas en caché (ISR) que se actualizan al publicar.
+- **Next.js 16** (App Router, TypeScript, Tailwind CSS 4, tipografía Plus Jakarta Sans) — front con páginas en caché (ISR) que se actualizan al publicar.
 - **Payload CMS 3** dentro del mismo Next.js — panel en `/admin`, localización por campo, borradores y versiones.
 - **Postgres** (Railway) · imágenes en **Cloudflare R2** (S3) · avisos del formulario con **Resend**.
 
