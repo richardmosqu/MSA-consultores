@@ -8,7 +8,7 @@ visual. Respaldo para enviar: [MSA-propuestas-de-diseno.pdf](MSA-propuestas-de-d
 | A | **Impacto** | Fiel a su Instagram: azul intenso, mayúsculas gruesas (Montserrat 900), cortes diagonales y trama de puntos | `impacto` | CSS sobre los bloques generales |
 | B | **Cercana** | Paneles y tarjetas redondeadas, mucho aire, Outfit, azul de MSA como único acento | `cercana` (por defecto) | Bloques generales |
 | C | **Confianza** | Ref. Bankrate: portada azul noche, serifa (Source Serif) con subrayado y círculos a mano, formas azules con tarjetas flotantes, banda crema con cifras, panel celeste por etapa de la empresa, destellos | `confianza` | Bloques propios en `src/designs/confianza.tsx` + CSS |
-| D | **Dinámica** | Ref. theClose / MoneyHub / Malloy: degradado azul, condensadas (Barlow Condensed), acento celeste, panel "¿Qué necesita tu empresa?", bento con cifras y gráficos, equipo en círculos con estrella, banda celeste de cierre | `dinamica` | Bloques propios en `src/designs/dinamica.tsx` + CSS |
+| D | **Dinámica** | Ref. theClose / MoneyHub / Malloy: degradado azul, condensadas (Barlow Condensed), acento azul hielo, panel "¿Qué necesita tu empresa?", bento con cifras y gráficos, equipo en círculos con estrella, banda azul hielo de cierre | `dinamica` | Bloques propios en `src/designs/dinamica.tsx` + CSS |
 
 Piezas: `src/lib/designs.ts` (lista y textos), `src/lib/design-server.ts` (lee la cookie), `src/designs/index.ts`
 (qué bloques reemplaza cada propuesta), `src/designs/NeedsExplorer.tsx` + `needs.ts` (herramienta por etapa de C y D; textos

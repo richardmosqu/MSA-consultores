@@ -88,7 +88,7 @@ export function NeedsExplorer({ needs, services, booking, variant }: Props) {
     )
   }
 
-  // D · Dinámica: chips sobre panel celeste + dos tarjetas blancas
+  // D · Dinámica: chips sobre panel azul hielo + dos tarjetas blancas
   return (
     <div>
       <div role="tablist" className="flex flex-wrap justify-center gap-2">

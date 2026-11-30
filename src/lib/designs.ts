@@ -29,7 +29,7 @@ export const designs = [
     letter: 'D',
     name: 'Dinámica',
     summary:
-      'Estilo fintech: degradado azul, titulares condensados, acento celeste, retícula tipo "bento" con cifras y un buscador de servicios.',
+      'Estilo fintech sobrio: degradado azul noche a azul rey, titulares condensados, acento azul hielo, retícula tipo "bento" con cifras y un buscador de servicios.',
     ideal: 'quieren verse como una firma moderna, ágil y tecnológica.',
   },
 ] as const

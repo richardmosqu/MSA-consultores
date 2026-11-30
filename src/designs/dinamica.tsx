@@ -1,7 +1,7 @@
 // Propuesta D · Dinámica — inspirada en las referencias theClose, MoneyHub y Malloy Banks:
-// portada con degradado azul noche → azul, titulares condensados en mayúsculas, acento celeste,
-// herramienta de necesidades en panel celeste, retícula "bento" con cifras y gráficos, servicios como
-// filas, equipo en círculos alrededor de una estrella y cierre en banda celeste con flecha grande.
+// portada con degradado azul noche → azul, titulares condensados en mayúsculas, acento azul hielo,
+// herramienta de necesidades en panel azul hielo, retícula "bento" con cifras y gráficos, servicios como
+// filas, equipo en círculos alrededor de una estrella y cierre en banda azul hielo con flecha grande.
 import Link from 'next/link'
 import { Breadcrumbs } from '@/components/Breadcrumbs'
 import { ButtonLink } from '@/components/ButtonLink'
@@ -33,7 +33,7 @@ export function DinamicaHero({ block, site, blocks, breadcrumbs }: OverrideProps
 
   return (
     <section className="relative">
-      <div className="on-dark bg-gradient-to-b from-[#050a2b] via-[#0b1d7a] to-[#2145ff] text-white">
+      <div className="on-dark bg-gradient-to-b from-[#060d2e] via-[#0c1f66] to-[#24439f] text-white">
         <div className={`container-site ${large ? 'pt-32 pb-36 sm:pt-40' : 'pt-32 pb-16 sm:pt-40 sm:pb-20'}`}>
           <div className={`grid gap-10 ${large ? 'lg:grid-cols-[1.5fr_1fr] lg:items-end' : ''}`}>
             <div className="animate-rise">
@@ -124,7 +124,7 @@ function Ring() {
           cy="70"
           r={r}
           fill="none"
-          stroke={i % 2 ? '#0a0f2c' : '#2145ff'}
+          stroke={i % 2 ? '#0a0f2c' : '#2c4fbf'}
           strokeWidth="14"
           strokeDasharray={`${seg - 6} ${c - seg + 6}`}
           strokeDashoffset={-i * seg}
@@ -338,7 +338,7 @@ export function DinamicaDepartments({ block, site }: OverrideProps<'departments'
         </div>
         <div className="relative mx-auto aspect-square w-full max-w-sm">
           <div className="absolute inset-0 rounded-full border-[10px] border-pop" />
-          <div className="absolute inset-6 grid place-items-center rounded-full bg-gradient-to-br from-[#0b1d7a] to-[#2145ff] text-white">
+          <div className="absolute inset-6 grid place-items-center rounded-full bg-gradient-to-br from-[#0b1d7a] to-[#2c4fbf] text-white">
             <Icon name="calendar" className="size-24" strokeWidth={1.2} />
           </div>
           <div className="absolute right-[-6%] bottom-[8%] w-52 overflow-hidden rounded-2xl bg-white shadow-[0_20px_40px_-20px_rgba(10,15,44,0.6)]">

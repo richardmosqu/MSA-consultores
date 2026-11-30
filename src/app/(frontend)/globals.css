@@ -15,7 +15,7 @@
     A · impacto   → fiel a Instagram: mayúsculas gruesas, azul intenso, cortes diagonales (solo CSS)
     B · cercana   → por defecto: marcos y tarjetas redondeadas, Outfit, azul de MSA como acento (solo CSS)
     C · confianza → serifa con trazos a mano, tarjetas flotantes, panel por etapa (CSS + src/designs/confianza.tsx)
-    D · dinamica  → fintech: degradado azul, condensadas, celeste, bento (CSS + src/designs/dinamica.tsx)
+    D · dinamica  → fintech: degradado azul, condensadas, azul hielo, bento (CSS + src/designs/dinamica.tsx)
   Los componentes usan tokens (rounded-card, rounded-dot, bg-surface, font-display…) y cada propuesta
   cambia sus valores; las reglas de cada una van fuera de @layer para poder pisar las utilidades.
 */
@@ -29,7 +29,7 @@
   --color-line: #e1e6ef;
   --color-muted: #5b6580;
   --color-paper: #ffffff;
-  --color-pop: #3cc4ff;
+  --color-pop: #b9cff5;
   --color-whatsapp: #25d366;
 
   --radius-card: 24px;
@@ -377,13 +377,13 @@
 }
 
 /* ═══════════════════════════ D · Dinámica ═══════════════════════════
-   Azul noche → azul en degradado, acento celeste, titulares condensados en mayúsculas
+   Azul noche → azul en degradado, acento azul hielo, titulares condensados en mayúsculas
    (Barlow Condensed) y retícula "bento". */
 [data-design='dinamica'] {
   --color-ink: #0a0f2c;
   --color-ink-2: #141b46;
-  --color-accent: #2145ff;
-  --color-accent-2: #1835d9;
+  --color-accent: #2c4fbf;
+  --color-accent-2: #243f9c;
   --color-accent-soft: #eef1ff;
   --color-surface: #f3f4f7;
   --color-line: #e4e6ec;
@@ -419,7 +419,7 @@
   background: none;
   padding: 0;
 }
-/* Botón principal en celeste */
+/* Botón principal en azul hielo */
 [data-design='dinamica'] .btn-accent {
   @apply bg-pop text-ink hover:bg-pop hover:brightness-95;
 }
@@ -437,7 +437,7 @@
 }
 /* Cabecera de páginas internas: mismo degradado que la portada */
 [data-design='dinamica'] .hero-frame {
-  background-image: linear-gradient(to bottom, #050a2b, #0b1d7a 60%, #2145ff);
+  background-image: linear-gradient(to bottom, #060d2e, #0c1f66 60%, #24439f);
 }
 [data-design='dinamica'] .hero-frame .glow {
   display: none;

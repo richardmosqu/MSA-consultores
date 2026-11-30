@@ -48,7 +48,7 @@ PDF en [docs/propuestas](propuestas/)):
   etiquetas tipo píldora, botones con flecha, titulares de peso regular.
 - **C · Confianza** — (ref. Bankrate) portada azul noche con serifa y trazos a mano, tarjetas flotantes, banda crema con
   cifras y panel interactivo según la etapa de la empresa.
-- **D · Dinámica** — (ref. theClose, MoneyHub, Malloy) degradado azul, condensadas en mayúsculas, acento celeste, buscador
+- **D · Dinámica** — (ref. theClose, MoneyHub, Malloy) degradado azul, condensadas en mayúsculas, acento azul hielo, buscador
   "¿Qué necesita tu empresa?", retícula bento con cifras, equipo alrededor de una estrella.
 
 Las primeras C (Editorial) y D (Institucional) se descartaron el 30 nov por genéricas: eran el mismo esquema con otros
