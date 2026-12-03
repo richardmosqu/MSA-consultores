@@ -6,9 +6,12 @@
   --theme-success-50: #f3f6ff;
 }
 
-.btn--style-primary {
+// Solo activos: deshabilitado (sin cambios que guardar) queda gris, como trae Payload.
+.btn--style-primary:not(.btn--disabled) {
   --bg-color: #2454f5;
   --hover-bg: #1a43d4;
+  --color: #fff;
+  --hover-color: #fff;
 }
 
 .login__brand,

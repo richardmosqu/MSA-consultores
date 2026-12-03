@@ -50,6 +50,7 @@ export const HighlightsBlock: Block = {
       name: 'items',
       label: 'Tarjetas',
       type: 'array',
+      labels: { singular: 'Tarjeta', plural: 'Tarjetas' },
       minRows: 1,
       maxRows: 3,
       fields: [
@@ -87,6 +88,7 @@ export const StatsBlock: Block = {
       name: 'items',
       label: 'Cifras',
       type: 'array',
+      labels: { singular: 'Cifra', plural: 'Cifras' },
       minRows: 1,
       maxRows: 4,
       fields: [
@@ -180,6 +182,7 @@ export const FeaturesBlock: Block = {
       name: 'items',
       label: 'Tarjetas',
       type: 'array',
+      labels: { singular: 'Tarjeta', plural: 'Tarjetas' },
       fields: [
         { name: 'icon', label: 'Ícono', type: 'select', options: serviceIconOptions, defaultValue: 'shield' },
         { name: 'title', label: 'Título', type: 'text', localized: true, required: true },
@@ -200,6 +203,7 @@ export const TimelineBlock: Block = {
       name: 'items',
       label: 'Hitos',
       type: 'array',
+      labels: { singular: 'Hito', plural: 'Hitos' },
       fields: [
         {
           name: 'year',
@@ -273,6 +277,7 @@ export const FaqBlock: Block = {
       name: 'items',
       label: 'Preguntas',
       type: 'array',
+      labels: { singular: 'Pregunta', plural: 'Preguntas' },
       fields: [
         { name: 'question', label: 'Pregunta', type: 'text', localized: true, required: true },
         { name: 'answer', label: 'Respuesta', type: 'textarea', localized: true, required: true },

@@ -20,6 +20,7 @@ export const SiteSettings: GlobalConfig = {
               name: 'phones',
               label: 'Teléfonos',
               type: 'array',
+              labels: { singular: 'Teléfono', plural: 'Teléfonos' },
               fields: [{ name: 'number', label: 'Número', type: 'text', required: true }],
             },
             { name: 'email', label: 'Correo público', type: 'email' },

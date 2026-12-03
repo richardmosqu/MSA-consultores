@@ -29,6 +29,7 @@ export const Team: CollectionConfig = {
       name: 'specialties',
       label: 'Especialidades',
       type: 'array',
+      labels: { singular: 'Especialidad', plural: 'Especialidades' },
       fields: [{ name: 'text', label: 'Especialidad', type: 'text', localized: true, required: true }],
     },
     slugField('name'),

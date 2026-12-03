@@ -16,24 +16,28 @@ export function AdminLogo() {
   )
 }
 
+// En SVG para que se adapte al espacio que le da el panel (en la barra superior es más chico que 28 px).
 export function AdminIcon() {
   return (
-    <span
-      style={{
-        display: 'grid',
-        placeItems: 'center',
-        width: 28,
-        height: 28,
-        borderRadius: 8,
-        background: '#0c1a47',
-        color: '#fff',
-        fontFamily: 'Georgia, "Times New Roman", serif',
-        fontSize: 12,
-        letterSpacing: 0.5,
-      }}
+    <svg
+      viewBox="0 0 32 32"
+      role="img"
+      aria-label="MSA"
+      style={{ display: 'block', width: '100%', height: '100%', maxWidth: 28, maxHeight: 28 }}
     >
-      MSA
-    </span>
+      <rect width="32" height="32" rx="8" fill="#0c1a47" />
+      <text
+        x="16"
+        y="20"
+        textAnchor="middle"
+        fill="#fff"
+        fontFamily='Georgia, "Times New Roman", serif'
+        fontSize="10.5"
+        letterSpacing="0.3"
+      >
+        MSA
+      </text>
+    </svg>
   )
 }
 
