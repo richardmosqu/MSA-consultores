@@ -6,6 +6,8 @@ import { Header } from '@/components/Header'
 import { WhatsAppFloat, WhatsAppProvider } from '@/components/WhatsApp'
 import { MotionObserver } from '@/components/motion/MotionObserver'
 import { OrganizationJsonLd } from '@/components/StructuredData'
+import { PreviewBar } from '@/components/PreviewBar'
+import { draftMode } from 'next/headers'
 import { design } from '@/designs/registry'
 import { href, localeTags } from '@/i18n'
 import { getSite } from '@/lib/site'
@@ -42,6 +44,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   const site = await getSite(param)
   const { locale, dict, settings, nav, booking } = site
   const DesignFooter = design.Footer
+  const preview = (await draftMode()).isEnabled
 
   return (
     <html lang={localeTags[locale]} data-design="cercana">
@@ -81,6 +84,13 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             subtitle={dict.common.whatsappSubtitle}
           />
         </WhatsAppProvider>
+        {preview && (
+          <PreviewBar
+            serverURL={process.env.NEXT_PUBLIC_SERVER_URL || 'http://localhost:3000'}
+            label={dict.preview.label}
+            exit={dict.preview.exit}
+          />
+        )}
         <OrganizationJsonLd site={site} />
         <MotionObserver />
         <CookieBanner gaId={settings.gaId} privacyHref={href(locale, 'privacidad')} labels={dict.cookies} />

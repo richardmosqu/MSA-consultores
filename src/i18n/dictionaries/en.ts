@@ -96,6 +96,7 @@ const en: Dictionary = {
     tomorrowWord: 'tomorrow',
     officeHours: 'Monday to Friday · 8:00 a.m. – 5:00 p.m.',
   },
+  preview: { label: 'Preview: you are seeing unpublished changes', exit: 'Exit' },
   languageNames: { es: 'Spanish', en: 'English', pt: 'Portuguese', it: 'Italian', fr: 'French' },
   services: {
     eyebrow: 'Services',

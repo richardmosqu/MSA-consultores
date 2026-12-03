@@ -21,6 +21,7 @@ import { Users } from './collections/Users'
 import { SiteSettings } from './globals/SiteSettings'
 import { defaultLocale, localeLabels, locales } from './i18n/config'
 import { migrations } from './migrations'
+import { previewURL, type PreviewCollection } from './lib/preview'
 import { SEED_VERSION, seedContent } from './seed/seed'
 
 const filename = fileURLToPath(import.meta.url)
@@ -36,9 +37,22 @@ export default buildConfig({
   serverURL,
   admin: {
     user: Users.slug,
-    meta: { titleSuffix: ' · Panel MSA' },
+    meta: { titleSuffix: ' · Panel MSA', icons: [{ rel: 'icon', type: 'image/svg+xml', url: '/favicon.svg' }] },
+    components: {
+      graphics: {
+        Logo: '/components/admin/Graphics#AdminLogo',
+        Icon: '/components/admin/Graphics#AdminIcon',
+      },
+      beforeLogin: ['/components/admin/Graphics#BeforeLogin'],
+    },
     importMap: { baseDir: path.resolve(dirname) },
+    // Vista previa en vivo: el panel muestra la página al lado del formulario y se actualiza al guardar.
     livePreview: {
+      url: ({ data, collectionConfig, locale }) =>
+        collectionConfig && ['pages', 'services', 'posts'].includes(collectionConfig.slug)
+          ? previewURL(collectionConfig.slug as PreviewCollection, data, locale?.code)
+          : null,
+      collections: ['pages', 'services', 'posts'],
       breakpoints: [
         { label: 'Móvil', name: 'mobile', width: 390, height: 844 },
         { label: 'Tablet', name: 'tablet', width: 820, height: 1180 },

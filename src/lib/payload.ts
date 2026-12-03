@@ -1,5 +1,6 @@
 import 'server-only'
 import config from '@payload-config'
+import { draftMode } from 'next/headers'
 import { cache } from 'react'
 import { getPayload, type Where } from 'payload'
 import type { Locale } from '@/i18n/config'
@@ -10,6 +11,16 @@ export const getPayloadClient = () => getPayload({ config })
 // Todas las consultas del front pasan por aquí. `cache` evita repetirlas
 // dentro del mismo render (layout + página).
 
+/** Modo borrador (vista previa desde el panel): se leen las últimas versiones, publicadas o no. */
+const isDraft = async () => {
+  try {
+    return (await draftMode()).isEnabled
+  } catch {
+    // Fuera de una petición (seed, scripts): siempre lo publicado.
+    return false
+  }
+}
+
 export const getSettings = cache(async (locale: Locale): Promise<SiteSetting> => {
   const payload = await getPayloadClient()
   return payload.findGlobal({ slug: 'site-settings', locale, depth: 0 })
@@ -17,9 +28,11 @@ export const getSettings = cache(async (locale: Locale): Promise<SiteSetting> =>
 
 export const getPageBySlug = cache(async (slug: string, locale: Locale): Promise<Page | null> => {
   const payload = await getPayloadClient()
+  const draft = await isDraft()
   const { docs } = await payload.find({
     collection: 'pages',
-    where: { slug: { equals: slug }, _status: { equals: 'published' } },
+    where: draft ? { slug: { equals: slug } } : { slug: { equals: slug }, _status: { equals: 'published' } },
+    draft,
     locale,
     depth: 2,
     limit: 1,
@@ -70,11 +83,13 @@ export const getTeam = cache(async (locale: Locale, limit = 0): Promise<Team[]> 
 export const getPosts = cache(
   async (locale: Locale, opts: { category?: string; limit?: number } = {}): Promise<Post[]> => {
     const payload = await getPayloadClient()
-    const where: Where = { _status: { equals: 'published' } }
+    const draft = await isDraft()
+    const where: Where = draft ? {} : { _status: { equals: 'published' } }
     if (opts.category && opts.category !== 'all') where.category = { equals: opts.category }
     const { docs } = await payload.find({
       collection: 'posts',
       where,
+      draft,
       locale,
       depth: 1,
       limit: opts.limit ?? 24,
@@ -86,9 +101,11 @@ export const getPosts = cache(
 
 export const getPostBySlug = cache(async (slug: string, locale: Locale): Promise<Post | null> => {
   const payload = await getPayloadClient()
+  const draft = await isDraft()
   const { docs } = await payload.find({
     collection: 'posts',
-    where: { slug: { equals: slug }, _status: { equals: 'published' } },
+    where: draft ? { slug: { equals: slug } } : { slug: { equals: slug }, _status: { equals: 'published' } },
+    draft,
     locale,
     depth: 2,
     limit: 1,

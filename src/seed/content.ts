@@ -208,8 +208,8 @@ export const contact = {
   address: 'Área Bancaria, Panamá\nP.H. Oceania Torre 2000, Piso 23, Oficina 23A',
   phones: ['+507 265-8227', '+507 6613-2498'],
   email: 'compliance@msaconsultores.com',
-  // Por confirmar con MSA: asumimos que el celular es el WhatsApp de la firma.
-  whatsapp: '50766132498',
+  // WhatsApp de la firma según el contrato (Anexo A, punto 5).
+  whatsapp: '50760908626',
   instagram: 'https://www.instagram.com/msaconsultores/',
   offices: [
     { name: 'Unidad Azuero', status: 'active', text: 'Atención y consultoría estratégica para empresas de la región de Azuero.' },

@@ -97,6 +97,7 @@ const es = {
     tomorrowWord: 'mañana',
     officeHours: 'Lunes a viernes · 8:00 a. m. – 5:00 p. m.',
   },
+  preview: { label: 'Vista previa: estás viendo cambios sin publicar', exit: 'Salir' },
   languageNames: { es: 'Español', en: 'Inglés', pt: 'Portugués', it: 'Italiano', fr: 'Francés' },
   services: {
     eyebrow: 'Servicios',

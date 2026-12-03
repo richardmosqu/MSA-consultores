@@ -1,4 +1,5 @@
 import type { CollectionConfig } from 'payload'
+import { previewURL } from '../lib/preview'
 import { authenticated, publishedOrAuthenticated } from '../access'
 import { pageBlocks } from '../blocks'
 import { slugField } from '../fields'
@@ -13,6 +14,8 @@ export const Pages: CollectionConfig = {
   slug: 'pages',
   labels: { singular: 'Página', plural: 'Páginas' },
   admin: {
+    // Botón "Vista previa": abre la página con los cambios sin publicar (requiere sesión).
+    preview: (doc, { locale }) => previewURL('pages', doc, locale),
     useAsTitle: 'title',
     defaultColumns: ['title', 'slug', '_status', 'updatedAt'],
     group: 'Contenido',

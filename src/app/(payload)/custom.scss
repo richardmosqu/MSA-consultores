@@ -1,0 +1,17 @@
+// Panel con los colores de MSA: azul noche como tinta y el azul de la marca en botones y enlaces.
+:root {
+  --theme-success-500: #2454f5;
+  --theme-success-600: #1a43d4;
+  --theme-success-100: #e8edff;
+  --theme-success-50: #f3f6ff;
+}
+
+.btn--style-primary {
+  --bg-color: #2454f5;
+  --hover-bg: #1a43d4;
+}
+
+.login__brand,
+.template-minimal__wrap {
+  font-family: inherit;
+}
