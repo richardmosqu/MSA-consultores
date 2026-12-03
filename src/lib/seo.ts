@@ -31,7 +31,9 @@ export function pageMetadata({
     openGraph: {
       title: finalTitle,
       description: finalDescription,
-      images: image ? [{ url: image }] : undefined,
+      // Sin foto propia se usa la imagen de marca (src/app/(frontend)/[locale]/opengraph-image.tsx):
+      // no se envía "images" para no taparla.
+      ...(image ? { images: [{ url: image }] } : {}),
     },
   }
 }

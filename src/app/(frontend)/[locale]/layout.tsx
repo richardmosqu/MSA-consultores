@@ -5,6 +5,7 @@ import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { WhatsAppFloat, WhatsAppProvider } from '@/components/WhatsApp'
 import { MotionObserver } from '@/components/motion/MotionObserver'
+import { OrganizationJsonLd } from '@/components/StructuredData'
 import { design } from '@/designs/registry'
 import { href, localeTags } from '@/i18n'
 import { getSite } from '@/lib/site'
@@ -80,6 +81,7 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             subtitle={dict.common.whatsappSubtitle}
           />
         </WhatsAppProvider>
+        <OrganizationJsonLd site={site} />
         <MotionObserver />
         <CookieBanner gaId={settings.gaId} privacyHref={href(locale, 'privacidad')} labels={dict.cookies} />
       </body>
