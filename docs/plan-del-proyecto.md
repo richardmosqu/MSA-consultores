@@ -1,6 +1,6 @@
 # Plan del proyecto — Sitio web MSA Consultores
 
-Actualizado: 24 nov 2026 (arranque del desarrollo). Versión anterior: 30 oct 2026.
+Actualizado: 3 dic 2026 (MSA eligió la propuesta B · Cercana). Versiones anteriores: 24 nov y 30 oct 2026.
 
 ## 1. Brief (notas de la reunión, revisadas)
 
@@ -38,7 +38,17 @@ de cookies (Ley 81 de 2019).
 con las 7 áreas en el header (acordeón en móvil), migas de pan, lista lateral de áreas en cada servicio (barra deslizable en
 móvil), "área anterior / siguiente", columna de servicios en el footer y botón de agendar siempre visible.
 
-## 2b. Dirección visual: cuatro propuestas (30 nov)
+## 2b. Dirección visual: cuatro propuestas (30 nov) → elegida **B · Cercana**
+
+**Decisión de MSA (dic 2026): propuesta B · Cercana.** Notas del cliente sobre B:
+
+- Tipografía **más corporativa, más amigable, cercana** → hecho: Plus Jakarta Sans (titulares en seminegrita).
+- **Base y descripción de los servicios de cada área** → pendiente de que MSA la envíe (hoy hay texto de ejemplo).
+- **Fotos del personal** → pendientes de MSA (hoy hay retratos de ejemplo).
+
+El sitio ya usa solo B; A, C, D, el selector y la página `/propuestas` se retiraron (quedan en el historial de git).
+Lo que sigue abajo describe las cuatro tal como se presentaron.
+
 
 MSA ve cuatro direcciones en vivo sobre el mismo sitio (página `/propuestas` y selector A · B · C · D; detalles y respaldo en
 PDF en [docs/propuestas](propuestas/)):
@@ -103,8 +113,8 @@ sobre el sitio real en lugar de maquetas.
 
 | Semana | Fechas | Trabajo | Hito / dependencia de MSA |
 | --- | --- | --- | --- |
-| 1 | 24–28 nov | ✅ Base técnica, panel, 4 idiomas, contenido del Excel cargado. ✅ Rediseño sobrio (25 nov). Entorno de prueba en Railway | **Revisión del sitio de prueba v1** y respuesta a las [preguntas abiertas](preguntas-abiertas.md) (28 nov) |
-| 2 | 1–5 dic | Ajustes de diseño, contenido definitivo (servicios por área, perfiles, casos), traducciones EN/PT/IT, conexión con Tilín (o plan B), WhatsApp final | Fotos, logo en vector, listado de servicios, perfiles (2 dic); revisión de textos y traducciones (5 dic) |
+| 1 | 24–28 nov | ✅ Base técnica, panel, 4 idiomas, contenido del Excel cargado. ✅ Rediseño sobrio (25 nov). ✅ Entorno de prueba en Railway. ✅ Cuatro propuestas en vivo (30 nov) | **Revisión del sitio de prueba v1** y respuesta a las [preguntas abiertas](preguntas-abiertas.md) (28 nov) |
+| 2 | 1–5 dic | ✅ Propuesta B elegida y aplicada con las notas del cliente (tipografía). ✅ Traducciones EN/PT/IT del contenido (por validar). ✅ SEO técnico (sitemap, robots, hreflang, datos estructurados, imagen para compartir). ✅ Fotos del panel en un bucket. Pendiente: contenido definitivo (servicios por área, perfiles, casos), conexión con Tilín (o plan B), WhatsApp final | Fotos, logo en vector, listado de servicios, perfiles (2 dic); revisión de textos y traducciones (5 dic) |
 | 3 | 8–12 dic | QA en dispositivos, velocidad (Lighthouse ≥ 90), SEO, capacitación del panel, dominio (8 dic feriado) | Aprobación del sitio de prueba (11 dic); acceso al dominio (11 dic) |
 | 4 | 14–18 dic | **Lanzamiento 15 dic**; monitoreo | — |
 | — | 15 dic–14 ene | Garantía 30 días | Mantenimiento arranca ~15 ene 2027 |

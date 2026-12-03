@@ -35,7 +35,7 @@ export function MediaImage({
         alt={alt ?? media.alt ?? ''}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={priority}
         className={`object-cover ${className}`}
         style={focal ? { objectPosition: focal } : undefined}
       />
@@ -48,7 +48,7 @@ export function MediaImage({
       width={variant?.width ?? media.width ?? 1200}
       height={variant?.height ?? media.height ?? 800}
       sizes={sizes}
-      priority={priority}
+      preload={priority}
       className={className}
     />
   )

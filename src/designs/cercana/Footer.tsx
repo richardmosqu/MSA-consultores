@@ -18,7 +18,7 @@ export function CercanaFooter({ site }: { site: Site }) {
   const socials = (['instagram', 'linkedin', 'facebook', 'tiktok', 'youtube'] as const).filter((k) => settings[k])
   const waNumber = (settings.whatsappNumber ?? '').replace(/\D/g, '')
   const year = new Date().getFullYear()
-  const heading = 'mb-5 text-[0.68rem] font-semibold tracking-[0.14em] text-white/45 uppercase'
+  const heading = 'mb-5 text-[0.68rem] font-semibold tracking-[0.14em] text-white/65 uppercase'
 
   return (
     <footer className="pt-2 pb-2 sm:pt-3 sm:pb-3">
@@ -146,7 +146,7 @@ export function CercanaFooter({ site }: { site: Site }) {
                   <Icon name="phone" className="mt-0.5 size-4 shrink-0 text-white/50" />
                   <span className="flex flex-col gap-1">
                     {settings.phones.map((p) => (
-                      <a key={p.id ?? p.number} href={`tel:${p.number.replace(/[^\d+]/g, '')}`} className="hover:text-white">
+                      <a key={p.id ?? p.number} href={`tel:${p.number.replace(/[^\d+]/g, '')}`} className="inline-block py-1 hover:text-white">
                         {p.number}
                       </a>
                     ))}
@@ -168,7 +168,7 @@ export function CercanaFooter({ site }: { site: Site }) {
             </address>
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-white/10 py-6 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 border-t border-white/10 py-6 text-xs text-white/65 sm:flex-row sm:items-center sm:justify-between">
             <p>
               © {year} MSA — Mateos Saint Malo & Asociados. {dict.footer.rights}
             </p>

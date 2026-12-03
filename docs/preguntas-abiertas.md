@@ -1,8 +1,8 @@
 # Preguntas abiertas
 
-Actualizado: 30 nov 2026 (notas del cliente sobre la propuesta B · Cercana).
+Actualizado: 3 dic 2026 (MSA eligió la propuesta B · Cercana; el sitio ya usa solo B).
 
-## Notas del cliente (30 nov) — propuesta B · Cercana
+## Notas del cliente sobre la propuesta B · Cercana (elegida)
 
 - [x] **Tipografía más corporativa, amigable y cercana.** Hecho: Plus Jakarta Sans en titulares (seminegrita) y texto,
       en lugar de Outfit + Manrope.
@@ -66,4 +66,7 @@ Para que las propuestas se vean como sitios completos, el demo trae contenido qu
 ## Para nosotros
 
 - [ ] ¿A nombre de quién se emite la factura? ¿Se cobra ITBMS?
-- [ ] Cuenta de Railway, bucket de R2 y clave de Resend para el entorno de prueba y producción.
+- [x] Cuenta de Railway y almacenamiento de fotos: Bucket de Railway (`media`) conectado al panel (en lugar de R2).
+- [ ] **Crear el usuario administrador del panel** (el primero que entra a `/admin` queda como administrador).
+- [ ] Clave de **Resend** para que los mensajes del formulario lleguen por correo (hoy se guardan en el panel, en
+      *Contactos → Mensajes de contacto*). Hace falta un dominio de envío verificado (idealmente msaconsultores.com).

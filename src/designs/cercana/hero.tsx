@@ -104,7 +104,7 @@ export async function CercanaHero(props: OverrideProps<'hero'>) {
           <div className="relative hidden h-[520px] self-center lg:col-span-5 lg:block">
             {next && (
               <div className="c-float-in absolute top-[250px] right-0 w-[262px] xl:w-[270px]" style={{ animationDelay: '0.6s' }}>
-                <div className="float-y-slow rounded-card bg-white/95 p-5 text-ink shadow-[0_30px_60px_-30px_rgba(3,8,35,0.7)] backdrop-blur">
+                <div className="rounded-card bg-white/95 p-5 text-ink shadow-[0_30px_60px_-30px_rgba(3,8,35,0.7)] backdrop-blur">
                   <div className="flex items-center justify-between">
                     <p className="text-[0.65rem] font-semibold tracking-[0.12em] text-muted uppercase">{c.nextDeadline}</p>
                     <Icon name="calendar" className="size-4 text-accent" />
@@ -145,7 +145,7 @@ export async function CercanaHero(props: OverrideProps<'hero'>) {
 
             {voice && (
               <figure className="c-float-in absolute bottom-0 -left-20 hidden w-[272px] xl:block" style={{ animationDelay: '0.8s' }}>
-                <div className="float-y-slow rounded-card bg-ink/45 p-5 ring-1 ring-white/15 backdrop-blur-md [animation-delay:-4s]">
+                <div className="rounded-card bg-ink/45 p-5 ring-1 ring-white/15 backdrop-blur-md [animation-delay:-4s]">
                   <p className="text-[0.65rem] font-semibold tracking-[0.12em] text-white/60 uppercase">{c.clientVoice}</p>
                   <blockquote className="mt-3 font-display text-[1.05rem] leading-snug text-white">«{voice.quote}»</blockquote>
                   <figcaption className="mt-4 flex items-center gap-3">

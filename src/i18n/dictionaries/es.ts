@@ -190,7 +190,7 @@ const es = {
     text: 'Usamos cookies propias para que el sitio funcione y, si lo aceptas, cookies de analítica para mejorarlo. Puedes cambiar tu elección cuando quieras.',
     accept: 'Aceptar',
     reject: 'Solo necesarias',
-    more: 'Más información',
+    more: 'Ver la política de privacidad',
   },
   notFound: {
     title: 'Esta página no existe',

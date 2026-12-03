@@ -188,7 +188,7 @@ const en: Dictionary = {
     text: 'We use our own cookies to make the site work and, if you agree, analytics cookies to improve it. You can change your choice at any time.',
     accept: 'Accept',
     reject: 'Necessary only',
-    more: 'Learn more',
+    more: 'Read the privacy policy',
   },
   notFound: {
     title: 'This page does not exist',

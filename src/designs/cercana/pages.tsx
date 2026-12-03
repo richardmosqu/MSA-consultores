@@ -209,7 +209,7 @@ export async function ServicePage({ site, service, crumbs }: Props<'service'>) {
                 <span aria-hidden className="pointer-events-none absolute -top-20 -right-20 size-56 rounded-full border border-white/15" />
                 <OfficeStatus t={dict.tools} locale={site.locale} className="text-xs font-medium text-white/85" />
                 <p className="mt-5 font-display text-[1.7rem] leading-tight">{dict.common.bookThisService}</p>
-                <p className="mt-3 text-sm leading-relaxed text-white/80">{c.bookCardText}</p>
+                <p className="mt-3 text-sm leading-relaxed text-white/90">{c.bookCardText}</p>
                 <div className="mt-7 flex flex-col gap-2.5">
                   <ButtonLink link={booking} label={dict.nav.book} variant="light" className="[&>span:first-child]:flex-1" />
                   {wa && (
@@ -640,7 +640,7 @@ export function ContactPage({ site, services, crumbs }: Props<'contact'>) {
                   <Icon name={o.icon} className="size-5" />
                 </span>
                 <h2 className={`mt-8 font-display text-[1.4rem] leading-tight ${accent ? 'text-white' : 'text-ink'}`}>{o.title}</h2>
-                <p className={`mt-2 mb-8 text-sm leading-relaxed ${accent ? 'text-white/80' : 'text-muted'}`}>{o.text}</p>
+                <p className={`mt-2 mb-8 text-sm leading-relaxed ${accent ? 'text-white/90' : 'text-muted'}`}>{o.text}</p>
                 <ButtonLink
                   link={o.link}
                   label={o.label}
@@ -681,13 +681,13 @@ export function ContactPage({ site, services, crumbs }: Props<'contact'>) {
               <div className="p-5 sm:p-6">
                 <p className="pill-label-dark">{ct.infoTitle}</p>
                 <p className="mt-5 font-display text-xl leading-snug">{settings.officeName || ct.mainOffice}</p>
-                <dl className="mt-6 space-y-4 text-sm text-white/75">
+                <div className="mt-6 space-y-4 text-sm text-white/75">
                   {settings.address && (
                     <div className="flex gap-3">
                       <Icon name="pin" className="mt-0.5 size-4.5 shrink-0 text-white" />
                       <div>
-                        <dt className="sr-only">{ct.address}</dt>
-                        <dd className="whitespace-pre-line leading-relaxed">{settings.address}</dd>
+                        <p className="sr-only">{ct.address}</p>
+                        <p className="whitespace-pre-line leading-relaxed">{settings.address}</p>
                         {settings.mapsUrl && (
                           <a
                             href={settings.mapsUrl}
@@ -706,13 +706,13 @@ export function ContactPage({ site, services, crumbs }: Props<'contact'>) {
                     <div className="flex gap-3">
                       <Icon name="phone" className="mt-0.5 size-4.5 shrink-0 text-white" />
                       <div>
-                        <dt className="sr-only">{ct.phone}</dt>
+                        <p className="sr-only">{ct.phone}</p>
                         {settings.phones.map((p) => (
-                          <dd key={p.id ?? p.number}>
-                            <a href={`tel:${p.number.replace(/[^\d+]/g, '')}`} className="hover:text-white">
+                          <p key={p.id ?? p.number}>
+                            <a href={`tel:${p.number.replace(/[^\d+]/g, '')}`} className="inline-block py-1 hover:text-white">
                               {p.number}
                             </a>
-                          </dd>
+                          </p>
                         ))}
                       </div>
                     </div>
@@ -721,23 +721,23 @@ export function ContactPage({ site, services, crumbs }: Props<'contact'>) {
                     <div className="flex gap-3">
                       <Icon name="mail" className="mt-0.5 size-4.5 shrink-0 text-white" />
                       <div>
-                        <dt className="sr-only">{ct.email}</dt>
-                        <dd>
+                        <p className="sr-only">{ct.email}</p>
+                        <p>
                           <a href={`mailto:${settings.email}`} className="[overflow-wrap:anywhere] hover:text-white">
                             {settings.email}
                           </a>
-                        </dd>
+                        </p>
                       </div>
                     </div>
                   )}
                   <div className="flex gap-3">
                     <Icon name="clock" className="mt-0.5 size-4.5 shrink-0 text-white" />
                     <div>
-                      <dt className="sr-only">{ct.hours}</dt>
-                      <dd>{settings.hours || dict.tools.officeHours}</dd>
+                      <p className="sr-only">{ct.hours}</p>
+                      <p>{settings.hours || dict.tools.officeHours}</p>
                     </div>
                   </div>
-                </dl>
+                </div>
               </div>
             </div>
 

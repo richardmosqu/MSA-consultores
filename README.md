@@ -11,7 +11,8 @@ Lanzamiento objetivo: **15 de diciembre de 2026**.
 | [docs/plan-del-proyecto.md](docs/plan-del-proyecto.md) | Brief, alcance, mapa del sitio, stack y cronograma (actualizado al arranque) |
 | [docs/preguntas-abiertas.md](docs/preguntas-abiertas.md) | Dudas e insumos pendientes de MSA y de Tilín |
 | [docs/insumos/](docs/insumos/) | Archivos que envía MSA (Excel de secciones y textos) |
-| [docs/propuestas/](docs/propuestas/) | Las 4 propuestas de diseño: cómo presentarlas con el enlace de demo, PDF de respaldo |
+| [docs/guia-del-panel.md](docs/guia-del-panel.md) | Guía breve del panel para el equipo de MSA (qué se edita dónde, fotos, idiomas, publicar) |
+| [docs/propuestas/](docs/propuestas/) | Archivo de las 4 propuestas de diseño (MSA eligió **B · Cercana**) |
 
 La cotización y las notas de precios viven fuera de este repo: el código se entrega a MSA al final.
 
@@ -19,7 +20,8 @@ La cotización y las notas de precios viven fuera de este repo: el código se en
 
 - **Next.js 16** (App Router, TypeScript, Tailwind CSS 4, tipografía Plus Jakarta Sans) — front con páginas en caché (ISR) que se actualizan al publicar.
 - **Payload CMS 3** dentro del mismo Next.js — panel en `/admin`, localización por campo, borradores y versiones.
-- **Postgres** (Railway) · imágenes en **Cloudflare R2** (S3) · avisos del formulario con **Resend**.
+- **Postgres** (Railway) · fotos del panel en un **Bucket de Railway** (S3) · avisos del formulario con **Resend**.
+- Diseño: propuesta **B · Cercana** (`src/designs/cercana`), elegida por MSA.
 
 ## Cómo está armado
 

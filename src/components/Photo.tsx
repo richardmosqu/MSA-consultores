@@ -34,7 +34,8 @@ export function Photo({
   const common = {
     src: photo.src,
     sizes,
-    priority,
+    // Next 16: "priority" quedó obsoleto; "preload" pide la foto desde el <head> (portadas, LCP).
+    preload: priority,
     placeholder: 'blur' as const,
     blurDataURL: photo.blur,
   }

@@ -587,7 +587,7 @@ export function CtaPanel({
             <h2 className="display-lg mt-6 text-white">
               <Highlight text={title} dark />
             </h2>
-            {text && <p className="mt-5 max-w-xl text-base leading-relaxed text-white/80 sm:text-lg">{text}</p>}
+            {text && <p className="mt-5 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">{text}</p>}
             {(primary || secondary) && (
               <div className="mt-9 flex flex-wrap gap-3">
                 {primary && <ButtonLink link={primary} label={primary.label || site.dict.nav.book} variant="light" />}

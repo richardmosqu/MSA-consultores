@@ -48,7 +48,7 @@ export function OfficeStatus({ t, locale, className = '' }: { t: Dictionary['too
       </span>
       <span>
         {s.label}
-        {s.detail && <span className="opacity-70"> · {s.detail}</span>}
+        {s.detail && <span className="opacity-90"> · {s.detail}</span>}
       </span>
     </span>
   )

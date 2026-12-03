@@ -259,3 +259,11 @@
     transition: none;
   }
 }
+
+/* Rendimiento en móvil: el zoom lento de la portada obliga a recalcular el desenfoque de las tarjetas de vidrio
+   en cada cuadro; en pantallas chicas la foto queda quieta. */
+@media (max-width: 1023px) {
+  [data-design='cercana'] .c-hero .ken-burns {
+    animation: none;
+  }
+}

@@ -189,7 +189,7 @@ const it: Dictionary = {
     text: 'Usiamo cookie tecnici per far funzionare il sito e, se acconsenti, cookie analitici per migliorarlo. Puoi cambiare la tua scelta in qualsiasi momento.',
     accept: 'Accetta',
     reject: 'Solo necessari',
-    more: 'Maggiori informazioni',
+    more: "Leggi l'informativa sulla privacy",
   },
   notFound: {
     title: 'Questa pagina non esiste',

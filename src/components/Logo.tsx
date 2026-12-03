@@ -2,7 +2,11 @@
 // Cuando MSA entregue el logo en vector (SVG/AI), se reemplaza por el archivo oficial.
 export function Logo({ className = '', compact = false }: { className?: string; compact?: boolean }) {
   return (
-    <span className={`inline-flex items-center gap-2.5 leading-none ${className}`} aria-label="MSA — Mateos Saint Malo & Asociados">
+    <span
+      role="img"
+      className={`inline-flex items-center gap-2.5 leading-none ${className}`}
+      aria-label="MSA — Mateos Saint Malo & Asociados"
+    >
       <span className="font-serif text-[1.9em] font-medium tracking-[0.02em]" aria-hidden>
         MSA
       </span>

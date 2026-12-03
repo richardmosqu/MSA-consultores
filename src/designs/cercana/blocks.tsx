@@ -75,7 +75,7 @@ export function CercanaHighlights({ block, site }: OverrideProps<'highlights'>) 
                       ))}
                     </ul>
                   ) : (
-                    item.text && <p className="text-[0.95rem] leading-relaxed text-white/80">{item.text}</p>
+                    item.text && <p className="text-[0.95rem] leading-relaxed text-white/90">{item.text}</p>
                   )}
                   <OfficeStatus
                     t={site.dict.tools}

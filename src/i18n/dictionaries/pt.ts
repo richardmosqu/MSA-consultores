@@ -189,7 +189,7 @@ const pt: Dictionary = {
     text: 'Usamos cookies próprios para que o site funcione e, se você aceitar, cookies de análise para melhorá-lo. Você pode mudar sua escolha quando quiser.',
     accept: 'Aceitar',
     reject: 'Somente necessários',
-    more: 'Mais informações',
+    more: 'Ver a política de privacidade',
   },
   notFound: {
     title: 'Esta página não existe',

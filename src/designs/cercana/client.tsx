@@ -176,24 +176,24 @@ function Itbms({ t, locale }: { t: T; locale: string }) {
         {t.includesTax}
       </label>
       <div className="pt-6">
-        <dl className="rounded-ui bg-accent-soft p-5">
+        <div className="rounded-ui bg-accent-soft p-5">
           <div className="flex items-end justify-between gap-4">
-            <dt className="text-xs font-semibold tracking-wide text-accent uppercase">{t.total}</dt>
-            <dd className="font-display text-3xl leading-none text-ink tabular-nums sm:text-[2rem]">{formatMoney(c.total, locale)}</dd>
+            <p className="text-xs font-semibold tracking-wide text-accent uppercase">{t.total}</p>
+            <p className="font-display text-3xl leading-none text-ink tabular-nums sm:text-[2rem]">{formatMoney(c.total, locale)}</p>
           </div>
           <div className="mt-4 grid grid-cols-2 gap-3 border-t border-accent/15 pt-4 text-sm">
             <div>
-              <dt className="text-xs text-muted">{t.base}</dt>
-              <dd className="mt-0.5 font-semibold tabular-nums">{formatMoney(c.base, locale)}</dd>
+              <p className="text-xs text-muted">{t.base}</p>
+              <p className="mt-0.5 font-semibold tabular-nums">{formatMoney(c.base, locale)}</p>
             </div>
             <div>
-              <dt className="text-xs text-muted">
+              <p className="text-xs text-muted">
                 {t.tax} {c.ratePct}%
-              </dt>
-              <dd className="mt-0.5 font-semibold tabular-nums">{formatMoney(c.tax, locale)}</dd>
+              </p>
+              <p className="mt-0.5 font-semibold tabular-nums">{formatMoney(c.tax, locale)}</p>
             </div>
           </div>
-        </dl>
+        </div>
       </div>
     </div>
   )
@@ -228,13 +228,13 @@ function Xiii({ t, locale }: { t: T; locale: string }) {
         ))}
       </ul>
       <div className="pt-6">
-        <dl className="rounded-ui bg-accent-soft p-5">
+        <div className="rounded-ui bg-accent-soft p-5">
           <div className="flex items-end justify-between gap-4">
-            <dt className="text-xs font-semibold tracking-wide text-accent uppercase">{t.perYear}</dt>
-            <dd className="font-display text-3xl leading-none text-ink tabular-nums sm:text-[2rem]">{formatMoney(c.perYear, locale)}</dd>
+            <p className="text-xs font-semibold tracking-wide text-accent uppercase">{t.perYear}</p>
+            <p className="font-display text-3xl leading-none text-ink tabular-nums sm:text-[2rem]">{formatMoney(c.perYear, locale)}</p>
           </div>
           <p className="mt-3 border-t border-accent/15 pt-3 text-xs text-muted">{t.xiiiNote}</p>
-        </dl>
+        </div>
       </div>
     </div>
   )

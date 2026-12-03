@@ -54,7 +54,8 @@ export function CountUp({ value, duration = 1600, className }: { value: string; 
   }, [value, duration])
 
   return (
-    <span className={className} aria-label={value}>
+    <span className={className}>
+      <span className="sr-only">{value}</span>
       <span ref={ref} aria-hidden>
         {value}
       </span>
