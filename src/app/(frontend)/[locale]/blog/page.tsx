@@ -4,7 +4,7 @@ import { PageHeader } from '@/components/PageHeader'
 import { getPosts } from '@/lib/payload'
 import { pageMetadata } from '@/lib/seo'
 import { getSite } from '@/lib/site'
-import { loadDesign } from '@/designs/registry'
+import { design } from '@/designs/registry'
 import { Suspense } from 'react'
 import { BlogFilter, BlogFilterView } from './BlogFilter'
 
@@ -20,7 +20,7 @@ export default async function BlogPage({ params }: PageProps<'/[locale]/blog'>) 
   const posts = await getPosts(site.locale, { limit: 60 })
   const { dict } = site
   const crumbs = [{ href: `/${site.locale}`, label: dict.common.home }, { label: dict.nav.blog }]
-  const Custom = (await loadDesign(site.design)).pages?.blog
+  const Custom = design.pages?.blog
   if (Custom) return <Custom site={site} posts={posts} crumbs={crumbs} />
   const filterProps = {
     label: dict.blog.eyebrow,

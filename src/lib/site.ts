@@ -2,7 +2,6 @@ import 'server-only'
 import { notFound } from 'next/navigation'
 import { getDictionary, href, isLocale, type Locale } from '@/i18n'
 import { bookingLink } from './links'
-import { getDesign } from './design-server'
 import { getServices, getSettings } from './payload'
 
 export type ServiceLink = { href: string; label: string; icon: string; summary: string }
@@ -13,11 +12,7 @@ export async function getSite(localeParam: string) {
   if (!isLocale(localeParam)) notFound()
   const locale: Locale = localeParam
   const dict = getDictionary(locale)
-  const [settings, services, { design, chosen }] = await Promise.all([
-    getSettings(locale),
-    getServices(locale),
-    getDesign(),
-  ])
+  const [settings, services] = await Promise.all([getSettings(locale), getServices(locale)])
   // Menú de servicios: se muestra desplegado en el header, el footer y las páginas de servicio
   // para que siempre se pueda saltar de un área a otra sin volver atrás.
   const serviceLinks: ServiceLink[] = services.map((s) => ({
@@ -36,8 +31,6 @@ export async function getSite(localeParam: string) {
     { href: href(locale, 'contacto'), label: dict.nav.contact },
   ]
   return {
-    design,
-    designChosen: chosen,
     locale,
     dict,
     settings,

@@ -18,12 +18,12 @@ import {
   ToolsBlock,
 } from './Blocks'
 import { HeroBlock } from './Hero'
-import { loadDesign } from '@/designs/registry'
+import { design } from '@/designs/registry'
 import type { OverrideProps } from '@/designs/types'
 import { pagePhoto } from '@/lib/demo-photos'
 import type { Crumb } from '../Breadcrumbs'
 
-export async function RenderBlocks({
+export function RenderBlocks({
   blocks,
   site,
   page,
@@ -36,7 +36,6 @@ export async function RenderBlocks({
   breadcrumbs?: Crumb[]
 }) {
   if (!blocks?.length) return null
-  const design = await loadDesign(site.design)
   return (
     <>
       {blocks.map((block, i) => {

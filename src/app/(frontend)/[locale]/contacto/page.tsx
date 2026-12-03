@@ -8,7 +8,7 @@ import { whatsappHref } from '@/lib/links'
 import { getServices } from '@/lib/payload'
 import { pageMetadata } from '@/lib/seo'
 import { getSite } from '@/lib/site'
-import { loadDesign } from '@/designs/registry'
+import { design } from '@/designs/registry'
 import { ContactForm } from './ContactForm'
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/contacto'>): Promise<Metadata> {
@@ -23,7 +23,7 @@ export default async function ContactPage({ params }: PageProps<'/[locale]/conta
   const services = await getServices(site.locale)
   const wa = whatsappHref(settings.whatsappNumber, site.whatsappMessage)
   const crumbs = [{ href: `/${site.locale}`, label: dict.common.home }, { label: dict.nav.contact }]
-  const Custom = (await loadDesign(site.design)).pages?.contact
+  const Custom = design.pages?.contact
   if (Custom) return <Custom site={site} services={services} crumbs={crumbs} />
 
   const options = [

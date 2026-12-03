@@ -30,12 +30,12 @@ COPY . .
 ARG PAYLOAD_SECRET=build-placeholder
 ARG DATABASE_URL=postgres://build:build@localhost:5432/build
 ARG NEXT_PUBLIC_SERVER_URL
-# Propuesta de diseño por defecto (impacto | cercana | editorial | institucional) y modo demo (1 = selector visible).
+# Entorno de prueba (1 = fuera de los buscadores) y fotos de ejemplo (0 = ocultarlas).
 # Son NEXT_PUBLIC_*: se fijan al compilar.
-ARG NEXT_PUBLIC_DESIGN
 ARG NEXT_PUBLIC_DEMO
+ARG NEXT_PUBLIC_DEMO_PHOTOS
 ENV PAYLOAD_SECRET=$PAYLOAD_SECRET DATABASE_URL=$DATABASE_URL NEXT_PUBLIC_SERVER_URL=$NEXT_PUBLIC_SERVER_URL \
-    NEXT_PUBLIC_DESIGN=$NEXT_PUBLIC_DESIGN NEXT_PUBLIC_DEMO=$NEXT_PUBLIC_DEMO
+    NEXT_PUBLIC_DEMO=$NEXT_PUBLIC_DEMO NEXT_PUBLIC_DEMO_PHOTOS=$NEXT_PUBLIC_DEMO_PHOTOS
 
 # Next.js collects completely anonymous telemetry data about general usage.
 # Learn more here: https://nextjs.org/telemetry

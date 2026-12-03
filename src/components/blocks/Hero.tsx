@@ -3,7 +3,6 @@ import type { Page } from '@/payload-types'
 import type { Site } from '@/lib/site'
 import { resolveLink } from '@/lib/links'
 import { Breadcrumbs, type Crumb } from '../Breadcrumbs'
-import { ImpactoDecor } from '../Decor'
 import { ButtonLink } from '../ButtonLink'
 import { Highlight } from '../Highlight'
 import { Icon } from '../Icon'
@@ -54,7 +53,6 @@ export function HeroBlock({
         ) : (
           <Glow />
         )}
-        <ImpactoDecor />
 
         <div
           className={`hero-content container-site relative flex flex-1 flex-col justify-center ${

@@ -1,5 +1,4 @@
 import { Breadcrumbs, type Crumb } from './Breadcrumbs'
-import { ImpactoDecor } from './Decor'
 import { Highlight } from './Highlight'
 import { Photo } from './Photo'
 import type { DemoPhotoKey } from '@/lib/demo-photos'
@@ -33,7 +32,6 @@ export function PageHeader({
         ) : (
           <Glow />
         )}
-        <ImpactoDecor />
         <div className="container-site relative pt-32 pb-14 sm:pt-40 sm:pb-20">
           <div className="max-w-3xl animate-rise">
             {breadcrumbs && <Breadcrumbs items={breadcrumbs} />}

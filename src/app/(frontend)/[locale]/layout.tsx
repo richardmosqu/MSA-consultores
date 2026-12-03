@@ -1,20 +1,23 @@
 import type { Metadata, Viewport } from 'next'
 import { CookieBanner } from '@/components/CookieBanner'
-import { DesignSwitcher } from '@/components/DesignSwitcher'
-import { demoMode } from '@/lib/designs'
+import { isStaging } from '@/lib/env'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
 import { WhatsAppFloat, WhatsAppProvider } from '@/components/WhatsApp'
 import { MotionObserver } from '@/components/motion/MotionObserver'
-import { loadDesign } from '@/designs/registry'
+import { design } from '@/designs/registry'
 import { href, localeTags } from '@/i18n'
 import { getSite } from '@/lib/site'
 import '../globals.css'
 
-// Fase de propuestas: cada visita se arma con la propuesta de diseño elegida (cookie), así que el
-// sitio se renderiza por petición. Cuando MSA elija, se vuelve a caché (ISR): revalidate = 3600 y
-// generateStaticParams = [] en este layout y en las páginas con [slug]. Ver docs/propuestas.
-export const dynamic = 'force-dynamic'
+// Caché (ISR): cada página se genera en la primera visita y se guarda. Se regenera sola cada hora
+// (los "próximos vencimientos" cambian con la fecha) y al instante cuando alguien guarda en el panel
+// (src/lib/revalidate.ts). En el build no hay base de datos, así que no se pregenera nada.
+export const revalidate = 3600
+
+export function generateStaticParams() {
+  return []
+}
 
 export const viewport: Viewport = { themeColor: '#030823', width: 'device-width', initialScale: 1 }
 
@@ -28,8 +31,8 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
     description: dict.meta.defaultDescription,
     openGraph: { siteName: dict.meta.siteName, locale: localeTags[locale as keyof typeof localeTags], type: 'website' },
     icons: { icon: '/favicon.svg' },
-    // Demo de propuestas (fotos de ejemplo): fuera de los buscadores.
-    ...(demoMode ? { robots: { index: false, follow: false } } : {}),
+    // Entorno de prueba (fotos y contenido de ejemplo): fuera de los buscadores.
+    ...(isStaging ? { robots: { index: false, follow: false } } : {}),
   }
 }
 
@@ -37,11 +40,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   const { locale: param } = await params
   const site = await getSite(param)
   const { locale, dict, settings, nav, booking } = site
-  const design = await loadDesign(site.design)
   const DesignFooter = design.Footer
 
   return (
-    <html lang={localeTags[locale]} data-design={site.design}>
+    <html lang={localeTags[locale]} data-design="cercana">
       <body>
         <a
           href="#contenido"
@@ -78,7 +80,6 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
             subtitle={dict.common.whatsappSubtitle}
           />
         </WhatsAppProvider>
-        {(demoMode || site.designChosen) && <DesignSwitcher locale={locale} current={site.design} />}
         <MotionObserver />
         <CookieBanner gaId={settings.gaId} privacyHref={href(locale, 'privacidad')} labels={dict.cookies} />
       </body>

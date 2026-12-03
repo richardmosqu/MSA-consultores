@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { localeLabels, locales, switchLocalePath, type Locale } from '@/i18n/config'
 import type { ResolvedLink } from '@/lib/links'
 import type { NavItem } from '@/lib/site'
@@ -13,14 +13,6 @@ import { Logo } from './Logo'
 function rememberLocale(l: Locale) {
   document.cookie = `NEXT_LOCALE=${l}; path=/; max-age=31536000; samesite=lax`
 }
-
-// Propuesta de diseño activa (atributo data-design de <html>, ver DesignSwitcher).
-function subscribeDesign(cb: () => void) {
-  const obs = new MutationObserver(cb)
-  obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-design'] })
-  return () => obs.disconnect()
-}
-const getDesign = () => document.documentElement.getAttribute('data-design')
 
 type Labels = {
   book: string
@@ -100,13 +92,9 @@ export function Header({
   }
 
   const megaItem = items.find((i) => i.href === mega && i.children?.length)
-  const design = useSyncExternalStore(subscribeDesign, getDesign, () => null)
-  // Sobre el hero el header es transparente; al bajar (o con un menú abierto) se vuelve una barra blanca.
-  // B (Cercana): transparente sobre la portada y blanco al bajar.
-  // A (Impacto) y D (Dinámica): transparente y luego barra oscura. C (Confianza): barra oscura siempre.
-  const darkBar = design === 'impacto' || design === 'confianza' || design === 'dinamica'
-  const solid = scrolled || open || !!megaItem || design === 'confianza'
-  const light = solid && !darkBar
+  // Sobre la portada el header es transparente; al bajar (o con un menú abierto) se vuelve una barra blanca.
+  const solid = scrolled || open || !!megaItem
+  const light = solid
   const linkBase = light ? 'text-ink/80 hover:text-ink' : 'text-white/85 hover:text-white'
   const linkActive = light ? 'text-accent' : solid ? 'text-[#7fa6ff]' : 'text-white'
 

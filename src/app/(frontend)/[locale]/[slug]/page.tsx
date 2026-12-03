@@ -10,6 +10,11 @@ import { getSite } from '@/lib/site'
 const routeFor = (slug: string): { route: RouteKey | ''; rest: string[] } =>
   slug in routeSegments ? { route: slug as RouteKey, rest: [] } : { route: '', rest: [slug] }
 
+// Se generan en la primera visita y quedan en caché (ver el layout).
+export function generateStaticParams() {
+  return []
+}
+
 export async function generateMetadata({ params }: PageProps<'/[locale]/[slug]'>): Promise<Metadata> {
   const { locale, slug } = await params
   const site = await getSite(locale)

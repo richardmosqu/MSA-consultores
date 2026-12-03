@@ -2,31 +2,17 @@
 @import '@fontsource-variable/plus-jakarta-sans';
 @import '@fontsource-variable/plus-jakarta-sans/wght-italic.css';
 @import '@fontsource-variable/playfair-display';
-@import '@fontsource-variable/playfair-display/wght-italic.css';
-@import '@fontsource-variable/montserrat';
-@import '@fontsource-variable/source-serif-4';
-@import '@fontsource-variable/inter';
-@import '@fontsource/barlow-condensed/600.css';
-@import '@fontsource/barlow-condensed/700.css';
 
-/* Movimiento compartido, reglas comunes a las propuestas y estilos propios de cada una.
+/* Movimiento, reglas comunes y estilos propios del diseño (propuesta B · Cercana).
    Van fuera de @layer para poder pisar las utilidades de Tailwind. */
 @import '../../styles/motion.css';
-@import '../../styles/designs-shared.css';
-@import '../../designs/impacto/styles.css';
+@import '../../styles/spacing.css';
 @import '../../designs/cercana/styles.css';
-@import '../../designs/confianza/styles.css';
-@import '../../designs/dinamica/styles.css';
 
 /*
-  Cuatro propuestas de diseño para MSA (ver docs/propuestas y src/lib/designs.ts).
-  El servidor pone <html data-design="…"> según la cookie del selector:
-    A · impacto   → fiel a Instagram: mayúsculas gruesas, azul intenso, cortes diagonales (solo CSS)
-    B · cercana   → por defecto: marcos y tarjetas redondeadas, Plus Jakarta Sans, azul de MSA como acento (solo CSS)
-    C · confianza → serifa con trazos a mano, tarjetas flotantes, panel por etapa (CSS + src/designs/confianza.tsx)
-    D · dinamica  → fintech: degradado azul, condensadas, azul hielo, bento (CSS + src/designs/dinamica.tsx)
-  Los componentes usan tokens (rounded-card, rounded-dot, bg-surface, font-display…) y cada propuesta
-  cambia sus valores; las reglas de cada una van fuera de @layer para poder pisar las utilidades.
+  Diseño del sitio: propuesta B · Cercana (elegida por MSA; ver docs/propuestas).
+  Tokens en @theme; las reglas propias del diseño van en src/designs/cercana/styles.css, bajo
+  <html data-design="cercana">. Plus Jakarta Sans para titulares y texto; Playfair solo en el logo.
 */
 @theme {
   --color-ink: #0c1a47;

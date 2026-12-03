@@ -1,21 +1,6 @@
-import 'server-only'
-import type { DesignId } from '@/lib/designs'
-import type { DesignModule } from './types'
+// Diseño del sitio: propuesta B · Cercana, elegida por MSA el 2 dic 2026 (ver docs/propuestas).
+// Sus bloques, páginas y pie viven en src/designs/cercana; lo que no define cae a los componentes
+// generales de src/components/blocks y de las páginas de src/app.
+import { design as cercana } from './cercana'
 
-// Cada propuesta se carga por separado: si una falla, el sitio sigue en pie con los componentes
-// generales (y el error queda en el log del servidor).
-const loaders: Record<DesignId, () => Promise<{ design: DesignModule }>> = {
-  impacto: () => import('./impacto'),
-  cercana: () => import('./cercana'),
-  confianza: () => import('./confianza'),
-  dinamica: () => import('./dinamica'),
-}
-
-export async function loadDesign(id: DesignId): Promise<DesignModule> {
-  try {
-    return (await loaders[id]()).design ?? {}
-  } catch (error) {
-    console.error(`[designs] No se pudo cargar la propuesta "${id}". Se usan los componentes generales.`, error)
-    return {}
-  }
-}
+export const design = cercana

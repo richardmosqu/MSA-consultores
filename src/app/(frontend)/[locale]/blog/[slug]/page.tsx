@@ -11,9 +11,14 @@ import { bookingLink } from '@/lib/links'
 import { getPostBySlug, getPosts } from '@/lib/payload'
 import { pageMetadata } from '@/lib/seo'
 import { getSite } from '@/lib/site'
-import { loadDesign } from '@/designs/registry'
+import { design } from '@/designs/registry'
 import { photoForPost } from '@/lib/demo-photos'
 import { Photo, hasPhoto } from '@/components/Photo'
+
+// Se generan en la primera visita y quedan en caché (ver el layout).
+export function generateStaticParams() {
+  return []
+}
 
 export async function generateMetadata({ params }: PageProps<'/[locale]/blog/[slug]'>): Promise<Metadata> {
   const { locale, slug } = await params
@@ -49,7 +54,7 @@ export default async function PostPage({ params }: PageProps<'/[locale]/blog/[sl
     { href: href(site.locale, 'blog'), label: dict.nav.blog },
     { label: post.title },
   ]
-  const Custom = (await loadDesign(site.design)).pages?.post
+  const Custom = design.pages?.post
   if (Custom) {
     const related = (await getPosts(site.locale, { category: post.category, limit: 4 })).filter((p) => p.id !== post.id).slice(0, 3)
     return <Custom site={site} post={post} related={related} crumbs={crumbs} />
