@@ -14,7 +14,7 @@ Actualizado: 3 dic 2026 (MSA eligió la propuesta B · Cercana; el sitio ya usa 
 
 - [ ] **¿18 o 25 años?** El Excel dice "más de 18 años de experiencia"; el brief de la reunión decía +25. El sitio usa **18** (texto del Excel) hasta que lo confirmen.
 - [ ] **Dirección.** El Excel dice "Área Bancaria — P.H. Oceania Torre 2000, Piso 23, Oficina 23A"; Instagram dice "Oceanía Business Center, Punta Pacífica". ¿Cuál va? ¿Tienen el enlace de Google Maps?
-- [ ] **WhatsApp.** Usamos el +507 6613-2498 (el celular del Excel) como WhatsApp general. ¿Es correcto? ¿Cada departamento tiene su propio número?
+- [x] **WhatsApp.** Resuelto por el contrato (Anexo A, punto 5): +507 6090-8626. Ya está en el sitio. ¿Cada departamento tiene su propio número?
 - [ ] **"OPERATIVO".** En Inicio piden botones "FISCAL - LEGAL - RRHH - OPERATIVO - ACTIVOS PRODUCTIVOS", pero no hay un servicio "Operativo" (sí un grupo "Operaciones" en el equipo). ¿Es un área de servicio más o se refiere a otra?
 - [ ] **Horario de atención** de la oficina (no viene en el Excel).
 - [ ] **Intro de "Cultura MSA"** (la celda está vacía; hoy usamos el texto de "Cultura organizacional").
@@ -62,6 +62,17 @@ Para que las propuestas se vean como sitios completos, el demo trae contenido qu
 - [ ] ¿Reuniones presenciales, por videollamada o ambas? ¿Con qué herramienta?
 - [ ] Idiomas del checkout y correos de Tilín (EN/PT/IT) y `return_url` hacia el sitio.
 - [ ] KYB de MSA en Tilín y comisión por cobro.
+
+## Para MSA — urgente
+
+- [ ] **El sitio actual msaconsultores.com está caído** (3 dic 2026): todas las páginas muestran "Ha habido un error
+      crítico en esta web" de WordPress (sus plugins piden PHP 8.3 y el servidor tiene uno anterior). Conviene avisar a
+      MSA y a quien administre ese hosting. Antes del lanzamiento hay que respaldarlo igual (Anexo A, punto 10).
+- [ ] **Dónde vive el sitio nuevo.** El contrato habla de su hosting actual (PHP/WordPress), que no puede correr este
+      sitio (Node + Postgres). Recomendado: Railway en una cuenta a nombre de MSA (ver docs/lanzamiento.md).
+- [ ] **Usuarios del panel:** crear a Militza Carrera y Nahi González como administradoras (Anexo A, punto 4).
+- [ ] **Respaldos automáticos:** requieren el plan Pro de Railway; mientras tanto, respaldo manual
+      (docs/administracion-y-respaldos.md).
 
 ## Para nosotros
 

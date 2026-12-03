@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { defaultLocale, internalSegment, isLocale, locales, type Locale } from './i18n/config'
+import { legacyRedirect } from './lib/legacy-redirects'
 
 // 1. Sin idioma en la URL → redirige al idioma del navegador (o español).
 // 2. Con idioma y segmento traducido (/en/services) → reescribe a la carpeta interna (/en/servicios).
@@ -21,6 +22,15 @@ function preferredLocale(request: NextRequest): Locale {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
+
+  // Direcciones del sitio anterior (WordPress) → páginas nuevas, con redirección permanente.
+  const legacy = legacyRedirect(pathname, request.nextUrl.searchParams)
+  if (legacy) {
+    const url = request.nextUrl.clone()
+    url.pathname = legacy
+    url.search = ''
+    return NextResponse.redirect(url, 301)
+  }
 
   const [, first, second, ...rest] = pathname.split('/')
 

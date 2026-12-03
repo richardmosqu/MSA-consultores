@@ -11,7 +11,11 @@ Lanzamiento objetivo: **15 de diciembre de 2026**.
 | [docs/plan-del-proyecto.md](docs/plan-del-proyecto.md) | Brief, alcance, mapa del sitio, stack y cronograma (actualizado al arranque) |
 | [docs/preguntas-abiertas.md](docs/preguntas-abiertas.md) | Dudas e insumos pendientes de MSA y de Tilín |
 | [docs/insumos/](docs/insumos/) | Archivos que envía MSA (Excel de secciones y textos) |
-| [docs/guia-del-panel.md](docs/guia-del-panel.md) | Guía breve del panel para el equipo de MSA (qué se edita dónde, fotos, idiomas, publicar) |
+| [docs/guia-del-panel.md](docs/guia-del-panel.md) | Guía breve del panel para el equipo de MSA (qué se edita dónde, fotos, idiomas, vista previa, publicar) |
+| [docs/lanzamiento.md](docs/lanzamiento.md) | Pasos para salir a producción: decisiones previas, variables, dominio y después del cambio |
+| [docs/administracion-y-respaldos.md](docs/administracion-y-respaldos.md) | Cómo está armado, respaldos de base y fotos, tareas frecuentes (entrega del cierre) |
+| [docs/servicios-y-licencias.md](docs/servicios-y-licencias.md) | Servicios externos, tipografías y licencias (entrega del cierre) |
+| [docs/inventario-de-accesos.md](docs/inventario-de-accesos.md) | Plantilla del inventario de accesos (sin contraseñas) |
 | [docs/propuestas/](docs/propuestas/) | Archivo de las 4 propuestas de diseño (MSA eligió **B · Cercana**) |
 
 La cotización y las notas de precios viven fuera de este repo: el código se entrega a MSA al final.
